@@ -1,0 +1,378 @@
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import {
+  ArrowUpRight,
+  Clock,
+  ExternalLink,
+  FileEdit,
+  Loader2,
+  Sparkles,
+  X,
+} from "lucide-react";
+import { SKIP_REASONS } from "@/lib/schemas/matching";
+import type { QuotaStatus } from "@/lib/services/matching";
+
+export interface MatchCardItem {
+  id: string;
+  score: number;
+  reason: string;
+  top_pick: boolean;
+  status: string;
+  created_at: string;
+  company: {
+    id: string;
+    name: string;
+    domain: string;
+    description: string;
+    stage: string;
+    amount_raised: string | null;
+    funding_date: string | null;
+    location: string;
+    remote_friendly: boolean;
+    source_urls: string[];
+  };
+}
+
+export function MatchesFeed({
+  initialMatches,
+  initialQuota,
+  hasCandidateProfile,
+  timezone,
+}: {
+  initialMatches: MatchCardItem[];
+  initialQuota: QuotaStatus;
+  hasCandidateProfile: boolean;
+  timezone: string;
+}) {
+  const router = useRouter();
+  const [matches, setMatches] = useState<MatchCardItem[]>(initialMatches);
+  const [quota, setQuota] = useState<QuotaStatus>(initialQuota);
+  const [generating, setGenerating] = useState(false);
+  const [skippingId, setSkippingId] = useState<string | null>(null);
+  const [busySkipId, setBusySkipId] = useState<string | null>(null);
+  const [upgradePrompt, setUpgradePrompt] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
+
+  const visibleMatches = matches.filter((m) => m.status !== "skipped");
+
+  function formatDate(iso: string | null): string {
+    if (!iso) return "";
+    try {
+      return new Intl.DateTimeFormat("en-US", {
+        timeZone: timezone,
+        month: "short",
+        day: "numeric",
+      }).format(new Date(iso));
+    } catch {
+      return iso.slice(0, 10);
+    }
+  }
+
+  async function handleGenerateNow() {
+    setGenerating(true);
+    setError(null);
+    setUpgradePrompt(null);
+
+    try {
+      const res = await fetch("/api/matches/generate", { method: "POST" });
+      const data = await res.json();
+
+      if (res.status === 403 && data.upgradeRequired) {
+        setUpgradePrompt(
+          data.error ||
+            "You've reached your match limit. Upgrade to Starter or Pro for more daily matches."
+        );
+        if (data.quota) setQuota(data.quota);
+        return;
+      }
+
+      if (!res.ok) {
+        setError(data.error || "Could not generate matches right now.");
+        return;
+      }
+
+      if (data.code === "NO_CANDIDATES") {
+        setError(
+          "No new startups matched your filters yet. Check back after the next daily ingest."
+        );
+        return;
+      }
+
+      if (data.quota) setQuota(data.quota);
+      router.refresh();
+    } catch {
+      setError("Network error while generating matches.");
+    } finally {
+      setGenerating(false);
+    }
+  }
+
+  async function handleSkip(
+    matchId: string,
+    reason?: (typeof SKIP_REASONS)[number]
+  ) {
+    setBusySkipId(matchId);
+    setError(null);
+
+    try {
+      const res = await fetch(`/api/matches/${matchId}`, {
+        method: "PATCH",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          status: "skipped",
+          ...(reason ? { skip_reason: reason } : {}),
+        }),
+      });
+
+      if (!res.ok) {
+        const data = await res.json();
+        setError(data.error || "Could not skip match.");
+        return;
+      }
+
+      setMatches((prev) =>
+        prev.map((m) => (m.id === matchId ? { ...m, status: "skipped" } : m))
+      );
+      setSkippingId(null);
+    } catch {
+      setError("Network error while updating match.");
+    } finally {
+      setBusySkipId(null);
+    }
+  }
+
+  return (
+    <div className="space-y-6">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <h1 className="font-heading text-3xl text-[var(--text)]">Daily Matches</h1>
+          <p className="mt-1 text-sm text-[var(--muted)]">
+            {quota.plan.toUpperCase()} plan · {quota.remaining} of {quota.limit}{" "}
+            {quota.window === "lifetime" ? "total" : "today"} remaining
+          </p>
+        </div>
+
+        {hasCandidateProfile && visibleMatches.length > 0 && (
+          <button
+            type="button"
+            onClick={handleGenerateNow}
+            disabled={generating}
+            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[12px] border border-[var(--border)] bg-[var(--surface)] px-4 py-2 text-sm font-medium text-[var(--text)] transition-colors hover:border-[var(--primary)] disabled:opacity-60"
+          >
+            {generating ? (
+              <>
+                <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                Matching...
+              </>
+            ) : (
+              <>
+                <Sparkles className="h-4 w-4 text-[var(--primary)]" aria-hidden="true" />
+                Generate matches
+              </>
+            )}
+          </button>
+        )}
+      </div>
+
+      {upgradePrompt && (
+        <div
+          role="status"
+          className="flex flex-col gap-3 rounded-[12px] border border-[var(--accent)]/50 bg-[var(--accent)]/10 p-4 sm:flex-row sm:items-center sm:justify-between"
+        >
+          <p className="text-sm text-[var(--text)]">{upgradePrompt}</p>
+          <Link
+            href="/app/billing"
+            className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-1.5 rounded-[12px] bg-[var(--primary)] px-4 text-sm font-medium text-[var(--primary-foreground)]"
+          >
+            Upgrade plan
+            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
+        </div>
+      )}
+
+      {error && (
+        <div
+          role="alert"
+          className="rounded-[12px] border border-red-500/40 bg-red-500/10 p-3.5 text-sm text-[var(--text)]"
+        >
+          {error}
+        </div>
+      )}
+
+      {!hasCandidateProfile ? (
+        <div className="rounded-[12px] border border-[var(--border)] bg-[var(--surface)] p-6 text-center shadow-[var(--shadow-card)] sm:p-10">
+          <h2 className="font-heading text-2xl text-[var(--text)]">
+            Share your background first
+          </h2>
+          <p className="mx-auto mt-2 max-w-md text-sm text-[var(--muted)]">
+            Upload your resume or paste your profile so Freshround can score freshly
+            funded startups for you.
+          </p>
+          <Link
+            href="/app/onboarding"
+            className="mt-6 inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[12px] bg-[var(--primary)] px-5 py-2.5 text-sm font-medium text-[var(--primary-foreground)]"
+          >
+            <Sparkles className="h-4 w-4" aria-hidden="true" />
+            Start onboarding
+          </Link>
+        </div>
+      ) : visibleMatches.length === 0 ? (
+        <div className="rounded-[12px] border border-[var(--border)] bg-[var(--surface)] p-6 text-center shadow-[var(--shadow-card)] sm:p-10">
+          <div className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-[12px] bg-[var(--primary)]/12 text-[var(--primary)]">
+            <Clock className="h-6 w-6" aria-hidden="true" />
+          </div>
+          <h2 className="mt-4 font-heading text-2xl text-[var(--text)]">
+            Your first matches arrive tomorrow at 8 AM — or generate 3 now
+          </h2>
+          <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-[var(--muted)]">
+            We&apos;ll score startups from the last 30 days against your profile and write
+            a 1-line reason for each fit.
+          </p>
+          <button
+            type="button"
+            onClick={handleGenerateNow}
+            disabled={generating}
+            className="mt-6 inline-flex min-h-[48px] items-center justify-center gap-2 rounded-[12px] bg-[var(--primary)] px-6 py-3 text-base font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-95 disabled:opacity-60"
+          >
+            {generating ? (
+              <>
+                <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                Generating matches...
+              </>
+            ) : (
+              <>
+                <Sparkles className="h-4 w-4" aria-hidden="true" />
+                Generate my matches now
+              </>
+            )}
+          </button>
+        </div>
+      ) : (
+        <div className="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 md:grid md:grid-cols-2 md:gap-5 md:overflow-visible md:pb-0">
+          {visibleMatches.map((match) => {
+            const c = match.company;
+            const sourceUrl = c.source_urls?.[0] || `https://${c.domain}`;
+            const metaLine = [
+              c.stage !== "unknown" ? c.stage : null,
+              c.amount_raised,
+              formatDate(c.funding_date || match.created_at),
+            ]
+              .filter(Boolean)
+              .join(" · ");
+
+            return (
+              <article
+                key={match.id}
+                className="flex w-[calc(100vw-2.5rem)] max-w-[360px] shrink-0 snap-center flex-col justify-between rounded-[12px] border border-[var(--border)] bg-[var(--surface)] p-5 shadow-[var(--shadow-card)] md:w-auto md:max-w-none"
+              >
+                <div>
+                  <div className="flex items-start justify-between gap-2">
+                    <div>
+                      <h2 className="font-heading text-2xl text-[var(--text)]">
+                        {c.name}
+                      </h2>
+                      <p className="text-xs font-medium text-[var(--muted)]">
+                        {metaLine || c.domain}
+                      </p>
+                    </div>
+
+                    {match.top_pick && (
+                      <span className="shrink-0 rounded-full bg-[var(--accent)]/20 px-2.5 py-1 text-xs font-medium text-[var(--text)]">
+                        Top pick
+                      </span>
+                    )}
+                  </div>
+
+                  {c.description && (
+                    <p className="mt-3 line-clamp-2 text-sm text-[var(--muted)]">
+                      {c.description}
+                    </p>
+                  )}
+
+                  <div className="mt-3 rounded-[12px] border border-[var(--primary)]/25 bg-[var(--bg)] p-3">
+                    <p className="text-xs font-medium text-[var(--primary)]">
+                      Why you fit
+                    </p>
+                    <p className="mt-1 text-sm leading-relaxed text-[var(--text)]">
+                      {match.reason}
+                    </p>
+                  </div>
+
+                  <a
+                    href={sourceUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-3 inline-flex min-h-[36px] items-center gap-1 text-xs font-medium text-[var(--muted)] underline hover:text-[var(--text)]"
+                  >
+                    Source
+                    <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                  </a>
+                </div>
+
+                <div className="mt-4 border-t border-[var(--border)] pt-4">
+                  {skippingId === match.id ? (
+                    <div className="space-y-2">
+                      <p className="text-xs font-medium text-[var(--muted)]">
+                        Why skip? (optional — improves future matches)
+                      </p>
+                      <div className="flex flex-wrap gap-2">
+                        {SKIP_REASONS.map((reason) => (
+                          <button
+                            key={reason}
+                            type="button"
+                            disabled={busySkipId === match.id}
+                            onClick={() => handleSkip(match.id, reason)}
+                            className="min-h-[36px] rounded-[12px] border border-[var(--border)] bg-[var(--bg)] px-3 text-xs font-medium capitalize text-[var(--text)] hover:border-[var(--primary)]"
+                          >
+                            {reason}
+                          </button>
+                        ))}
+                        <button
+                          type="button"
+                          disabled={busySkipId === match.id}
+                          onClick={() => handleSkip(match.id)}
+                          className="min-h-[36px] rounded-[12px] px-2 text-xs text-[var(--muted)] hover:text-[var(--text)]"
+                        >
+                          Just skip
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setSkippingId(null)}
+                          aria-label="Cancel skip"
+                          className="ml-auto min-h-[36px] px-2 text-xs text-[var(--muted)]"
+                        >
+                          Cancel
+                        </button>
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="flex items-center gap-2">
+                      <Link
+                        href={`/app/drafts?matchId=${match.id}`}
+                        className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-[12px] bg-[var(--primary)] px-4 text-sm font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-95"
+                      >
+                        <FileEdit className="h-4 w-4" aria-hidden="true" />
+                        Draft email
+                      </Link>
+                      <button
+                        type="button"
+                        onClick={() => setSkippingId(match.id)}
+                        className="inline-flex min-h-[44px] items-center justify-center gap-1 rounded-[12px] border border-[var(--border)] bg-[var(--bg)] px-3.5 text-sm font-medium text-[var(--muted)] hover:text-[var(--text)]"
+                      >
+                        <X className="h-4 w-4" aria-hidden="true" />
+                        Skip
+                      </button>
+                    </div>
+                  )}
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      )}
+    </div>
+  );
+}

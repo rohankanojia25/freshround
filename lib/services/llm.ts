@@ -1,0 +1,412 @@
+import {
+  extractedProfileSchema,
+  resumeAdviceSchema,
+  type CandidatePreferences,
+  type ExtractedProfile,
+} from "@/lib/schemas/onboarding";
+import {
+  enrichedStartupSchema,
+  normalizeDomain,
+  type EnrichedStartup,
+} from "@/lib/schemas/pipeline";
+import {
+  scoredMatchesResponseSchema,
+  type ScoredMatchItem,
+} from "@/lib/schemas/matching";
+import {
+  emailDraftOutputSchema,
+  ensureOptOutLine,
+  MANDATORY_OPT_OUT_LINE,
+  type EmailDraftOutput,
+} from "@/lib/schemas/drafts";
+import type { NormalizedEvent } from "@/lib/services/news";
+
+type LlmProvider = "anthropic" | "openai";
+
+function resolveProvider(): { provider: LlmProvider; apiKey: string } {
+  const configured = (process.env.LLM_PROVIDER || "").toLowerCase();
+  const anthropicKey = process.env.ANTHROPIC_API_KEY;
+  const openaiKey = process.env.OPENAI_API_KEY;
+
+  if (configured === "openai" && openaiKey) {
+    return { provider: "openai", apiKey: openaiKey };
+  }
+  if (configured === "anthropic" && anthropicKey) {
+    return { provider: "anthropic", apiKey: anthropicKey };
+  }
+  if (anthropicKey) {
+    return { provider: "anthropic", apiKey: anthropicKey };
+  }
+  if (openaiKey) {
+    return { provider: "openai", apiKey: openaiKey };
+  }
+
+  throw new Error(
+    "No LLM API key configured. Set ANTHROPIC_API_KEY or OPENAI_API_KEY in your environment."
+  );
+}
+
+async function callLlm(systemPrompt: string, userPrompt: string): Promise<string> {
+  const { provider, apiKey } = resolveProvider();
+
+  if (provider === "anthropic") {
+    const res = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: {
+        "content-type": "application/json",
+        "x-api-key": apiKey,
+        "anthropic-version": "2023-06-01",
+      },
+      body: JSON.stringify({
+        model: process.env.ANTHROPIC_MODEL || "claude-3-5-haiku-latest",
+        max_tokens: 1400,
+        temperature: 0.2,
+        system: systemPrompt,
+        messages: [{ role: "user", content: userPrompt }],
+      }),
+    });
+
+    if (!res.ok) {
+      const errText = await res.text();
+      throw new Error(`Anthropic API error (${res.status}): ${errText}`);
+    }
+
+    const data = (await res.json()) as {
+      content?: Array<{ type: string; text?: string }>;
+    };
+    return data.content?.find((c) => c.type === "text")?.text ?? "";
+  }
+
+  const res = await fetch("https://api.openai.com/v1/chat/completions", {
+    method: "POST",
+    headers: {
+      "content-type": "application/json",
+      authorization: `Bearer ${apiKey}`,
+    },
+    body: JSON.stringify({
+      model: process.env.OPENAI_MODEL || "gpt-4o-mini",
+      temperature: 0.2,
+      response_format: { type: "json_object" },
+      messages: [
+        { role: "system", content: systemPrompt },
+        { role: "user", content: userPrompt },
+      ],
+    }),
+  });
+
+  if (!res.ok) {
+    const errText = await res.text();
+    throw new Error(`OpenAI API error (${res.status}): ${errText}`);
+  }
+
+  const data = (await res.json()) as {
+    choices?: Array<{ message?: { content?: string } }>;
+  };
+  return data.choices?.[0]?.message?.content ?? "";
+}
+
+function extractJsonObject(raw: string): unknown {
+  const trimmed = raw.trim();
+  const fenced = trimmed.match(/```(?:json)?\s*([\s\S]*?)```/i);
+  const candidate = fenced ? fenced[1].trim() : trimmed;
+  const firstBrace = candidate.indexOf("{");
+  const lastBrace = candidate.lastIndexOf("}");
+  if (firstBrace === -1 || lastBrace === -1 || lastBrace <= firstBrace) {
+    throw new Error("No JSON object found in LLM response.");
+  }
+  return JSON.parse(candidate.slice(firstBrace, lastBrace + 1));
+}
+
+export async function extractProfile(text: string): Promise<ExtractedProfile> {
+  const cleaned = text.trim().slice(0, 18000);
+  if (cleaned.length < 20) {
+    throw new Error("Please provide more detail about your background (at least 20 characters).");
+  }
+
+  const systemPrompt = [
+    "You extract structured job-seeker profiles from resumes or bio text.",
+    "Return ONLY valid JSON matching this exact shape (no markdown, no commentary):",
+    "{",
+    '  "headline": string (concise role/identity summary, max 160 chars),',
+    '  "years_experience": number (0 if student/new grad),',
+    '  "roles": string[] (up to 10 past/current/target role titles),',
+    '  "skills": string[] (up to 25 concrete skills/tools),',
+    '  "industries": string[] (up to 10 domains),',
+    '  "notable_wins": string[] (up to 8 achievements, preserving numbers/metrics from text; never invent metrics),',
+    '  "education": string (degrees/schools or empty string),',
+    '  "location": string (city/country or empty string)',
+    "}",
+  ].join("\n");
+
+  let lastError = "Unknown error";
+  let retryNote = "";
+
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    const userPrompt = retryNote
+      ? `Candidate text:\n"""\n${cleaned}\n"""\n\nPrevious attempt failed validation: ${retryNote}\nFix the JSON and return ONLY valid JSON.`
+      : `Candidate text:\n"""\n${cleaned}\n"""`;
+
+    try {
+      const raw = await callLlm(systemPrompt, userPrompt);
+      const parsedJson = extractJsonObject(raw);
+      const validated = extractedProfileSchema.safeParse(parsedJson);
+      if (validated.success) {
+        return validated.data;
+      }
+      lastError = validated.error.issues
+        .map((issue) => `${issue.path.join(".")}: ${issue.message}`)
+        .join("; ");
+      retryNote = lastError;
+    } catch (err) {
+      lastError = err instanceof Error ? err.message : "Failed to parse JSON";
+      retryNote = lastError;
+    }
+  }
+
+  throw new Error(`Could not extract a valid profile after 3 attempts: ${lastError}`);
+}
+
+export async function getResumeAdvice(
+  profile: ExtractedProfile,
+  preferences?: Partial<CandidatePreferences>
+): Promise<string[]> {
+  const systemPrompt = [
+    "You are a concise, practical startup career advisor.",
+    "Given a candidate's structured profile, give exactly 5 specific, actionable suggestions to strengthen their resume or positioning for early-stage startup founders.",
+    "Do NOT rewrite the whole resume. Do NOT promise jobs or visa sponsorship.",
+    "Return ONLY valid JSON: { \"suggestions\": [string, string, string, string, string] }.",
+  ].join("\n");
+
+  const userPrompt = JSON.stringify({ profile, preferences: preferences ?? {} });
+
+  let lastError = "Unknown error";
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    try {
+      const raw = await callLlm(systemPrompt, userPrompt);
+      const parsedJson = extractJsonObject(raw);
+      const validated = resumeAdviceSchema.safeParse(parsedJson);
+      if (validated.success) {
+        return validated.data.suggestions;
+      }
+      lastError = validated.error.issues
+        .map((i) => `${i.path.join(".")}: ${i.message}`)
+        .join("; ");
+    } catch (err) {
+      lastError = err instanceof Error ? err.message : "Failed to parse JSON";
+    }
+  }
+
+  throw new Error(`Could not generate resume advice: ${lastError}`);
+}
+
+export async function enrichStartupEvent(
+  event: NormalizedEvent
+): Promise<EnrichedStartup> {
+  const systemPrompt = [
+    "You classify news/launch/hiring items and extract structured startup metadata.",
+    "Set is_startup=false if this is a public mega-cap (Google, Meta, Amazon, etc.), VC fund announcement, generic opinion piece, or non-startup.",
+    "Return ONLY valid JSON matching:",
+    "{",
+    '  "is_startup": boolean,',
+    '  "name": string,',
+    '  "domain": string (company website domain e.g. "acme.ai", or "" if unknown),',
+    '  "description": string (1-2 concise sentences),',
+    '  "stage": "pre-seed" | "seed" | "series-a" | "series-b" | "later" | "unknown",',
+    '  "amount_raised": string | null (e.g. "$4M", "₹25 Cr", or null),',
+    '  "funding_date": string | null (YYYY-MM-DD if known, else null),',
+    '  "location": string (city/country or ""),',
+    '  "remote_friendly": boolean,',
+    '  "industries": string[],',
+    '  "hiring_signals": string[] (e.g. ["hiring founding engineer", "expanding engineering"])',
+    "}",
+  ].join("\n");
+
+  const userPrompt = [
+    `Source: ${event.source}`,
+    `Type: ${event.type}`,
+    `Title: ${event.title}`,
+    `URL: ${event.url}`,
+    `Date: ${event.date}`,
+    `Text:\n${event.rawText.slice(0, 3500)}`,
+  ].join("\n");
+
+  const raw = await callLlm(systemPrompt, userPrompt);
+  const parsedJson = extractJsonObject(raw);
+  const validated = enrichedStartupSchema.parse(parsedJson);
+
+  return {
+    ...validated,
+    domain: normalizeDomain(validated.domain),
+  };
+}
+
+export interface MatchCandidateCompany {
+  id: string;
+  name: string;
+  domain: string;
+  description: string;
+  stage: string;
+  amount_raised: string | null;
+  funding_date: string | null;
+  location: string;
+  remote_friendly: boolean;
+  industries: string[];
+  hiring_signals: string[];
+}
+
+export async function scoreCompanyMatches(
+  profile: ExtractedProfile,
+  preferences: Record<string, unknown>,
+  companies: MatchCandidateCompany[]
+): Promise<ScoredMatchItem[]> {
+  if (companies.length === 0) return [];
+
+  const systemPrompt = [
+    "You score early-stage startups against a candidate's background and preferences.",
+    "For each company, assign an integer score (0-100) and write a specific 1-2 sentence reason connecting the candidate's real work/skills to the startup's recent funding, launch, or hiring signal.",
+    'Example reason style: "You scaled a B2B onboarding flow at X; they just raised a seed round for onboarding software."',
+    "Never invent candidate metrics. Never promise jobs or visa sponsorship.",
+    "Respect any negative_signals in preferences (penalize companies matching skipped patterns).",
+    'Return ONLY valid JSON: { "matches": [{ "company_id": string, "score": number, "reason": string }] }.',
+  ].join("\n");
+
+  const userPrompt = JSON.stringify({
+    candidate: profile,
+    preferences,
+    companies,
+  });
+
+  const raw = await callLlm(systemPrompt, userPrompt);
+  const parsedJson = extractJsonObject(raw);
+  const validated = scoredMatchesResponseSchema.parse(parsedJson);
+
+  const validIds = new Set(companies.map((c) => c.id));
+  return validated.matches
+    .filter((m) => validIds.has(m.company_id))
+    .sort((a, b) => b.score - a.score);
+}
+
+export async function extractFounderFromPageText(
+  companyName: string,
+  pageText: string
+): Promise<{ name: string; title: string } | null> {
+  const cleaned = pageText.trim().slice(0, 6000);
+  if (cleaned.length < 40) return null;
+
+  const systemPrompt = [
+    "Extract the primary Founder, Co-founder, CEO, or CTO from the startup's website text.",
+    "Only return a name that explicitly appears in the text. Never guess.",
+    'Return ONLY valid JSON: { "found": boolean, "name": string, "title": string }.',
+  ].join("\n");
+
+  const userPrompt = `Startup: ${companyName}\nWebsite text:\n"""\n${cleaned}\n"""`;
+
+  try {
+    const raw = await callLlm(systemPrompt, userPrompt);
+    const json = extractJsonObject(raw) as {
+      found?: boolean;
+      name?: string;
+      title?: string;
+    };
+    if (!json.found || !json.name || json.name.trim().length < 3) {
+      return null;
+    }
+    return {
+      name: json.name.trim(),
+      title: (json.title || "Founder").trim(),
+    };
+  } catch {
+    return null;
+  }
+}
+
+const DRAFT_STYLE_GUIDE = [
+  "Write a short cold email from a job seeker to a startup founder.",
+  "Follow EVERY rule strictly:",
+  "- 90 to 140 words total, plain text only, no markdown, no links unless the candidate explicitly provided a portfolio/LinkedIn link.",
+  "- Open with something specific and recent about the company (from recent company_events), NOT generic flattery.",
+  "- Include 1-2 concrete proof points from the candidate's notable_wins with real numbers (never invent numbers).",
+  '- End the pitch with a clear small ask: "Open to a 15-minute call next week?"',
+  "- Mention work authorization ONLY if relevant to the company's location and the candidate provided it; NEVER ask for sponsorship directly; NEVER promise jobs or visa sponsorship.",
+  '- BANNED phrases (never use): "I hope this email finds you well", "I am writing to express", "passionate", "synergy", "leverage", "delve", or em-dash chains.',
+  "- Subject: under 7 words, specific, lowercase-friendly.",
+  `- End the email on its own final line with: "${MANDATORY_OPT_OUT_LINE}"`,
+  'Return ONLY valid JSON: { "subject": string, "body": string }.',
+].join("\n");
+
+export async function generateColdEmailDraft(params: {
+  candidateProfile: ExtractedProfile;
+  preferences: Record<string, unknown>;
+  company: {
+    name: string;
+    domain: string;
+    description: string;
+    stage: string;
+    amount_raised: string | null;
+    location: string;
+  };
+  recentEvents: Array<{ type: string; title: string; date: string }>;
+  founder?: { name: string; title: string } | null;
+  matchReason: string;
+}): Promise<EmailDraftOutput> {
+  const userPrompt = JSON.stringify(params);
+  const raw = await callLlm(DRAFT_STYLE_GUIDE, userPrompt);
+  const parsed = emailDraftOutputSchema.parse(extractJsonObject(raw));
+  return {
+    subject: parsed.subject,
+    body: ensureOptOutLine(parsed.body),
+  };
+}
+
+export async function refineColdEmailDraft(params: {
+  subject: string;
+  body: string;
+  instruction: string;
+  candidateProfile?: ExtractedProfile | null;
+}): Promise<EmailDraftOutput> {
+  const systemPrompt = [
+    DRAFT_STYLE_GUIDE,
+    "Apply the user's edit instruction to the existing subject and body while keeping all style rules and the mandatory opt-out line.",
+  ].join("\n");
+
+  const userPrompt = JSON.stringify({
+    current_subject: params.subject,
+    current_body: params.body,
+    instruction: params.instruction,
+    candidate_profile: params.candidateProfile ?? null,
+  });
+
+  const raw = await callLlm(systemPrompt, userPrompt);
+  const parsed = emailDraftOutputSchema.parse(extractJsonObject(raw));
+  return {
+    subject: parsed.subject,
+    body: ensureOptOutLine(parsed.body),
+  };
+}
+
+export async function generateFollowupDraft(params: {
+  originalSubject: string;
+  originalBody: string;
+  followupNumber: 1 | 2;
+}): Promise<string> {
+  const systemPrompt = [
+    "Write a brief, polite cold-email follow-up (2-3 short lines, plain text only).",
+    "Do not guilt-trip or use flattery. Reference the previous note naturally.",
+    `End on a separate final line with: "${MANDATORY_OPT_OUT_LINE}"`,
+    'Return ONLY valid JSON: { "body": string }.',
+  ].join("\n");
+
+  const userPrompt = JSON.stringify({
+    followup_number: params.followupNumber,
+    original_subject: params.originalSubject,
+    original_body: params.originalBody,
+  });
+
+  const raw = await callLlm(systemPrompt, userPrompt);
+  const parsed = extractJsonObject(raw) as { body?: string };
+  const body = (parsed.body || "").trim();
+  if (body.length < 20) {
+    throw new Error("Generated follow-up was too short.");
+  }
+  return ensureOptOutLine(body);
+}
