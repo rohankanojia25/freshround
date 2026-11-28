@@ -123,17 +123,19 @@ export function PricingSection() {
     <section
       id="pricing"
       aria-labelledby="pricing-heading"
-      className="mx-auto w-full max-w-[1120px] scroll-mt-24 px-5 py-20 sm:px-6 md:py-28"
+      className="mx-auto w-full max-w-[1160px] scroll-mt-20 px-5 py-16 sm:px-8 md:py-24"
     >
       <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
         <div className="max-w-[62ch]">
-          <p className="eyebrow">Plans</p>
           <h2
             id="pricing-heading"
-            className="mt-3 text-balance font-heading text-[clamp(2rem,5vw,3.4rem)] leading-[1.02] text-[var(--ink)]"
+            className="font-heading text-[clamp(2rem,4.6vw,3.25rem)] leading-[1.02] text-[var(--ink)]"
           >
-            Start free. <em>Upgrade when it works.</em>
+            Pricing
           </h2>
+          <p className="mt-3 max-w-[40ch] text-[1.05rem] text-[var(--muted)]">
+            Start free. Upgrade when you want new matches every day.
+          </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
@@ -151,7 +153,7 @@ export function PricingSection() {
                   type="button"
                   onClick={() => setInterval(iv)}
                   aria-pressed={active}
-                  className={`relative z-10 min-h-[44px] rounded-full px-4 font-mono text-xs font-medium transition-colors ${
+                  className={`relative z-10 min-h-[44px] rounded-full px-4 text-xs font-medium transition-colors ${
                     active ? "text-[var(--paper)]" : "text-[var(--muted)]"
                   }`}
                 >
@@ -186,7 +188,7 @@ export function PricingSection() {
                   type="button"
                   onClick={() => setOverrideCurrency(c)}
                   aria-pressed={active}
-                  className={`relative z-10 min-h-[44px] rounded-full px-4 font-mono text-xs font-medium transition-colors ${
+                  className={`relative z-10 min-h-[44px] rounded-full px-4 text-xs font-medium transition-colors ${
                     active ? "text-[var(--paper)]" : "text-[var(--muted)]"
                   }`}
                 >
@@ -235,17 +237,17 @@ export function PricingSection() {
           return (
             <div
               key={item.id}
-              className={`card-hover flex w-[86%] shrink-0 snap-center flex-col justify-between rounded-[20px] border p-6 shadow-[var(--shadow-card)] sm:p-7 md:w-auto ${
+              className={`flex w-[86%] shrink-0 snap-center flex-col justify-between rounded-[18px] border p-6 shadow-[var(--shadow-card)] sm:p-7 md:w-auto ${
                 isHero
-                  ? "glow-card border-transparent text-[var(--ink)] md:scale-[1.03]"
-                  : "glass border-[var(--border)] text-[var(--ink)]"
+                  ? "border-[var(--sprout)] bg-[var(--surface)] text-[var(--ink)] ring-1 ring-[var(--sprout)]"
+                  : "border-[var(--border)] bg-[var(--surface)] text-[var(--ink)]"
               }`}
             >
               <div className="relative z-10">
                 <div className="flex items-center justify-between gap-2">
                   <h3 className="font-heading text-2xl">{cfg.name}</h3>
                   {isHero && (
-                    <span className="rounded-full bg-[var(--sprout)] px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--primary-foreground)]">
+                    <span className="rounded-full bg-[var(--sprout)] px-3 py-1 text-[0.8rem] font-semibold text-[var(--primary-foreground)]">
                       Most popular
                     </span>
                   )}
@@ -254,7 +256,7 @@ export function PricingSection() {
                 <div className="mt-5 flex items-baseline gap-1.5">
                   <AnimatedPrice value={numericPrice} currency={currency} />
                   <span
-                    className={`font-mono text-xs ${
+                    className={`text-xs ${
                       "text-[var(--muted)]"
                     }`}
                   >
@@ -264,7 +266,7 @@ export function PricingSection() {
 
                 {item.id !== "free" && interval === "yearly" && (
                   <p
-                    className={`mt-1 font-mono text-[11px] ${
+                    className={`mt-1 text-[11px] ${
                       isHero ? "text-[var(--sunrise)]" : "text-[var(--sprout)]"
                     }`}
                   >
@@ -310,8 +312,8 @@ export function PricingSection() {
         })}
       </div>
 
-      <p className="mt-6 text-center font-mono text-xs text-[var(--muted)]">
-        <span className="md:hidden">Swipe to compare · </span>Cancel anytime.
+      <p className="mt-6 text-center text-xs text-[var(--muted)]">
+        <span className="md:hidden">Swipe to compare plans. </span>Cancel anytime.
       </p>
     </section>
   );

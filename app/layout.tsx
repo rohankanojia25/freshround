@@ -1,12 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Bricolage_Grotesque, Geist, Geist_Mono } from "next/font/google";
 import { LenisProvider } from "@/components/motion/lenis-provider";
 import { getSiteUrl } from "@/lib/site";
 import "./globals.css";
 
-const geist = Geist({
+const geist = Bricolage_Grotesque({
   subsets: ["latin"],
   variable: "--font-heading",
+  axes: ["opsz", "wdth"],
   display: "swap",
 });
 
@@ -62,8 +63,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#07090a",
-  colorScheme: "dark",
+  themeColor: "#faf7f2",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",

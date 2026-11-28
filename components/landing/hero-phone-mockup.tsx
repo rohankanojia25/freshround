@@ -66,7 +66,7 @@ export function HeroPhoneMockup() {
     >
       <div
         aria-label="Animated iPhone chat preview of Freshround"
-        className="rounded-[44px] border border-white/10 bg-[#161c1f] p-2.5 shadow-[0_0_0_1px_rgba(255,255,255,0.04),0_40px_120px_-30px_rgba(62,227,155,0.45)] transition-transform duration-200 ease-out"
+        className="rounded-[44px] border border-black/10 bg-[var(--ink)] p-2.5 shadow-[0_2px_4px_rgba(14,19,17,0.08),0_40px_80px_-30px_rgba(14,19,17,0.45)] transition-transform duration-200 ease-out"
         style={{
           transform: prefersReduced
             ? undefined

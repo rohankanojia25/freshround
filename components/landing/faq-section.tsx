@@ -28,19 +28,16 @@ export function FaqSection() {
     <section
       id="faq"
       aria-labelledby="faq-heading"
-      className="mx-auto w-full max-w-[760px] scroll-mt-24 px-5 py-20 sm:px-6 md:py-28"
+      className="mx-auto w-full max-w-[1160px] scroll-mt-20 px-5 pb-16 sm:px-8 md:pb-24"
     >
-      <div className="text-center">
-        <p className="eyebrow">FAQ</p>
-        <h2
-          id="faq-heading"
-          className="mt-3 text-balance font-heading text-[clamp(2rem,5vw,3.4rem)] leading-[1.02] text-[var(--ink)]"
-        >
-          Good <em>questions.</em>
-        </h2>
-      </div>
+      <h2
+        id="faq-heading"
+        className="font-heading text-[clamp(2rem,4.6vw,3.25rem)] leading-[1.02] text-[var(--ink)]"
+      >
+        Questions
+      </h2>
 
-      <div className="faq-accordion mt-10 border-t border-[var(--border)]">
+      <div className="faq-accordion mt-8 max-w-[760px] border-t border-[var(--border-strong)]">
         {FAQS.map((item) => (
           <details key={item.q}>
             <summary>

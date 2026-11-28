@@ -7,10 +7,10 @@ function MarqueeCard({ item }: { item: FreshCompanyChip }) {
       <div>
         <p className="text-sm font-medium text-[var(--ink)]">{item.name}</p>
         <div className="mt-1 flex items-center gap-2">
-          <span className="rounded-full bg-[var(--paper)] px-2.5 py-0.5 font-mono text-[11px] font-medium text-[var(--sprout)]">
+          <span className="rounded-full bg-[var(--paper)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--sprout)]">
             {badge}
           </span>
-          <span className="font-mono text-[11px] text-[var(--muted)]">
+          <span className="text-[11px] text-[var(--muted)]">
             {item.ageLabel}
           </span>
         </div>
@@ -36,12 +36,11 @@ export function FreshThisWeekMarquee({
       className="border-t border-[var(--border)] bg-[var(--paper)] py-16 md:py-20"
     >
       <div className="mx-auto w-full max-w-[1200px] px-4 sm:px-6">
-        <p className="eyebrow">Live from the funding wire</p>
         <h2
           id="fresh-week-heading"
           className="mt-3 font-heading text-[clamp(2.1rem,4.6vw,3.6rem)] leading-[1.08] text-[var(--ink)]"
         >
-          Fresh this <em className="italic text-[var(--sprout)]">week</em>
+          Raised this week
         </h2>
 
         {!hasEnough && (
