@@ -27,8 +27,8 @@ export default function PrivacyPage() {
       </div>
 
       <p className="mt-2 text-sm text-[var(--muted)]">
-        Operated by [COMPANY NAME PLACEHOLDER] · [COMPANY ADDRESS PLACEHOLDER] ·
-        Contact: [EMAIL PLACEHOLDER]
+        Operated by Freshround · [COMPANY ADDRESS PLACEHOLDER] ·
+        Contact: hello@freshround.app
       </p>
 
       <div className="mt-8 space-y-6 text-base leading-relaxed text-[var(--muted)]">

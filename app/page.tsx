@@ -69,8 +69,8 @@ export default async function LandingPage() {
                     aria-hidden="true"
                   />
                   <span>
-                    <HeroBadgeCount target={freshRoundsCount} /> fresh rounds
-                    tracked today
+                    <HeroBadgeCount target={freshRoundsCount} /> fresh{" "}
+                    {freshRoundsCount === 1 ? "round" : "rounds"} tracked today
                   </span>
                 </div>
               )}

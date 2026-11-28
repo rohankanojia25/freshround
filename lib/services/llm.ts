@@ -126,7 +126,7 @@ async function callLlm(
           process.env.GEMINI_FALLBACK_MODEL,
           geminiMain,
         ]
-      : [geminiMain, process.env.GEMINI_FALLBACK_MODEL];
+      : [geminiMain, process.env.GEMINI_FALLBACK_MODEL || "gemini-3.5-flash-lite"];
   const models = isGemini
     ? Array.from(
         new Set(geminiCandidates.filter((m): m is string => Boolean(m && m.trim())))
@@ -146,7 +146,7 @@ async function callLlm(
       body: JSON.stringify({
         model,
         temperature: 0.2,
-        max_tokens: options.maxTokens ?? 2000,
+        max_tokens: options.maxTokens ?? 4096,
         ...(isGemini ? { reasoning_effort: "low" } : {}),
         response_format: { type: "json_object" },
         messages: [
@@ -158,9 +158,17 @@ async function callLlm(
 
     if (res.ok) {
       const data = (await res.json()) as {
-        choices?: Array<{ message?: { content?: string } }>;
+        choices?: Array<{ message?: { content?: string | null }; finish_reason?: string }>;
       };
-      return data.choices?.[0]?.message?.content ?? "";
+      const content = data.choices?.[0]?.message?.content ?? "";
+      if (content.includes("{")) {
+        return content;
+      }
+      // Empty or cut-off answer (often thinking used up the token budget):
+      // try the next model instead of failing.
+      lastStatus = 200;
+      lastErrText = `empty answer (finish_reason: ${data.choices?.[0]?.finish_reason ?? "unknown"})`;
+      continue;
     }
 
     lastStatus = res.status;
@@ -170,6 +178,11 @@ async function callLlm(
     if (!tryNext) break;
   }
 
+  if (lastStatus === 200) {
+    throw new LlmHardError(
+      "The AI returned an empty answer. Please try again in a moment."
+    );
+  }
   if (lastStatus === 503 || lastStatus === 500) {
     throw new LlmHardError(
       "Our AI provider is busy right now. Please try again in a minute."
@@ -338,7 +351,7 @@ export async function enrichStartupEventsBatch(
     'Return ONLY valid JSON: {"items": [ {"index": number, ...fields} ]} with exactly one entry per input item, where fields are:',
     '  "is_startup": boolean,',
     '  "name": string,',
-    '  "domain": string (company website domain e.g. "acme.ai", or ""),',
+    '  "domain": string (the company\'s official website domain e.g. "acme.ai"; if the item does not state it but you are confident of the official domain for that exact company, give it; otherwise ""),',
     '  "description": string (1-2 concise sentences),',
     '  "stage": "pre-seed" | "seed" | "series-a" | "series-b" | "later" | "unknown",',
     '  "amount_raised": string | null (e.g. "$4M", "₹25 Cr"),',
@@ -347,6 +360,7 @@ export async function enrichStartupEventsBatch(
     '  "remote_friendly": boolean,',
     '  "industries": string[] (max 5),',
     '  "hiring_signals": string[] (max 5)',
+    "Startups include young private companies at pre-seed to Series B, and newly launched products from small teams (e.g. Product Hunt, YC, Hacker News hiring posts).",
   ].join("\n");
 
   const userPrompt = events

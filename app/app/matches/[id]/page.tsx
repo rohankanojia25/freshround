@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import { safeTimezone } from "@/lib/services/matching";
+import { decodeEntities } from "@/lib/text";
 
 export const metadata = {
   title: "Match details",
@@ -58,7 +59,7 @@ function formatDate(iso: string | null | undefined, timezone: string): string {
 }
 
 function snippet(text: string, max = 220): string {
-  const clean = text.replace(/\s+/g, " ").trim();
+  const clean = decodeEntities(text).replace(/\s+/g, " ").trim();
   return clean.length > max ? `${clean.slice(0, max).trimEnd()}…` : clean;
 }
 
@@ -168,7 +169,9 @@ async function MatchDetails({ params }: { params: Promise<{ id: string }> }) {
         </div>
 
         {company.description && (
-          <p className="mt-5 max-w-[62ch] text-[var(--ink)]">{company.description}</p>
+          <p className="mt-5 max-w-[62ch] text-[var(--ink)]">
+            {decodeEntities(company.description)}
+          </p>
         )}
 
         <div className="mt-6 flex flex-col gap-3 sm:flex-row">
@@ -295,7 +298,7 @@ async function MatchDetails({ params }: { params: Promise<{ id: string }> }) {
                   rel="noopener noreferrer"
                   className="mt-1 inline-flex items-start gap-1 text-sm font-medium text-[var(--ink)] hover:underline"
                 >
-                  {ev.title}
+                  {decodeEntities(ev.title)}
                   <ExternalLink className="mt-0.5 h-3 w-3 shrink-0" aria-hidden="true" />
                 </a>
                 {ev.raw_text && (

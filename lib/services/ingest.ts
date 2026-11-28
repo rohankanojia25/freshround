@@ -72,7 +72,20 @@ export async function runIngestPipeline(): Promise<IngestRunSummary> {
       for (const row of existingRows ?? []) {
         if (row.url) existingUrlSet.add(row.url);
       }
+
+      // Articles already checked and rejected in earlier runs.
+      // (Table from migration 0011; ignored if it doesn't exist yet.)
+      const { data: seenRows } = await admin
+        .from("ingest_seen_urls")
+        .select("url")
+        .in("url", candidateUrls);
+      for (const row of seenRows ?? []) {
+        if (row.url) existingUrlSet.add(row.url);
+      }
     }
+
+    // URLs rejected in this run, remembered so the next run moves on.
+    const rejectedUrls: string[] = [];
 
     const newEvents = Array.from(uniqueByUrl.values()).filter((ev) => {
       if (existingUrlSet.has(ev.url)) {
@@ -98,6 +111,7 @@ export async function runIngestPipeline(): Promise<IngestRunSummary> {
         const out = await enrichStartupEventsBatch(slice);
         enrichedResults = slice.map((ev, idx) => {
           const enriched = out[idx];
+          if (!enriched) rejectedUrls.push(ev.url);
           return enriched
             ? { status: "fulfilled" as const, value: { ev, enriched } }
             : {
@@ -126,6 +140,7 @@ export async function runIngestPipeline(): Promise<IngestRunSummary> {
         const { ev, enriched } = result.value;
         if (!enriched.is_startup || !enriched.domain || !enriched.name) {
           counts.skipped_non_startups += 1;
+          rejectedUrls.push(ev.url);
           continue;
         }
 
@@ -227,6 +242,20 @@ export async function runIngestPipeline(): Promise<IngestRunSummary> {
             counts.inserted_events += 1;
           }
         }
+      }
+    }
+
+    if (rejectedUrls.length > 0) {
+      const { error: seenErr } = await admin
+        .from("ingest_seen_urls")
+        .upsert(
+          rejectedUrls.map((url) => ({ url })),
+          { onConflict: "url", ignoreDuplicates: true }
+        );
+      if (seenErr) {
+        errors.push(
+          `Could not remember skipped articles (run migration 0011): ${seenErr.message}`
+        );
       }
     }
   } finally {

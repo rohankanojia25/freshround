@@ -1,3 +1,4 @@
+import { decodeEntities } from "@/lib/text";
 import { XMLParser } from "fast-xml-parser";
 import { RSS_FEEDS } from "@/lib/config/news-feeds";
 
@@ -16,12 +17,8 @@ const REQUEST_TIMEOUT_MS = 10000;
 const USER_AGENT = "FreshroundBot/1.0 (+https://freshround.app)";
 
 function stripHtml(input: string): string {
-  return input
-    .replace(/<[^>]+>/g, " ")
-    .replace(/&nbsp;/gi, " ")
-    .replace(/&amp;/gi, "&")
-    .replace(/&lt;/gi, "<")
-    .replace(/&gt;/gi, ">")
+  // Decode twice: some feeds double-encode (e.g. &amp;#8217;).
+  return decodeEntities(decodeEntities(input.replace(/<[^>]+>/g, " ")))
     .replace(/\s+/g, " ")
     .trim();
 }

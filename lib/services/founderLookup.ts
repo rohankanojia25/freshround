@@ -220,7 +220,8 @@ export async function lookupFounderForCompany(params: {
       usage: usageBefore,
       careersUrl: `https://${domain}/careers`,
       contactUrl: `https://${domain}`,
-      message: "Couldn't find a verified email",
+      message:
+        "Founder email search is temporarily unavailable. Try the company's careers or contact page for now.",
     };
   }
 

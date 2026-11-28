@@ -26,8 +26,8 @@ export default function TermsPage() {
       </div>
 
       <p className="mt-2 text-sm text-[var(--muted)]">
-        Operated by [COMPANY NAME PLACEHOLDER] · [COMPANY ADDRESS PLACEHOLDER] ·
-        Contact: [EMAIL PLACEHOLDER]
+        Operated by Freshround · [COMPANY ADDRESS PLACEHOLDER] ·
+        Contact: hello@freshround.app
       </p>
 
       <div className="mt-8 space-y-6 text-base leading-relaxed text-[var(--muted)]">
@@ -73,7 +73,7 @@ export default function TermsPage() {
           </p>
           <p>
             If you experience a billing error or are unsatisfied within 7 days
-            of your first paid charge, email [EMAIL PLACEHOLDER] for a full
+            of your first paid charge, email hello@freshround.app for a full
             refund review.
           </p>
         </section>
