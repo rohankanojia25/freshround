@@ -3,13 +3,13 @@
 import { motion, useReducedMotion } from "framer-motion";
 
 const WORDS = [
-  { text: "They", accent: false },
-  { text: "just", accent: false },
-  { text: "raised.", accent: false },
-  { text: "Now", accent: false },
-  { text: "they're", accent: false },
-  { text: "hiring", accent: true },
-  { text: "you.", accent: true },
+  { text: "Get", accent: false },
+  { text: "hired", accent: false },
+  { text: "by", accent: false },
+  { text: "startups", accent: false },
+  { text: "that", accent: false },
+  { text: "just", accent: true },
+  { text: "raised.", accent: true },
 ];
 
 export function HeroHeadline() {
@@ -17,17 +17,16 @@ export function HeroHeadline() {
 
   if (prefersReduced) {
     return (
-      <h1 className="font-heading text-[clamp(2.8rem,7vw,5.6rem)] leading-[1.0] tracking-[-0.02em] text-[var(--ink)]">
-        They just raised. Now they&apos;re{" "}
-        <em className="italic text-[var(--sprout)]">hiring you</em>.
+      <h1 className="font-heading text-[clamp(2.6rem,7.4vw,5.4rem)] leading-[0.98] tracking-[-0.045em] text-[var(--ink)]">
+        Get hired by startups that <em>just raised.</em>
       </h1>
     );
   }
 
   return (
     <h1
-      aria-label="They just raised. Now they're hiring you."
-      className="font-heading text-[clamp(2.8rem,7vw,5.6rem)] leading-[1.0] tracking-[-0.02em] text-[var(--ink)]"
+      aria-label="Get hired by startups that just raised."
+      className="font-heading text-[clamp(2.6rem,7.4vw,5.4rem)] leading-[0.98] tracking-[-0.045em] text-[var(--ink)]"
     >
       {WORDS.map((word, index) => (
         <motion.span
@@ -43,7 +42,7 @@ export function HeroHeadline() {
           className="inline-block"
         >
           {word.accent ? (
-            <em className="italic text-[var(--sprout)]">{word.text}</em>
+            <em>{word.text}</em>
           ) : (
             word.text
           )}

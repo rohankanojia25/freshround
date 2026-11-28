@@ -27,7 +27,8 @@ export default function LoginPage({
   searchParams: Promise<{ setup?: string; error?: string }>;
 }) {
   return (
-    <main className="flex min-h-[100dvh] flex-col items-center justify-center px-4 py-12">
+    <main className="bg-grid relative flex min-h-[100dvh] flex-col items-center justify-center overflow-hidden px-4 py-12">
+      <div className="aurora" aria-hidden="true" />
       <Suspense fallback={<div className="h-96 w-full max-w-md rounded-[20px] bg-[var(--surface)]" />}>
         <LoginContent searchParams={searchParams} />
       </Suspense>

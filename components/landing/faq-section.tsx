@@ -2,36 +2,24 @@ import { Plus } from "lucide-react";
 
 const FAQS = [
   {
+    q: "Will anything send without me?",
+    a: "Never. You approve every email and follow-up. Emails go from your own Gmail, or you copy them.",
+  },
+  {
+    q: "Which startups do you find?",
+    a: "Young companies (pre-seed to Series B) in India and worldwide that just raised, launched, or started hiring.",
+  },
+  {
     q: "Do you guarantee a job?",
-    a: "No. Freshround gives you higher-signal timing, verified founder emails, and sharper cold notes—but hiring decisions always belong to the startup.",
-  },
-  {
-    q: "What about visa sponsorship (F-1, OPT, H-1B)?",
-    a: "We never promise visa sponsorship. During onboarding you can note your work authorization or location context, and we mention it only where relevant without making guarantees.",
-  },
-  {
-    q: "Will Freshround ever send an email without my permission?",
-    a: "Never. Every initial email and every follow-up requires your explicit approval. Nothing leaves your inbox unless you tap Send.",
-  },
-  {
-    q: "How do follow-ups work?",
-    a: "On Starter and Pro, you can enable up to 2 follow-ups on threads you approved. Follow-ups stop the instant you mark 'Got a reply' or tap Cancel.",
+    a: "No. We get you in front of the right founder at the right time. The hiring decision is theirs.",
   },
   {
     q: "Do you scrape LinkedIn?",
-    a: "No. We never scrape LinkedIn. You upload your resume (PDF or DOCX) or paste your background text, and share your preferences in a short chat.",
+    a: "No. You upload your resume or paste your experience. You can delete all your data in one tap.",
   },
   {
-    q: "Which startups are included?",
-    a: "Early-stage startups (pre-seed through Series B) across India and global hubs that recently raised a round, launched a product, or started hiring.",
-  },
-  {
-    q: "Can I use Freshround without connecting Gmail?",
-    a: "Yes. On the Free plan—or anytime you prefer—you can copy any drafted email or open it in your default mail app via mailto.",
-  },
-  {
-    q: "How do I delete my data?",
-    a: "In Profile settings, tap 'Delete all my data' to hard-delete your account rows, uploaded resume files, and any connected OAuth tokens.",
+    q: "Visa sponsorship?",
+    a: "We never promise it. If you add your work status, we mention it only where it matters.",
   },
 ];
 
@@ -40,39 +28,28 @@ export function FaqSection() {
     <section
       id="faq"
       aria-labelledby="faq-heading"
-      className="mx-auto w-full max-w-[1200px] px-4 py-20 sm:px-6 md:py-28"
+      className="mx-auto w-full max-w-[760px] scroll-mt-24 px-5 py-20 sm:px-6 md:py-28"
     >
-      <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
-        <div className="lg:col-span-5">
-          <p className="eyebrow">FAQ</p>
-          <h2
-            id="faq-heading"
-            className="mt-3 font-heading text-[clamp(2.1rem,4.6vw,3.6rem)] leading-[1.08] text-[var(--ink)]"
-          >
-            Questions, <em className="italic text-[var(--sprout)]">answered</em>
-          </h2>
-          <p className="mt-4 max-w-[42ch] text-[var(--muted)]">
-            No hype, no hidden terms. Everything you need to know before your
-            first morning digest.
-          </p>
-        </div>
+      <div className="text-center">
+        <p className="eyebrow">FAQ</p>
+        <h2
+          id="faq-heading"
+          className="mt-3 text-balance font-heading text-[clamp(2rem,5vw,3.4rem)] leading-[1.02] text-[var(--ink)]"
+        >
+          Good <em>questions.</em>
+        </h2>
+      </div>
 
-        <div className="faq-accordion border-t border-[var(--border)] lg:col-span-7">
-          {FAQS.map((item) => (
-            <details key={item.q}>
-              <summary>
-                <span>{item.q}</span>
-                <Plus
-                  className="faq-plus h-5 w-5 text-[var(--muted)]"
-                  aria-hidden="true"
-                />
-              </summary>
-              <div className="max-w-[62ch] pb-5 text-base leading-relaxed text-[var(--muted)]">
-                {item.a}
-              </div>
-            </details>
-          ))}
-        </div>
+      <div className="faq-accordion mt-10 border-t border-[var(--border)]">
+        {FAQS.map((item) => (
+          <details key={item.q}>
+            <summary>
+              <span>{item.q}</span>
+              <Plus className="faq-plus h-4 w-4 text-[var(--sprout)]" aria-hidden="true" />
+            </summary>
+            <p className="pb-5 text-[var(--muted)]">{item.a}</p>
+          </details>
+        ))}
       </div>
     </section>
   );

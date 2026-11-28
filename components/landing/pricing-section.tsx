@@ -123,23 +123,17 @@ export function PricingSection() {
     <section
       id="pricing"
       aria-labelledby="pricing-heading"
-      className="mx-auto w-full max-w-[1200px] px-4 py-20 sm:px-6 md:py-28"
+      className="mx-auto w-full max-w-[1120px] scroll-mt-24 px-5 py-20 sm:px-6 md:py-28"
     >
       <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
         <div className="max-w-[62ch]">
           <p className="eyebrow">Plans</p>
           <h2
             id="pricing-heading"
-            className="mt-3 font-heading text-[clamp(2.1rem,4.6vw,3.6rem)] leading-[1.08] text-[var(--ink)]"
+            className="mt-3 text-balance font-heading text-[clamp(2rem,5vw,3.4rem)] leading-[1.02] text-[var(--ink)]"
           >
-            Simple pricing,{" "}
-            <em className="italic text-[var(--sprout)]">cheaper</em> than the
-            alternatives.
+            Start free. <em>Upgrade when it works.</em>
           </h2>
-          <p className="mt-4 text-[var(--muted)]">
-            Start free with 3 matches. Upgrade only when you want daily founder
-            outreach.
-          </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
@@ -215,7 +209,7 @@ export function PricingSection() {
         </div>
       </div>
 
-      <div className="mt-12 grid items-stretch gap-6 md:grid-cols-3">
+      <div className="no-scrollbar -mx-5 mt-10 flex snap-x snap-mandatory items-stretch gap-4 overflow-x-auto px-5 pb-2 md:mx-0 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible md:px-0 md:pb-0">
         {PLAN_ITEMS.map((item) => {
           const cfg = PLAN_CONFIGS[item.id];
           const numericPrice =
@@ -241,17 +235,17 @@ export function PricingSection() {
           return (
             <div
               key={item.id}
-              className={`card-hover flex flex-col justify-between rounded-[20px] border p-7 shadow-[var(--shadow-card)] ${
+              className={`card-hover flex w-[86%] shrink-0 snap-center flex-col justify-between rounded-[20px] border p-6 shadow-[var(--shadow-card)] sm:p-7 md:w-auto ${
                 isHero
-                  ? "paper-grain border-[var(--ink)] bg-[var(--ink)] text-[var(--paper)] md:scale-[1.03]"
-                  : "border-[var(--border)] bg-[var(--surface)] text-[var(--ink)]"
+                  ? "glow-card border-transparent text-[var(--ink)] md:scale-[1.03]"
+                  : "glass border-[var(--border)] text-[var(--ink)]"
               }`}
             >
               <div className="relative z-10">
                 <div className="flex items-center justify-between gap-2">
-                  <h3 className="font-heading text-3xl">{cfg.name}</h3>
+                  <h3 className="font-heading text-2xl">{cfg.name}</h3>
                   {isHero && (
-                    <span className="rounded-full bg-[var(--sunrise)] px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--ink)]">
+                    <span className="rounded-full bg-[var(--sprout)] px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--primary-foreground)]">
                       Most popular
                     </span>
                   )}
@@ -261,7 +255,7 @@ export function PricingSection() {
                   <AnimatedPrice value={numericPrice} currency={currency} />
                   <span
                     className={`font-mono text-xs ${
-                      isHero ? "text-[var(--paper)]/70" : "text-[var(--muted)]"
+                      "text-[var(--muted)]"
                     }`}
                   >
                     {periodLabel}
@@ -282,7 +276,7 @@ export function PricingSection() {
 
                 <p
                   className={`mt-2 text-sm ${
-                    isHero ? "text-[var(--paper)]/75" : "text-[var(--muted)]"
+                    "text-[var(--muted)]"
                   }`}
                 >
                   {item.tagline}
@@ -305,7 +299,7 @@ export function PricingSection() {
                 href="/login"
                 className={`relative z-10 mt-8 ${
                   isHero
-                    ? "inline-flex min-h-[52px] w-full items-center justify-center rounded-full bg-[var(--paper)] px-6 font-medium text-[var(--ink)] transition-transform active:scale-[0.97]"
+                    ? "btn-primary w-full"
                     : "btn-secondary w-full"
                 }`}
               >
@@ -316,8 +310,8 @@ export function PricingSection() {
         })}
       </div>
 
-      <p className="mt-8 text-center font-mono text-xs text-[var(--muted)]">
-        Cancel anytime. Nothing sends without your approval.
+      <p className="mt-6 text-center font-mono text-xs text-[var(--muted)]">
+        <span className="md:hidden">Swipe to compare · </span>Cancel anytime.
       </p>
     </section>
   );

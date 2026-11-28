@@ -487,7 +487,7 @@ export function DraftEditor({
               <button
                 type="button"
                 onClick={handleCopy}
-                className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-full bg-[var(--ink)] px-4 text-sm font-medium text-[var(--paper)]"
+                className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-full bg-[var(--sprout)] shadow-[0_8px_30px_-10px_rgba(62,227,155,0.6)] px-4 text-sm font-medium text-[var(--primary-foreground)] font-semibold"
               >
                 {copied ? (
                   <>
@@ -522,7 +522,7 @@ export function DraftEditor({
                   setConfirmOpen(true);
                 }
               }}
-              className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-full bg-[var(--ink)] px-4 font-mono text-xs font-medium uppercase tracking-wider text-[var(--paper)]"
+              className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-full bg-[var(--sprout)] shadow-[0_8px_30px_-10px_rgba(62,227,155,0.6)] px-4 font-mono text-xs font-medium uppercase tracking-wider text-[var(--primary-foreground)] font-semibold"
             >
               <Send className="h-4 w-4" aria-hidden="true" />
               SEND

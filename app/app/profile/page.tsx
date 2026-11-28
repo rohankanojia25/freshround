@@ -3,7 +3,6 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { ArrowRight, LogOut, User } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
-import { ThemeSettingsControl } from "@/components/theme-toggle";
 import { ResumeAdviceCard } from "@/components/profile/resume-advice-card";
 import { GmailConnectionCard } from "@/components/profile/gmail-connection-card";
 import { DigestSettingsCard } from "@/components/profile/digest-settings-card";
@@ -141,13 +140,6 @@ export default function ProfilePage() {
         <ProfileDetails />
       </Suspense>
 
-      <section className="rounded-[20px] border border-[var(--border)] bg-[var(--surface)] p-6 shadow-[var(--shadow-card)]">
-        <h2 className="font-heading text-2xl text-[var(--text)]">Appearance</h2>
-        <p className="mt-1 mb-4 text-sm text-[var(--muted)]">
-          Follows your system theme by default.
-        </p>
-        <ThemeSettingsControl />
-      </section>
 
       <DataControlsCard />
 

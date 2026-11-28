@@ -81,7 +81,7 @@ export function LoginForm({
   }
 
   return (
-    <div className="w-full max-w-md rounded-[20px] border border-[var(--border)] bg-[var(--surface)] p-6 shadow-[var(--shadow-card)] sm:p-8">
+    <div className="glow-card relative z-10 w-full max-w-md p-6 sm:p-8">
       <Link
         href="/"
         className="mb-6 inline-flex min-h-[44px] items-center gap-2 text-lg font-medium text-[var(--text)]"

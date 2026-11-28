@@ -66,7 +66,7 @@ export function HeroPhoneMockup() {
     >
       <div
         aria-label="Animated iPhone chat preview of Freshround"
-        className="rounded-[44px] border border-[var(--ink)]/20 bg-[var(--ink)] p-2.5 shadow-[var(--shadow-card)] transition-transform duration-200 ease-out"
+        className="rounded-[44px] border border-white/10 bg-[#161c1f] p-2.5 shadow-[0_0_0_1px_rgba(255,255,255,0.04),0_40px_120px_-30px_rgba(62,227,155,0.45)] transition-transform duration-200 ease-out"
         style={{
           transform: prefersReduced
             ? undefined
@@ -81,7 +81,7 @@ export function HeroPhoneMockup() {
               9:41
             </span>
             <div
-              className="h-5 w-24 rounded-full bg-[var(--ink)]"
+              className="h-5 w-24 rounded-full bg-black"
               aria-hidden="true"
             />
             <span className="font-mono text-[10px] text-[var(--muted)]">
@@ -164,7 +164,7 @@ export function HeroPhoneMockup() {
                   Northwind&apos;s growth engine. Open to a 15-min call next week?
                 </p>
                 <div className="mt-2.5 flex items-center gap-1.5 font-mono text-[10px] font-semibold">
-                  <span className="rounded-full bg-[var(--ink)] px-2.5 py-1 text-[var(--paper)]">
+                  <span className="rounded-full bg-[var(--sprout)] px-2.5 py-1 text-[var(--primary-foreground)]">
                     SEND
                   </span>
                   <span className="rounded-full border border-[var(--border)] px-2.5 py-1 text-[var(--muted)]">
@@ -239,7 +239,7 @@ function ChatBubble({
       transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
       className={
         isUser
-          ? "ml-auto max-w-[75%] rounded-[18px] rounded-br-[4px] bg-[var(--ink)] px-3.5 py-2 text-[var(--paper)]"
+          ? "ml-auto max-w-[75%] rounded-[18px] rounded-br-[4px] bg-[var(--sprout)] px-3.5 py-2 text-[var(--primary-foreground)]"
           : `mr-auto w-full max-w-[92%] rounded-[18px] rounded-bl-[4px] border ${
               isCard
                 ? "border-[var(--sunrise)]/60 bg-[var(--surface)]"

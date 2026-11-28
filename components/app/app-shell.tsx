@@ -62,14 +62,16 @@ export function AppShell({
   return (
     <div className="flex min-h-[100dvh] flex-col bg-[var(--paper)] md:flex-row">
       {/* Desktop Left Sidebar */}
-      <aside className="hidden w-64 shrink-0 border-r border-[var(--border)] bg-[var(--surface)] md:sticky md:top-0 md:flex md:h-[100dvh] md:flex-col md:justify-between md:self-start md:overflow-y-auto">
+      <aside className="hidden w-64 shrink-0 border-r border-[var(--border)] bg-[var(--surface)]/60 backdrop-blur-xl md:sticky md:top-0 md:flex md:h-[100dvh] md:flex-col md:justify-between md:self-start md:overflow-y-auto">
         <div className="p-4">
           <Link
             href="/app/matches"
             className="mb-6 flex min-h-[44px] items-center gap-2 px-2 text-[var(--ink)]"
           >
-            <Sprout className="h-5 w-5 text-[var(--sprout)]" aria-hidden="true" />
-            <span className="font-heading text-2xl tracking-tight">freshround</span>
+            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[var(--sprout)]/15 ring-1 ring-[var(--sprout)]/40">
+              <Sprout className="h-4 w-4 text-[var(--sprout)]" aria-hidden="true" />
+            </span>
+            <span className="font-heading text-lg tracking-tight">freshround</span>
           </Link>
 
           <nav aria-label="App navigation" className="space-y-1">
