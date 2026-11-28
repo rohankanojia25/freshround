@@ -166,8 +166,24 @@ class HunterProvider implements EmailFinderProvider {
   }
 }
 
+type ProspeoPerson = {
+  person_id?: string;
+  first_name?: string | null;
+  last_name?: string | null;
+  full_name?: string | null;
+  current_job_title?: string | null;
+  email?: { status?: string | null; revealed?: boolean; email?: string | null } | null;
+};
+
+/**
+ * Prospeo (current API): /search-person finds people at a company,
+ * /enrich-person reveals a verified email. Docs: https://prospeo.io/api-docs
+ */
 class ProspeoProvider implements EmailFinderProvider {
   readonly id = "prospeo" as const;
+
+  // Emails Prospeo already verified during this request (enrich with only_verified_email).
+  private verified = new Map<string, number>();
 
   private get apiKey(): string {
     return process.env.PROSPEO_API_KEY || "";
@@ -177,40 +193,89 @@ class ProspeoProvider implements EmailFinderProvider {
     return Boolean(this.apiKey);
   }
 
+  private async post<T>(path: string, body: unknown) {
+    return fetchJsonWithTimeout<T & { error?: boolean; error_code?: string }>(
+      `https://api.prospeo.io/${path}`,
+      {
+        method: "POST",
+        headers: {
+          "content-type": "application/json",
+          "X-KEY": this.apiKey,
+        },
+        body: JSON.stringify(body),
+      }
+    );
+  }
+
+  /** Reveal a verified email for one person. Costs 1 credit only when found. */
+  private async enrich(data: Record<string, string>): Promise<ProspeoPerson | null> {
+    const { ok, data: res } = await this.post<{ person?: ProspeoPerson }>(
+      "enrich-person",
+      { only_verified_email: true, data }
+    );
+    if (!ok || !res || res.error || !res.person) return null;
+    const email = res.person.email?.email?.trim().toLowerCase();
+    const status = (res.person.email?.status || "").toUpperCase();
+    if (email && email.includes("@") && status === "VERIFIED") {
+      this.verified.set(email, 95);
+      return { ...res.person, email: { ...res.person.email, email } };
+    }
+    return null;
+  }
+
+  private async searchPeople(domain: string): Promise<ProspeoPerson[]> {
+    const attempts = [
+      { person_seniority: { include: ["Founder/Owner"] } },
+      {
+        person_job_title: {
+          include: ["founder", "ceo", "cto", "chief executive"],
+          match_mode: "CONTAINS",
+        },
+      },
+    ];
+    for (const extra of attempts) {
+      const { ok, data } = await this.post<{
+        results?: Array<{ person?: ProspeoPerson }>;
+      }>("search-person", {
+        page: 1,
+        filters: { company: { websites: { include: [domain] } }, ...extra },
+      });
+      const people = (ok && data?.results ? data.results : [])
+        .map((r) => r.person)
+        .filter((p): p is ProspeoPerson => Boolean(p?.person_id));
+      if (people.length > 0) return people;
+    }
+    return [];
+  }
+
   async domainSearch(domain: string): Promise<DomainCandidate[]> {
     if (!this.apiKey) return [];
-    const { ok, data } = await fetchJsonWithTimeout<{
-      response?: {
-        email_list?: Array<{
-          email?: string;
-          first_name?: string;
-          last_name?: string;
-          position?: string;
-          verification?: { status?: string };
-        }>;
-      };
-    }>("https://api.prospeo.io/domain-search", {
-      method: "POST",
-      headers: {
-        "content-type": "application/json",
-        "X-KEY": this.apiKey,
-      },
-      body: JSON.stringify({ company: domain, limit: 10 }),
-    });
-
-    if (!ok || !data?.response?.email_list) return [];
-
-    return data.response.email_list
-      .filter((e) => e.email && isFounderTitle(e.position))
-      .map((e) => ({
-        name: `${e.first_name ?? ""} ${e.last_name ?? ""}`.trim() || "Founder",
-        firstName: e.first_name ?? "",
-        lastName: e.last_name ?? "",
-        title: e.position ?? "Founder",
-        email: e.email!.toLowerCase(),
-        confidence: e.verification?.status === "VALID" ? 92 : 70,
+    const people = await this.searchPeople(domain);
+    // Founders first; only reveal up to 2 to keep credit use low.
+    const ranked = [...people].sort(
+      (a, b) =>
+        Number(isFounderTitle(b.current_job_title)) -
+        Number(isFounderTitle(a.current_job_title))
+    );
+    const out: DomainCandidate[] = [];
+    for (const person of ranked.slice(0, 2)) {
+      const enriched = await this.enrich({ person_id: person.person_id! });
+      const email = enriched?.email?.email;
+      if (!enriched || !email) continue;
+      const first = enriched.first_name ?? person.first_name ?? "";
+      const last = enriched.last_name ?? person.last_name ?? "";
+      out.push({
+        name: (enriched.full_name || `${first} ${last}`).trim() || "Founder",
+        firstName: first,
+        lastName: last,
+        title: enriched.current_job_title || person.current_job_title || "Founder",
+        email,
+        confidence: 95,
         source: "prospeo",
-      }));
+      });
+      break; // one verified founder is enough
+    }
+    return out;
   }
 
   async findEmail(params: {
@@ -218,68 +283,25 @@ class ProspeoProvider implements EmailFinderProvider {
     firstName: string;
     lastName: string;
   }): Promise<EmailFindResult | null> {
-    if (!this.apiKey || !params.firstName) return null;
-    const { ok, data } = await fetchJsonWithTimeout<{
-      response?: {
-        email?: string;
-        email_status?: string;
-      };
-    }>("https://api.prospeo.io/email-finder", {
-      method: "POST",
-      headers: {
-        "content-type": "application/json",
-        "X-KEY": this.apiKey,
-      },
-      body: JSON.stringify({
-        first_name: params.firstName,
-        last_name: params.lastName,
-        company: params.domain,
-      }),
+    if (!this.apiKey || !params.firstName || !params.lastName) return null;
+    const person = await this.enrich({
+      first_name: params.firstName,
+      last_name: params.lastName,
+      company_website: params.domain,
     });
-
-    if (!ok || !data?.response?.email) return null;
-    return {
-      email: data.response.email.toLowerCase(),
-      confidence: data.response.email_status === "VALID" ? 92 : 70,
-      source: "prospeo",
-    };
+    const email = person?.email?.email;
+    if (!email) return null;
+    return { email, confidence: 95, source: "prospeo" };
   }
 
   async verifyEmail(email: string): Promise<EmailVerifyResult> {
-    if (!this.apiKey) {
-      return { email, status: "unknown", confidence: 0, source: "prospeo" };
+    const key = email.trim().toLowerCase();
+    const confidence = this.verified.get(key);
+    // Prospeo only returns emails it has verified (only_verified_email: true).
+    if (confidence) {
+      return { email: key, status: "valid", confidence, source: "prospeo" };
     }
-    const { ok, data } = await fetchJsonWithTimeout<{
-      response?: { email_status?: string };
-    }>("https://api.prospeo.io/email-verifier", {
-      method: "POST",
-      headers: {
-        "content-type": "application/json",
-        "X-KEY": this.apiKey,
-      },
-      body: JSON.stringify({ email }),
-    });
-
-    const raw = data?.response?.email_status?.toUpperCase();
-    if (!ok || !raw) {
-      return { email, status: "unknown", confidence: 0, source: "prospeo" };
-    }
-
-    const status: EmailVerifyResult["status"] =
-      raw === "VALID"
-        ? "valid"
-        : raw === "CATCH_ALL"
-          ? "accept_all"
-          : raw === "INVALID"
-            ? "invalid"
-            : "unknown";
-
-    return {
-      email: email.toLowerCase(),
-      status,
-      confidence: status === "valid" ? 92 : status === "accept_all" ? 60 : 10,
-      source: "prospeo",
-    };
+    return { email: key, status: "unknown", confidence: 0, source: "prospeo" };
   }
 }
 
