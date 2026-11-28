@@ -5,6 +5,8 @@ import { extractedProfileSchema } from "@/lib/schemas/onboarding";
 import { generateColdEmailDraft } from "@/lib/services/llm";
 import { getPlanConfig } from "@/lib/config/plans";
 
+export const maxDuration = 60;
+
 export async function POST(request: Request) {
   try {
     const supabase = await createClient();

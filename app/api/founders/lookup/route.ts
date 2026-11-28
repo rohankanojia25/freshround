@@ -3,6 +3,8 @@ import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
 import { lookupFounderForCompany } from "@/lib/services/founderLookup";
 
+export const maxDuration = 60;
+
 const lookupSchema = z.object({
   matchId: z.string().uuid(),
 });

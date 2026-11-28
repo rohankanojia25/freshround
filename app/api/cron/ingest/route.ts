@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 import { runIngestPipeline } from "@/lib/services/ingest";
 
+export const maxDuration = 60;
+
 function isAuthorizedCron(request: Request): boolean {
   const secret = process.env.CRON_SECRET;
   if (!secret) return false;

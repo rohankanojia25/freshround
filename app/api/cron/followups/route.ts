@@ -4,6 +4,8 @@ import { send } from "@/lib/services/gmail";
 import { generateFollowupDraft } from "@/lib/services/llm";
 import { safeTimezone } from "@/lib/services/matching";
 
+export const maxDuration = 60;
+
 function isAuthorizedCron(request: Request): boolean {
   const secret = process.env.CRON_SECRET;
   if (!secret) return false;

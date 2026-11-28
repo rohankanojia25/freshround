@@ -58,7 +58,7 @@ async function callLlm(systemPrompt: string, userPrompt: string): Promise<string
         "anthropic-version": "2023-06-01",
       },
       body: JSON.stringify({
-        model: process.env.ANTHROPIC_MODEL || "claude-3-5-haiku-latest",
+        model: process.env.ANTHROPIC_MODEL || "claude-haiku-5-5",
         max_tokens: 1400,
         temperature: 0.2,
         system: systemPrompt,

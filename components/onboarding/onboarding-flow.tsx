@@ -20,6 +20,21 @@ import {
   type ExtractedProfile,
 } from "@/lib/schemas/onboarding";
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+async function readJson(res: Response): Promise<Record<string, any>> {
+  const text = await res.text();
+  try {
+    return JSON.parse(text);
+  } catch {
+    const timedOut = res.status === 504 || /TIMEOUT/i.test(text);
+    return {
+      error: timedOut
+        ? "That took too long. Try again, or paste your experience as text."
+        : `Server error (${res.status}). Please try again in a minute.`,
+    };
+  }
+}
+
 type InputMode = "upload" | "linkedin" | "freeform";
 
 const TOTAL_STEPS = 9;
@@ -147,7 +162,7 @@ export function OnboardingFlow({
         method: "POST",
         body: formData,
       });
-      const data = await res.json();
+      const data = await readJson(res);
       if (!res.ok) {
         setError(data.error || "Could not extract profile.");
         return;
@@ -247,7 +262,7 @@ export function OnboardingFlow({
           preferences,
         }),
       });
-      const data = await res.json();
+      const data = await readJson(res);
       if (!res.ok) {
         setError(data.error || "Could not save onboarding.");
         return;

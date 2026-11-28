@@ -1,10 +1,17 @@
 import { NextResponse } from "next/server";
 import { PDFParse } from "pdf-parse";
+import { getData as getPdfWorkerData } from "pdf-parse/worker";
 import mammoth from "mammoth";
 import { createClient } from "@/lib/supabase/server";
 import { extractProfile } from "@/lib/services/llm";
 
 const MAX_FILE_BYTES = 5 * 1024 * 1024; // 5 MB
+
+export const maxDuration = 60;
+
+// Embed the pdf.js worker so it works on Vercel (the worker file is not
+// traced into the serverless bundle otherwise).
+PDFParse.setWorker(getPdfWorkerData());
 
 export async function POST(request: Request) {
   try {

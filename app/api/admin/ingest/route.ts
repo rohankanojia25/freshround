@@ -3,6 +3,8 @@ import { createClient } from "@/lib/supabase/server";
 import { isAdminEmail } from "@/lib/auth/admin";
 import { runIngestPipeline } from "@/lib/services/ingest";
 
+export const maxDuration = 60;
+
 export async function POST() {
   try {
     const supabase = await createClient();

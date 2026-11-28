@@ -4,6 +4,8 @@ import { refineDraftRequestSchema } from "@/lib/schemas/drafts";
 import { extractedProfileSchema } from "@/lib/schemas/onboarding";
 import { refineColdEmailDraft } from "@/lib/services/llm";
 
+export const maxDuration = 60;
+
 export async function POST(request: Request) {
   try {
     const supabase = await createClient();

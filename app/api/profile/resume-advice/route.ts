@@ -6,6 +6,8 @@ import {
 } from "@/lib/schemas/onboarding";
 import { getResumeAdvice } from "@/lib/services/llm";
 
+export const maxDuration = 60;
+
 export async function POST() {
   try {
     const supabase = await createClient();

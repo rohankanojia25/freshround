@@ -5,6 +5,8 @@ import {
   isLocalHour08,
 } from "@/lib/services/matching";
 
+export const maxDuration = 60;
+
 function isAuthorizedCron(request: Request): boolean {
   const secret = process.env.CRON_SECRET;
   if (!secret) return false;
