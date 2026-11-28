@@ -269,7 +269,12 @@ export function MatchesFeed({
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0">
                       <h2 className="font-heading text-2xl text-[var(--ink)]">
-                        {c.name}
+                        <Link
+                          href={`/app/matches/${match.id}`}
+                          className="hover:underline decoration-[var(--sprout)] underline-offset-4"
+                        >
+                          {c.name}
+                        </Link>
                       </h2>
                       <div className="mt-1.5 flex flex-wrap items-center gap-2">
                         {stageAmount && (
@@ -307,15 +312,24 @@ export function MatchesFeed({
                     </p>
                   </div>
 
-                  <a
-                    href={sourceUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-3 inline-flex min-h-[36px] items-center gap-1 font-mono text-xs font-medium text-[var(--muted)] underline hover:text-[var(--ink)]"
-                  >
-                    Source
-                    <ExternalLink className="h-3 w-3" aria-hidden="true" />
-                  </a>
+                  <div className="mt-3 flex flex-wrap items-center gap-4">
+                    <Link
+                      href={`/app/matches/${match.id}`}
+                      className="inline-flex min-h-[36px] items-center gap-1 text-sm font-medium text-[var(--sprout)] hover:underline"
+                    >
+                      View details
+                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </Link>
+                    <a
+                      href={sourceUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-[36px] items-center gap-1 font-mono text-xs font-medium text-[var(--muted)] underline hover:text-[var(--ink)]"
+                    >
+                      Source
+                      <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                    </a>
+                  </div>
                 </div>
 
                 <div className="mt-4 border-t border-[var(--border)] pt-4">
