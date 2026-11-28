@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { AppShell } from "@/components/app/app-shell";
+import { isAdminEmail } from "@/lib/auth/admin";
 
 async function ProtectedAppGate({ children }: { children: React.ReactNode }) {
   const supabase = await createClient();
@@ -17,7 +18,11 @@ async function ProtectedAppGate({ children }: { children: React.ReactNode }) {
     redirect("/login");
   }
 
-  return <AppShell userEmail={user.email}>{children}</AppShell>;
+  return (
+    <AppShell userEmail={user.email} isAdmin={isAdminEmail(user.email)}>
+      {children}
+    </AppShell>
+  );
 }
 
 export default function ProtectedAppLayout({

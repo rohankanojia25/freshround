@@ -1,6 +1,6 @@
 import { createAdminClient } from "@/lib/supabase/admin";
 import { collectAllEvents, type NormalizedEvent } from "@/lib/services/news";
-import { enrichStartupEvent } from "@/lib/services/llm";
+import { enrichStartupEventsBatch, LlmHardError } from "@/lib/services/llm";
 
 export interface IngestRunSummary {
   jobRunId: string | null;
@@ -82,17 +82,36 @@ export async function runIngestPipeline(): Promise<IngestRunSummary> {
       return true;
     });
 
-    // Cap per run to keep serverless execution predictable
-    const batch = newEvents.slice(0, 35);
+    // Free-tier friendly: classify many items per AI request.
+    // Defaults: 15 items per run in a single request (env-tunable).
+    const maxEvents = Number(process.env.INGEST_MAX_EVENTS || 15);
+    const perRequest = Number(process.env.INGEST_BATCH_SIZE || 15);
+    const batch = newEvents.slice(0, maxEvents);
 
-    for (let i = 0; i < batch.length; i += 4) {
-      const slice = batch.slice(i, i + 4);
-      const enrichedResults = await Promise.allSettled(
-        slice.map(async (ev) => ({
-          ev,
-          enriched: await enrichStartupEvent(ev),
-        }))
-      );
+    for (let i = 0; i < batch.length; i += perRequest) {
+      const slice = batch.slice(i, i + perRequest);
+      let enrichedResults: PromiseSettledResult<{
+        ev: NormalizedEvent;
+        enriched: Awaited<ReturnType<typeof enrichStartupEventsBatch>>[number] & object;
+      }>[];
+      try {
+        const out = await enrichStartupEventsBatch(slice);
+        enrichedResults = slice.map((ev, idx) => {
+          const enriched = out[idx];
+          return enriched
+            ? { status: "fulfilled" as const, value: { ev, enriched } }
+            : {
+                status: "rejected" as const,
+                reason: new Error(`No result for "${ev.title.slice(0, 60)}"`),
+              };
+        });
+      } catch (err) {
+        errors.push(
+          `Enrich batch failed: ${err instanceof Error ? err.message : "unknown"}`
+        );
+        if (err instanceof LlmHardError) break;
+        continue;
+      }
 
       for (const result of enrichedResults) {
         if (result.status === "rejected") {

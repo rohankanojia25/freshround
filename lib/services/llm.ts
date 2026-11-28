@@ -71,7 +71,17 @@ async function fetchWithTimeout(url: string, init: RequestInit): Promise<Respons
   }
 }
 
-async function callLlm(systemPrompt: string, userPrompt: string): Promise<string> {
+type LlmCallOptions = {
+  /** "bulk" uses the cheap, fast model for background jobs (startup feed). */
+  tier?: "default" | "bulk";
+  maxTokens?: number;
+};
+
+async function callLlm(
+  systemPrompt: string,
+  userPrompt: string,
+  options: LlmCallOptions = {}
+): Promise<string> {
   const { provider, apiKey } = resolveProvider();
 
   if (provider === "anthropic") {
@@ -108,11 +118,19 @@ async function callLlm(systemPrompt: string, userPrompt: string): Promise<string
   const endpoint = isGemini
     ? "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
     : "https://api.openai.com/v1/chat/completions";
+  const geminiMain = process.env.GEMINI_MODEL || "gemini-4-hydrogen";
+  const geminiCandidates =
+    options.tier === "bulk"
+      ? [
+          process.env.GEMINI_BULK_MODEL || "gemini-3.5-flash-lite",
+          process.env.GEMINI_FALLBACK_MODEL,
+          geminiMain,
+        ]
+      : [geminiMain, process.env.GEMINI_FALLBACK_MODEL];
   const models = isGemini
-    ? [
-        process.env.GEMINI_MODEL || "gemini-3.8-flash",
-        process.env.GEMINI_FALLBACK_MODEL,
-      ].filter((m): m is string => Boolean(m && m.trim()))
+    ? Array.from(
+        new Set(geminiCandidates.filter((m): m is string => Boolean(m && m.trim())))
+      )
     : [process.env.OPENAI_MODEL || "gpt-4o-mini"];
 
   let lastStatus = 0;
@@ -128,7 +146,7 @@ async function callLlm(systemPrompt: string, userPrompt: string): Promise<string
       body: JSON.stringify({
         model,
         temperature: 0.2,
-        max_tokens: 2000,
+        max_tokens: options.maxTokens ?? 2000,
         ...(isGemini ? { reasoning_effort: "low" } : {}),
         response_format: { type: "json_object" },
         messages: [
@@ -302,6 +320,68 @@ export async function enrichStartupEvent(
     ...validated,
     domain: normalizeDomain(validated.domain),
   };
+}
+
+/**
+ * Classify many news items in ONE AI request (free-tier friendly).
+ * Returns one entry per input event, or null when the model skipped/garbled it.
+ */
+export async function enrichStartupEventsBatch(
+  events: NormalizedEvent[]
+): Promise<Array<EnrichedStartup | null>> {
+  if (events.length === 0) return [];
+
+  const systemPrompt = [
+    "You classify news/launch/hiring items and extract structured startup metadata.",
+    "For EACH numbered item, set is_startup=false if it is a public mega-cap (Google, Meta, Amazon, etc.), a VC fund announcement, a generic opinion piece, or not about a specific startup.",
+    "Never invent facts. Use \"\" or null when unknown.",
+    'Return ONLY valid JSON: {"items": [ {"index": number, ...fields} ]} with exactly one entry per input item, where fields are:',
+    '  "is_startup": boolean,',
+    '  "name": string,',
+    '  "domain": string (company website domain e.g. "acme.ai", or ""),',
+    '  "description": string (1-2 concise sentences),',
+    '  "stage": "pre-seed" | "seed" | "series-a" | "series-b" | "later" | "unknown",',
+    '  "amount_raised": string | null (e.g. "$4M", "₹25 Cr"),',
+    '  "funding_date": string | null (YYYY-MM-DD),',
+    '  "location": string,',
+    '  "remote_friendly": boolean,',
+    '  "industries": string[] (max 5),',
+    '  "hiring_signals": string[] (max 5)',
+  ].join("\n");
+
+  const userPrompt = events
+    .map((event, index) =>
+      [
+        `### Item ${index}`,
+        `Source: ${event.source} | Type: ${event.type} | Date: ${event.date}`,
+        `Title: ${event.title}`,
+        `URL: ${event.url}`,
+        `Text: ${event.rawText.replace(/\s+/g, " ").slice(0, 1200)}`,
+      ].join("\n")
+    )
+    .join("\n\n");
+
+  const raw = await callLlm(systemPrompt, userPrompt, {
+    tier: "bulk",
+    maxTokens: Math.min(8000, 400 + events.length * 300),
+  });
+  const parsed = extractJsonObject(raw) as { items?: unknown };
+  const items = Array.isArray(parsed?.items) ? parsed.items : [];
+
+  const results: Array<EnrichedStartup | null> = events.map(() => null);
+  items.forEach((item, position) => {
+    if (!item || typeof item !== "object") return;
+    const rawIndex = (item as { index?: unknown }).index;
+    const index = typeof rawIndex === "number" ? rawIndex : position;
+    if (index < 0 || index >= events.length) return;
+    const validated = enrichedStartupSchema.safeParse(item);
+    if (!validated.success) return;
+    results[index] = {
+      ...validated.data,
+      domain: normalizeDomain(validated.data.domain),
+    };
+  });
+  return results;
 }
 
 export interface MatchCandidateCompany {

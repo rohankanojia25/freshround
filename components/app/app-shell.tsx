@@ -1,9 +1,20 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
+import { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { FileEdit, Inbox, Send, Sprout, User } from "lucide-react";
+import {
+  CreditCard,
+  FileEdit,
+  Inbox,
+  LogOut,
+  Send,
+  ShieldCheck,
+  Sprout,
+  User,
+} from "lucide-react";
+import { createClient } from "@/lib/supabase/client";
 
 const TABS = [
   { href: "/app/matches", label: "Matches", icon: Inbox },
@@ -12,15 +23,34 @@ const TABS = [
   { href: "/app/profile", label: "Profile", icon: User },
 ];
 
+// Extra desktop-only links (the phone tab bar keeps the 4 main tabs).
+const DESKTOP_EXTRA = [
+  { href: "/app/billing", label: "Billing & usage", icon: CreditCard },
+];
+
 export function AppShell({
   userEmail,
+  isAdmin = false,
   children,
 }: {
   userEmail?: string | null;
+  isAdmin?: boolean;
   children: React.ReactNode;
 }) {
   const pathname = usePathname();
+  const router = useRouter();
   const prefersReduced = useReducedMotion();
+  const [signingOut, setSigningOut] = useState(false);
+
+  async function handleSignOut() {
+    setSigningOut(true);
+    try {
+      await createClient().auth.signOut();
+    } finally {
+      router.push("/login");
+      router.refresh();
+    }
+  }
 
   function isActive(href: string) {
     if (href === "/app/matches") {
@@ -32,7 +62,7 @@ export function AppShell({
   return (
     <div className="flex min-h-[100dvh] flex-col bg-[var(--paper)] md:flex-row">
       {/* Desktop Left Sidebar */}
-      <aside className="hidden w-64 shrink-0 border-r border-[var(--border)] bg-[var(--surface)] md:flex md:flex-col md:justify-between">
+      <aside className="hidden w-64 shrink-0 border-r border-[var(--border)] bg-[var(--surface)] md:sticky md:top-0 md:flex md:h-[100dvh] md:flex-col md:justify-between md:self-start md:overflow-y-auto">
         <div className="p-4">
           <Link
             href="/app/matches"
@@ -43,7 +73,7 @@ export function AppShell({
           </Link>
 
           <nav aria-label="App navigation" className="space-y-1">
-            {TABS.map(({ href, label, icon: Icon }) => {
+            {[...TABS, ...DESKTOP_EXTRA].map(({ href, label, icon: Icon }) => {
               const active = isActive(href);
               return (
                 <Link
@@ -65,10 +95,30 @@ export function AppShell({
         </div>
 
         <div className="border-t border-[var(--border)] p-4 text-xs text-[var(--muted)]">
-          <p className="truncate font-medium text-[var(--ink)]">
+          <div className="mb-3 space-y-1">
+            {isAdmin && (
+              <Link
+                href="/admin"
+                className="flex min-h-[40px] items-center gap-3 rounded-[14px] px-3 text-sm font-medium text-[var(--muted)] transition-colors hover:bg-[var(--paper)] hover:text-[var(--ink)]"
+              >
+                <ShieldCheck className="h-4 w-4" aria-hidden="true" />
+                <span>Admin</span>
+              </Link>
+            )}
+            <button
+              type="button"
+              onClick={handleSignOut}
+              disabled={signingOut}
+              className="flex min-h-[40px] w-full items-center gap-3 rounded-[14px] px-3 text-left text-sm font-medium text-[var(--muted)] transition-colors hover:bg-[var(--paper)] hover:text-[var(--ink)] disabled:opacity-60"
+            >
+              <LogOut className="h-4 w-4" aria-hidden="true" />
+              <span>{signingOut ? "Signing out…" : "Sign out"}</span>
+            </button>
+          </div>
+          <p className="truncate px-3 font-medium text-[var(--ink)]">
             {userEmail ?? "Signed in"}
           </p>
-          <p className="mt-0.5 font-mono text-[11px]">Morning Edition</p>
+          <p className="mt-0.5 px-3 font-mono text-[11px]">Morning Edition</p>
         </div>
       </aside>
 
