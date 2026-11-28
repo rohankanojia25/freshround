@@ -21,18 +21,25 @@ import {
 } from "@/lib/schemas/drafts";
 import type { NormalizedEvent } from "@/lib/services/news";
 
-type LlmProvider = "anthropic" | "openai";
+type LlmProvider = "gemini" | "anthropic" | "openai";
 
 function resolveProvider(): { provider: LlmProvider; apiKey: string } {
   const configured = (process.env.LLM_PROVIDER || "").toLowerCase();
+  const geminiKey = process.env.GEMINI_API_KEY;
   const anthropicKey = process.env.ANTHROPIC_API_KEY;
   const openaiKey = process.env.OPENAI_API_KEY;
 
+  if (configured === "gemini" && geminiKey) {
+    return { provider: "gemini", apiKey: geminiKey };
+  }
   if (configured === "openai" && openaiKey) {
     return { provider: "openai", apiKey: openaiKey };
   }
   if (configured === "anthropic" && anthropicKey) {
     return { provider: "anthropic", apiKey: anthropicKey };
+  }
+  if (geminiKey) {
+    return { provider: "gemini", apiKey: geminiKey };
   }
   if (anthropicKey) {
     return { provider: "anthropic", apiKey: anthropicKey };
@@ -42,7 +49,7 @@ function resolveProvider(): { provider: LlmProvider; apiKey: string } {
   }
 
   throw new Error(
-    "No LLM API key configured. Set ANTHROPIC_API_KEY or OPENAI_API_KEY in your environment."
+    "No LLM API key configured. Set GEMINI_API_KEY, ANTHROPIC_API_KEY or OPENAI_API_KEY in your environment."
   );
 }
 
@@ -77,15 +84,25 @@ async function callLlm(systemPrompt: string, userPrompt: string): Promise<string
     return data.content?.find((c) => c.type === "text")?.text ?? "";
   }
 
-  const res = await fetch("https://api.openai.com/v1/chat/completions", {
+  // Gemini is called through Google's OpenAI-compatible endpoint.
+  const isGemini = provider === "gemini";
+  const endpoint = isGemini
+    ? "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
+    : "https://api.openai.com/v1/chat/completions";
+  const model = isGemini
+    ? process.env.GEMINI_MODEL || "gemini-3.8-flash"
+    : process.env.OPENAI_MODEL || "gpt-4o-mini";
+
+  const res = await fetch(endpoint, {
     method: "POST",
     headers: {
       "content-type": "application/json",
       authorization: `Bearer ${apiKey}`,
     },
     body: JSON.stringify({
-      model: process.env.OPENAI_MODEL || "gpt-4o-mini",
+      model,
       temperature: 0.2,
+      ...(isGemini ? { reasoning_effort: "low" } : {}),
       response_format: { type: "json_object" },
       messages: [
         { role: "system", content: systemPrompt },
@@ -96,7 +113,9 @@ async function callLlm(systemPrompt: string, userPrompt: string): Promise<string
 
   if (!res.ok) {
     const errText = await res.text();
-    throw new Error(`OpenAI API error (${res.status}): ${errText}`);
+    throw new Error(
+      `${isGemini ? "Gemini" : "OpenAI"} API error (${res.status}): ${errText.slice(0, 500)}`
+    );
   }
 
   const data = (await res.json()) as {
