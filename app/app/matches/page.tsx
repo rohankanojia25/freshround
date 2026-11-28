@@ -68,6 +68,9 @@ async function MatchesContent() {
 
   return (
     <MatchesFeed
+      // Re-mount when the set of matches changes (e.g. after "Generate matches"
+      // refreshes the page), so new cards appear without a manual reload.
+      key={items.map((item) => item.id).join(",") || "empty"}
       initialMatches={items}
       initialQuota={quota}
       hasCandidateProfile={Boolean(candidateRow)}
