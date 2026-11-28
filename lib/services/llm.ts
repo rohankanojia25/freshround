@@ -48,16 +48,34 @@ function resolveProvider(): { provider: LlmProvider; apiKey: string } {
     return { provider: "openai", apiKey: openaiKey };
   }
 
-  throw new Error(
+  throw new LlmHardError(
     "No LLM API key configured. Set GEMINI_API_KEY, ANTHROPIC_API_KEY or OPENAI_API_KEY in your environment."
   );
+}
+
+const LLM_TIMEOUT_MS = Number(process.env.LLM_TIMEOUT_MS || 25000);
+
+/** Errors that retrying won't fix (bad key, wrong model, quota, timeout). */
+export class LlmHardError extends Error {}
+
+async function fetchWithTimeout(url: string, init: RequestInit): Promise<Response> {
+  try {
+    return await fetch(url, { ...init, signal: AbortSignal.timeout(LLM_TIMEOUT_MS) });
+  } catch (err) {
+    if (err instanceof Error && (err.name === "TimeoutError" || err.name === "AbortError")) {
+      throw new LlmHardError(
+        `The AI model took longer than ${Math.round(LLM_TIMEOUT_MS / 1000)}s to answer. Please try again.`
+      );
+    }
+    throw err;
+  }
 }
 
 async function callLlm(systemPrompt: string, userPrompt: string): Promise<string> {
   const { provider, apiKey } = resolveProvider();
 
   if (provider === "anthropic") {
-    const res = await fetch("https://api.anthropic.com/v1/messages", {
+    const res = await fetchWithTimeout("https://api.anthropic.com/v1/messages", {
       method: "POST",
       headers: {
         "content-type": "application/json",
@@ -75,7 +93,7 @@ async function callLlm(systemPrompt: string, userPrompt: string): Promise<string
 
     if (!res.ok) {
       const errText = await res.text();
-      throw new Error(`Anthropic API error (${res.status}): ${errText}`);
+      throw new LlmHardError(`Anthropic API error (${res.status}): ${errText.slice(0, 500)}`);
     }
 
     const data = (await res.json()) as {
@@ -93,7 +111,7 @@ async function callLlm(systemPrompt: string, userPrompt: string): Promise<string
     ? process.env.GEMINI_MODEL || "gemini-3.8-flash"
     : process.env.OPENAI_MODEL || "gpt-4o-mini";
 
-  const res = await fetch(endpoint, {
+  const res = await fetchWithTimeout(endpoint, {
     method: "POST",
     headers: {
       "content-type": "application/json",
@@ -102,6 +120,7 @@ async function callLlm(systemPrompt: string, userPrompt: string): Promise<string
     body: JSON.stringify({
       model,
       temperature: 0.2,
+      max_tokens: 2000,
       ...(isGemini ? { reasoning_effort: "low" } : {}),
       response_format: { type: "json_object" },
       messages: [
@@ -113,7 +132,7 @@ async function callLlm(systemPrompt: string, userPrompt: string): Promise<string
 
   if (!res.ok) {
     const errText = await res.text();
-    throw new Error(
+    throw new LlmHardError(
       `${isGemini ? "Gemini" : "OpenAI"} API error (${res.status}): ${errText.slice(0, 500)}`
     );
   }
@@ -160,7 +179,7 @@ export async function extractProfile(text: string): Promise<ExtractedProfile> {
   let lastError = "Unknown error";
   let retryNote = "";
 
-  for (let attempt = 1; attempt <= 3; attempt++) {
+  for (let attempt = 1; attempt <= 2; attempt++) {
     const userPrompt = retryNote
       ? `Candidate text:\n"""\n${cleaned}\n"""\n\nPrevious attempt failed validation: ${retryNote}\nFix the JSON and return ONLY valid JSON.`
       : `Candidate text:\n"""\n${cleaned}\n"""`;
@@ -177,12 +196,13 @@ export async function extractProfile(text: string): Promise<ExtractedProfile> {
         .join("; ");
       retryNote = lastError;
     } catch (err) {
+      if (err instanceof LlmHardError) throw err;
       lastError = err instanceof Error ? err.message : "Failed to parse JSON";
       retryNote = lastError;
     }
   }
 
-  throw new Error(`Could not extract a valid profile after 3 attempts: ${lastError}`);
+  throw new Error(`Could not extract a valid profile after 2 attempts: ${lastError}`);
 }
 
 export async function getResumeAdvice(
@@ -211,6 +231,7 @@ export async function getResumeAdvice(
         .map((i) => `${i.path.join(".")}: ${i.message}`)
         .join("; ");
     } catch (err) {
+      if (err instanceof LlmHardError) throw err;
       lastError = err instanceof Error ? err.message : "Failed to parse JSON";
     }
   }
