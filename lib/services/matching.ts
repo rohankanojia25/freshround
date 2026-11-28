@@ -220,7 +220,7 @@ export async function generateMatchesForUser(
     company_id: item.company_id,
     score: item.score,
     reason: item.reason,
-    top_pick: idx === 0 || item.score >= 82,
+    top_pick: (idx === 0 && item.score >= 60) || item.score >= 82,
     status: "new",
   }));
 

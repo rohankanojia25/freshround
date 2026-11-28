@@ -29,7 +29,7 @@ export interface DraftVersion {
 const QUICK_CHIPS = [
   "Make it shorter",
   "More casual",
-  "Mention my fintech work",
+  "Mention my strongest project",
 ];
 
 export function DraftEditor({

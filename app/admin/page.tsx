@@ -127,7 +127,22 @@ async function AdminContent() {
                       {JSON.stringify(run.counts ?? {})}
                     </td>
                     <td className="px-4 py-3 text-xs text-[var(--muted)]">
-                      {Array.isArray(run.errors) ? run.errors.length : 0}
+                      {Array.isArray(run.errors) && run.errors.length > 0 ? (
+                        <details>
+                          <summary className="cursor-pointer text-[var(--accent)]">
+                            {run.errors.length} — show
+                          </summary>
+                          <ul className="mt-2 max-w-[420px] list-disc space-y-1 pl-4 font-mono text-[11px] leading-snug text-[var(--text)]">
+                            {(run.errors as unknown[]).slice(0, 10).map((err, i) => (
+                              <li key={i} className="break-words">
+                                {String(err).slice(0, 300)}
+                              </li>
+                            ))}
+                          </ul>
+                        </details>
+                      ) : (
+                        0
+                      )}
                     </td>
                   </tr>
                 ))

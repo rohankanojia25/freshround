@@ -15,6 +15,53 @@ export interface IngestRunSummary {
   errors: string[];
 }
 
+// Sources that are mostly real startups (always worth checking).
+const STARTUP_SOURCES = new Set([
+  "ycombinator",
+  "hn-who-is-hiring",
+  "product-hunt",
+  "eu-startups",
+  "crunchbase-news",
+  "inc42-funding",
+]);
+
+const STRONG_SIGNALS =
+  /\b(raises?|raised|raising|funding round|seed round|pre-seed|seed funding|series [ab]\b|angel round|backed by|led by|yc [sfwx]\d{2}|y combinator|launch(es|ed)? |hiring|founding engineer)/i;
+const WEAK_SIGNALS = /\b(startup|founders?|co-?founder|stealth|venture|investors?|\$\d+(\.\d+)?\s?(m|million)|₹\s?\d+\s?(cr|crore))/i;
+const NOISE =
+  /\b(apple|google|meta|microsoft|amazon|nvidia|openai|tesla|samsung|ipo|earnings|lawsuit|layoffs?|acquires|opinion|podcast|webinar|how to|best .* of 20\d\d)\b/i;
+
+/** Higher = more likely to be an early-stage startup worth an AI check. */
+function scoreEvent(ev: NormalizedEvent): number {
+  const text = `${ev.title} ${ev.rawText.slice(0, 600)}`;
+  let score = 0;
+  if (STARTUP_SOURCES.has(ev.source)) score += 2;
+  if (STRONG_SIGNALS.test(text)) score += 3;
+  if (WEAK_SIGNALS.test(text)) score += 1;
+  if (NOISE.test(ev.title)) score -= 2;
+  return score;
+}
+
+/** Best articles first, taking turns between sources so none hogs the batch. */
+function rankAndInterleave(events: NormalizedEvent[]): NormalizedEvent[] {
+  const bySource = new Map<string, NormalizedEvent[]>();
+  for (const ev of [...events].sort((a, b) => scoreEvent(b) - scoreEvent(a))) {
+    const list = bySource.get(ev.source) ?? [];
+    list.push(ev);
+    bySource.set(ev.source, list);
+  }
+  const queues = [...bySource.values()];
+  const out: NormalizedEvent[] = [];
+  while (queues.some((q) => q.length > 0)) {
+    for (const q of queues) {
+      const next = q.shift();
+      if (next) out.push(next);
+    }
+  }
+  // Keep the interleave, but strongest candidates still lead.
+  return out.sort((a, b) => Math.sign(scoreEvent(b)) - Math.sign(scoreEvent(a)));
+}
+
 function mergeUnique(existing: string[] | null, incoming: string[]): string[] {
   return Array.from(new Set([...(existing ?? []), ...incoming].filter(Boolean)));
 }
@@ -95,11 +142,21 @@ export async function runIngestPipeline(): Promise<IngestRunSummary> {
       return true;
     });
 
+    // Articles with no startup signal at all are skipped without using AI.
+    const candidates = rankAndInterleave(newEvents);
+    const worthChecking = candidates.filter((ev) => scoreEvent(ev) > 0);
+    for (const ev of candidates) {
+      if (scoreEvent(ev) <= 0) {
+        counts.skipped_non_startups += 1;
+        rejectedUrls.push(ev.url);
+      }
+    }
+
     // Free-tier friendly: classify many items per AI request.
-    // Defaults: 15 items per run in a single request (env-tunable).
-    const maxEvents = Number(process.env.INGEST_MAX_EVENTS || 15);
+    // Defaults: up to 30 items per run in 2 requests (env-tunable).
+    const maxEvents = Number(process.env.INGEST_MAX_EVENTS || 30);
     const perRequest = Number(process.env.INGEST_BATCH_SIZE || 15);
-    const batch = newEvents.slice(0, maxEvents);
+    const batch = worthChecking.slice(0, maxEvents);
 
     for (let i = 0; i < batch.length; i += perRequest) {
       const slice = batch.slice(i, i + perRequest);
