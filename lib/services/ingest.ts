@@ -62,6 +62,31 @@ function rankAndInterleave(events: NormalizedEvent[]): NormalizedEvent[] {
   return out.sort((a, b) => Math.sign(scoreEvent(b)) - Math.sign(scoreEvent(a)));
 }
 
+/** Fill stage / amount from the article text when the AI left them empty. */
+function withInferredFunding<T extends { stage: string; amount_raised?: string | null }>(
+  enriched: T,
+  ev: NormalizedEvent
+): T {
+  const text = `${ev.title} ${ev.rawText.slice(0, 1500)}`;
+  let stage = enriched.stage;
+  if (!stage || stage === "unknown") {
+    if (/\bpre-?seed\b/i.test(text)) stage = "pre-seed";
+    else if (/\bseries\s+a\b/i.test(text)) stage = "series-a";
+    else if (/\bseries\s+b\b/i.test(text)) stage = "series-b";
+    else if (/\bseries\s+[c-h]\b|\bipo\b/i.test(text)) stage = "later";
+    else if (/\bseed\b/i.test(text)) stage = "seed";
+    else if (/\b(yc|y combinator)\s*[swfx]?\d{0,2}\b/i.test(text)) stage = "pre-seed";
+  }
+  let amount = enriched.amount_raised ?? null;
+  if (!amount) {
+    const m = text.match(
+      /(?:[$€£]\s?\d+(?:\.\d+)?\s?(?:m|mn|million|b|bn|billion)\b|₹\s?\d+(?:\.\d+)?\s?(?:cr|crore|lakh)\b|(?:rs\.?|inr)\s?\d+(?:\.\d+)?\s?(?:cr|crore)\b)/i
+    );
+    if (m) amount = m[0].replace(/\s+/g, "").replace(/million|mn/i, "M").replace(/billion|bn/i, "B");
+  }
+  return { ...enriched, stage, amount_raised: amount };
+}
+
 function mergeUnique(existing: string[] | null, incoming: string[]): string[] {
   return Array.from(new Set([...(existing ?? []), ...incoming].filter(Boolean)));
 }
@@ -194,7 +219,8 @@ export async function runIngestPipeline(): Promise<IngestRunSummary> {
           continue;
         }
 
-        const { ev, enriched } = result.value;
+        const { ev, enriched: enrichedRaw } = result.value;
+        const enriched = withInferredFunding(enrichedRaw, ev);
         if (!enriched.is_startup || !enriched.domain || !enriched.name) {
           counts.skipped_non_startups += 1;
           rejectedUrls.push(ev.url);

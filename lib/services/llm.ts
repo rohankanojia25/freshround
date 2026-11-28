@@ -425,6 +425,13 @@ export async function scoreCompanyMatches(
     'Example reason style: "You scaled a B2B onboarding flow at X; they just raised a seed round for onboarding software."',
     "Never invent candidate metrics. Never promise jobs or visa sponsorship.",
     "Respect any negative_signals in preferences (penalize companies matching skipped patterns).",
+    "Score honestly, using this scale:",
+    "- 80-100: the candidate's real skills or past work clearly fit what the company builds, AND stage/location/remote preferences fit.",
+    "- 60-79: good overlap with one notable gap (e.g. adjacent domain, or location needs relocation).",
+    "- 40-59: weak or generic overlap (e.g. only 'both use JavaScript').",
+    "- 0-39: little real overlap, or a clear mismatch with preferences (wrong country without remote, far larger/later-stage than preferred).",
+    "Large or late-stage companies (Series C+, public, or very well known) score at most 50 unless the candidate prefers them.",
+    "The reason must name one specific item from the candidate's background and one specific fact about the company. Do not mention the score.",
     'Return ONLY valid JSON: { "matches": [{ "company_id": string, "score": number, "reason": string }] }.',
   ].join("\n");
 

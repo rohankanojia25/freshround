@@ -86,9 +86,14 @@ export async function getUserMatchQuota(
   };
 }
 
+/** Matches scoring below this are never created (they would waste a slot). */
+const MIN_MATCH_SCORE = Number(process.env.MIN_MATCH_SCORE || 55);
+/** Only one top pick per user per day, and only if it is genuinely strong. */
+const TOP_PICK_MIN_SCORE = 70;
+
 export interface GenerateMatchesResult {
   ok: boolean;
-  code?: "LIMIT_REACHED" | "NO_PROFILE" | "NO_CANDIDATES";
+  code?: "LIMIT_REACHED" | "NO_PROFILE" | "NO_CANDIDATES" | "NO_STRONG_MATCHES";
   quota: QuotaStatus;
   createdCount: number;
 }
@@ -210,17 +215,28 @@ export async function generateMatchesForUser(
     filtered
   );
 
-  const selected = scored.slice(0, quota.remaining);
+  const strong = scored.filter((item) => item.score >= MIN_MATCH_SCORE);
+  const selected = strong.slice(0, quota.remaining);
   if (selected.length === 0) {
-    return { ok: false, code: "NO_CANDIDATES", quota, createdCount: 0 };
+    return { ok: false, code: "NO_STRONG_MATCHES", quota, createdCount: 0 };
   }
+
+  // Is there already a top pick today?
+  const { count: topPicksToday } = await admin
+    .from("matches")
+    .select("id", { count: "exact", head: true })
+    .eq("user_id", userId)
+    .eq("top_pick", true)
+    .gte("created_at", getStartOfLocalDayUtc(profileRow?.timezone));
+
+  const canPickTop = (topPicksToday ?? 0) === 0;
 
   const rowsToInsert = selected.map((item, idx) => ({
     user_id: userId,
     company_id: item.company_id,
     score: item.score,
     reason: item.reason,
-    top_pick: (idx === 0 && item.score >= 60) || item.score >= 82,
+    top_pick: canPickTop && idx === 0 && item.score >= TOP_PICK_MIN_SCORE,
     status: "new",
   }));
 

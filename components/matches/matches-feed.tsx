@@ -57,6 +57,10 @@ export function MatchesFeed({
   const [error, setError] = useState<string | null>(null);
 
   const visibleMatches = matches.filter((m) => m.status !== "skipped");
+  // Show the badge on one match only: the best top pick.
+  const topPickId = visibleMatches
+    .filter((m) => m.top_pick)
+    .sort((a, b) => b.score - a.score)[0]?.id;
 
   function formatDate(iso: string | null): string {
     if (!iso) return "";
@@ -96,7 +100,14 @@ export function MatchesFeed({
 
       if (data.code === "NO_CANDIDATES") {
         setError(
-          "No new startups matched your filters yet. Check back after the next daily ingest."
+          "No new startups match your filters yet. New ones arrive every morning."
+        );
+        return;
+      }
+
+      if (data.code === "NO_STRONG_MATCHES") {
+        setError(
+          "No strong matches among today's startups, so none of your matches were used. New startups arrive every morning."
         );
         return;
       }
@@ -296,7 +307,7 @@ export function MatchesFeed({
                       </div>
                     </div>
 
-                    {match.top_pick && (
+                    {match.id === topPickId && (
                       <span className="shrink-0 rounded-full bg-[var(--sprout)]/12 px-2.5 py-1 font-mono text-[11px] font-medium text-[var(--sprout)]">
                         Top pick
                       </span>
