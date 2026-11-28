@@ -126,9 +126,9 @@ export default async function LandingPage() {
           aria-labelledby="trust-heading"
           className="border-y border-[var(--border)] bg-[var(--surface)]"
         >
-          <div className="mx-auto w-full max-w-[1200px] px-4 py-24 sm:px-6 md:py-36">
+          <div className="mx-auto w-full max-w-[1200px] px-4 py-20 sm:px-6 md:py-28">
             <Reveal className="max-w-[62ch]">
-              <p className="eyebrow">Trust &amp; Privacy</p>
+              <p className="eyebrow">Trust &amp; privacy</p>
               <h2
                 id="trust-heading"
                 className="mt-3 font-heading text-[clamp(2.1rem,4.6vw,3.6rem)] leading-[1.08] text-[var(--ink)]"
@@ -291,8 +291,13 @@ export default async function LandingPage() {
                       Terms
                     </Link>
                   </li>
-                  <li className="pt-2 font-mono text-xs text-[var(--paper)]/60">
-                    [EMAIL PLACEHOLDER]
+                  <li>
+                    <a
+                      href="mailto:hello@freshround.app"
+                      className="inline-flex min-h-[44px] items-center font-mono text-xs text-[var(--paper)]/60 hover:text-[var(--paper)]"
+                    >
+                      hello@freshround.app
+                    </a>
                   </li>
                 </ul>
               </div>

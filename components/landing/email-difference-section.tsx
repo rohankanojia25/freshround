@@ -49,7 +49,7 @@ export function EmailDifferenceSection() {
         />
       )}
 
-      <div className="relative z-10 mx-auto w-full max-w-[1200px] px-4 py-24 sm:px-6 md:py-36">
+      <div className="relative z-10 mx-auto w-full max-w-[1200px] px-4 py-20 sm:px-6 md:py-28">
         <div className="max-w-[62ch]">
           <p className="eyebrow">The email difference</p>
           <h2

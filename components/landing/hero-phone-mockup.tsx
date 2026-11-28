@@ -139,7 +139,7 @@ export function HeroPhoneMockup() {
           <div className="flex h-[456px] flex-col justify-start gap-2.5 overflow-hidden px-3.5 py-3.5 text-[12.5px] leading-[1.45]">
             {effectiveCount >= 1 && (
               <ChatBubble from="bot" reduced={Boolean(prefersReduced)}>
-                🌱 Fresh round: <strong className="font-semibold">[Northwind Labs]</strong>{" "}
+                🌱 Fresh round: <strong className="font-semibold">Northwind Labs</strong>{" "}
                 raised a <span className="font-mono text-[11px]">$4M</span> seed
                 yesterday.
               </ChatBubble>

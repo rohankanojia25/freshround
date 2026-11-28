@@ -185,9 +185,9 @@ export function HowItWorksSection() {
       aria-labelledby="how-heading"
       className="border-y border-[var(--border)] bg-[var(--surface)]"
     >
-      <div className="mx-auto w-full max-w-[1200px] px-4 py-24 sm:px-6 md:py-36">
+      <div className="mx-auto w-full max-w-[1200px] px-4 py-20 sm:px-6 md:py-28">
         <div className="max-w-[62ch]">
-          <p className="eyebrow">How it works</p>
+          <p className="eyebrow">Four steps</p>
           <h2
             id="how-heading"
             className="mt-3 font-heading text-[clamp(2.1rem,4.6vw,3.6rem)] leading-[1.08] text-[var(--ink)]"

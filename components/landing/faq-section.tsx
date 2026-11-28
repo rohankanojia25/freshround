@@ -40,7 +40,7 @@ export function FaqSection() {
     <section
       id="faq"
       aria-labelledby="faq-heading"
-      className="mx-auto w-full max-w-[1200px] px-4 py-24 sm:px-6 md:py-36"
+      className="mx-auto w-full max-w-[1200px] px-4 py-20 sm:px-6 md:py-28"
     >
       <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
         <div className="lg:col-span-5">

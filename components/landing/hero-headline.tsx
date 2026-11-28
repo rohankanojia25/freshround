@@ -25,7 +25,10 @@ export function HeroHeadline() {
   }
 
   return (
-    <h1 className="font-heading text-[clamp(2.8rem,7vw,5.6rem)] leading-[1.0] tracking-[-0.02em] text-[var(--ink)]">
+    <h1
+      aria-label="They just raised. Now they're hiring you."
+      className="font-heading text-[clamp(2.8rem,7vw,5.6rem)] leading-[1.0] tracking-[-0.02em] text-[var(--ink)]"
+    >
       {WORDS.map((word, index) => (
         <motion.span
           key={`${word.text}-${index}`}
@@ -36,7 +39,8 @@ export function HeroHeadline() {
             delay: index * 0.06,
             ease: [0.22, 1, 0.36, 1],
           }}
-          className="mr-[0.22em] inline-block"
+          aria-hidden="true"
+          className="inline-block"
         >
           {word.accent ? (
             <em className="italic text-[var(--sprout)]">{word.text}</em>
@@ -44,7 +48,9 @@ export function HeroHeadline() {
             word.text
           )}
         </motion.span>
-      ))}
+      )).flatMap((node, index) =>
+        index < WORDS.length - 1 ? [node, " "] : [node]
+      )}
     </h1>
   );
 }

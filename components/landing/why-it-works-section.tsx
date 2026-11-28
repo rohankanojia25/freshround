@@ -44,11 +44,11 @@ export function WhyItWorksSection() {
   return (
     <section
       aria-labelledby="why-it-works-heading"
-      className="border-t border-[var(--border)] bg-[var(--paper)] py-24 md:py-36"
+      className="border-t border-[var(--border)] bg-[var(--paper)] py-20 md:py-28"
     >
       <div className="mx-auto w-full max-w-[1200px] px-4 sm:px-6">
         <div className="max-w-[62ch]">
-          <p className="eyebrow">Why it works</p>
+          <p className="eyebrow">The odds</p>
           <h2
             id="why-it-works-heading"
             className="mt-3 font-heading text-[clamp(2.1rem,4.6vw,3.6rem)] leading-[1.08] text-[var(--ink)]"
@@ -131,6 +131,9 @@ export function WhyItWorksSection() {
                 3 unread replies
               </span>
             </div>
+            <p className="-mt-2 mb-3 font-mono text-[10px] uppercase tracking-wider text-[var(--muted)]">
+              Example inbox · illustrative names
+            </p>
 
             <div className="space-y-3">
               {FOUNDER_REPLIES.map((reply) => (

@@ -25,6 +25,7 @@ export function FreshThisWeekMarquee({
   companies: FreshCompanyChip[];
 }) {
   const hasEnough = companies.length >= 8;
+  if (!hasEnough) return null;
   const half = Math.ceil(companies.length / 2);
   const rowOne = companies.slice(0, half);
   const rowTwo = companies.slice(half);
@@ -32,10 +33,10 @@ export function FreshThisWeekMarquee({
   return (
     <section
       aria-labelledby="fresh-week-heading"
-      className="border-t border-[var(--border)] bg-[var(--paper)] py-16 md:py-24"
+      className="border-t border-[var(--border)] bg-[var(--paper)] py-16 md:py-20"
     >
       <div className="mx-auto w-full max-w-[1200px] px-4 sm:px-6">
-        <p className="eyebrow">Fresh this week</p>
+        <p className="eyebrow">Live from the funding wire</p>
         <h2
           id="fresh-week-heading"
           className="mt-3 font-heading text-[clamp(2.1rem,4.6vw,3.6rem)] leading-[1.08] text-[var(--ink)]"

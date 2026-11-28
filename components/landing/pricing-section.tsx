@@ -64,7 +64,7 @@ function AnimatedPrice({
   const shown = prefersReduced ? value : display;
   return (
     <span className="font-heading text-5xl">
-      {currency === "INR" ? `₹${shown}` : `$${shown}`}
+      {currency === "INR" ? `₹${shown.toLocaleString("en-IN")}` : `$${shown}`}
     </span>
   );
 }
@@ -77,7 +77,7 @@ const PLAN_ITEMS = [
     highlight: false,
     features: [
       "Profile + AI career & resume advice",
-      "3 curated startup matches",
+      "3 curated startup matches to start",
       "1 AI-drafted cold email (copy to send)",
     ],
   },
@@ -102,7 +102,7 @@ const PLAN_ITEMS = [
       "8 startup matches every day",
       "200 founder email lookups / month",
       "Priority matching + daily email digest",
-      "WhatsApp digest (coming in Phase 2)",
+      "WhatsApp digest (coming soon)",
     ],
   },
 ];
@@ -123,11 +123,11 @@ export function PricingSection() {
     <section
       id="pricing"
       aria-labelledby="pricing-heading"
-      className="mx-auto w-full max-w-[1200px] px-4 py-24 sm:px-6 md:py-36"
+      className="mx-auto w-full max-w-[1200px] px-4 py-20 sm:px-6 md:py-28"
     >
       <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
         <div className="max-w-[62ch]">
-          <p className="eyebrow">Pricing</p>
+          <p className="eyebrow">Plans</p>
           <h2
             id="pricing-heading"
             className="mt-3 font-heading text-[clamp(2.1rem,4.6vw,3.6rem)] leading-[1.08] text-[var(--ink)]"
@@ -267,6 +267,18 @@ export function PricingSection() {
                     {periodLabel}
                   </span>
                 </div>
+
+                {item.id !== "free" && interval === "yearly" && (
+                  <p
+                    className={`mt-1 font-mono text-[11px] ${
+                      isHero ? "text-[var(--sunrise)]" : "text-[var(--sprout)]"
+                    }`}
+                  >
+                    {currency === "INR"
+                      ? `≈ ₹${Math.round(numericPrice / 12)}/mo, billed yearly`
+                      : `≈ $${(numericPrice / 12).toFixed(2).replace(/\.00$/, "")}/mo, billed yearly`}
+                  </p>
+                )}
 
                 <p
                   className={`mt-2 text-sm ${
