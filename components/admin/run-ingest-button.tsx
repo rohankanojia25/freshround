@@ -17,15 +17,29 @@ export function RunIngestButton() {
 
     try {
       const res = await fetch("/api/admin/ingest", { method: "POST" });
-      const data = await res.json();
+      const text = await res.text();
+      let data: { error?: string; counts?: Record<string, number>; errors?: unknown[] } = {};
+      try {
+        data = JSON.parse(text);
+      } catch {
+        setError(
+          res.status === 504
+            ? "The run took too long and was stopped. Try again; it continues where it left off."
+            : `Server error (${res.status}). Try again in a minute.`
+        );
+        return;
+      }
       if (!res.ok) {
         setError(data.error || "Ingest failed.");
         return;
       }
 
       const c = data.counts ?? {};
+      const errCount = Array.isArray(data.errors) ? data.errors.length : 0;
       setStatusMessage(
-        `Done: ${c.new_companies ?? 0} new companies, ${c.updated_companies ?? 0} updated, ${c.inserted_events ?? 0} events inserted (${c.skipped_existing ?? 0} already seen).`
+        `Added ${c.new_companies ?? 0} new companies and updated ${c.updated_companies ?? 0}. Skipped ${c.skipped_non_startups ?? 0} non-startups.${
+          errCount ? ` ${errCount} ${errCount === 1 ? "error" : "errors"}, see Job history.` : ""
+        }`
       );
       router.refresh();
     } catch {
@@ -36,17 +50,17 @@ export function RunIngestButton() {
   }
 
   return (
-    <div className="space-y-3">
+    <div className="space-y-2 sm:max-w-xs sm:text-right">
       <button
         type="button"
         onClick={handleRun}
         disabled={loading}
-        className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-[20px] bg-[var(--primary)] px-5 py-2.5 text-sm font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-95 disabled:opacity-60"
+        className="inline-flex min-h-[48px] items-center justify-center gap-2 w-full rounded-[14px] bg-[var(--primary)] px-5 py-2.5 text-[0.95rem] font-semibold text-[var(--primary-foreground)] transition-colors hover:bg-[var(--sprout-2)] disabled:opacity-60 sm:w-auto"
       >
         {loading ? (
           <>
             <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-            Running ingest...
+            Collecting startups…
           </>
         ) : (
           <>
