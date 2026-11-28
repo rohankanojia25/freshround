@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useState, type FormEvent, useEffect, useRef } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
@@ -39,6 +39,7 @@ export function DraftEditor({
   gmailConnectedEmail,
   plan,
   initialVersions,
+  autoGenerate = false,
 }: {
   matchId: string;
   founderId?: string | null;
@@ -46,6 +47,8 @@ export function DraftEditor({
   gmailConnectedEmail?: string | null;
   plan: PlanTier;
   initialVersions: DraftVersion[];
+  /** Write the first draft automatically (once the founder lookup is done). */
+  autoGenerate?: boolean;
 }) {
   const router = useRouter();
   const [versions, setVersions] = useState<DraftVersion[]>(initialVersions);
@@ -68,7 +71,10 @@ export function DraftEditor({
   const [gmailNotice, setGmailNotice] = useState(false);
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [followupsEnabled, setFollowupsEnabled] = useState(true);
-  const [sendRecipient, setSendRecipient] = useState(founderEmail ?? "");
+  // null = not edited yet, so it follows the founder email (often found a moment later).
+  const [recipientEdit, setSendRecipient] = useState<string | null>(null);
+  const sendRecipient = recipientEdit ?? founderEmail ?? "";
+  const autoStarted = useRef(false);
   const [upgradePrompt, setUpgradePrompt] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
@@ -118,6 +124,14 @@ export function DraftEditor({
       setBusy(null);
     }
   }
+
+  // One click from Matches: write the first draft as soon as we're ready.
+  useEffect(() => {
+    if (!autoGenerate || autoStarted.current || versions.length > 0) return;
+    autoStarted.current = true;
+    void handleGenerate();
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- run once when ready
+  }, [autoGenerate, versions.length]);
 
   async function runRefine(customInstruction: string) {
     if (!activeDraft || !customInstruction.trim()) return;
@@ -318,7 +332,7 @@ export function DraftEditor({
             {busy === "generate" ? (
               <>
                 <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-                Writing draft...
+                Writing your draft…
               </>
             ) : (
               <>

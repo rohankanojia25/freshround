@@ -130,9 +130,12 @@ export function AppShell({
           <Sprout className="h-5 w-5 text-[var(--sprout)]" aria-hidden="true" />
           <span className="font-heading text-xl tracking-tight">freshround</span>
         </Link>
-        <span className="rounded-full border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1 font-mono text-[11px] font-medium text-[var(--muted)]">
-          Inbox
-        </span>
+        <Link
+          href="/app/billing"
+          className="inline-flex min-h-[40px] items-center rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 text-[0.82rem] font-medium text-[var(--muted)]"
+        >
+          Plan &amp; usage
+        </Link>
       </header>
 
       {/* Main Content */}

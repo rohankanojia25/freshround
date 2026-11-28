@@ -23,12 +23,15 @@ export function FounderLookupPanel({
   companyDomain,
   initialFounder,
   initialUsage,
+  onResolved,
 }: {
   matchId: string;
   companyName: string;
   companyDomain: string;
   initialFounder: FounderRecord | null;
   initialUsage: LookupUsageStatus;
+  /** Called once the lookup finishes: the founder, or null if none was found. */
+  onResolved?: (founder: FounderRecord | null) => void;
 }) {
   const [founder, setFounder] = useState<FounderRecord | null>(initialFounder);
   const [usage, setUsage] = useState<LookupUsageStatus>(initialUsage);
@@ -62,18 +65,22 @@ export function FounderLookupPanel({
           setLimitMessage(
             data.message || "You have reached your founder lookup limit."
           );
+          onResolved?.(null);
           return;
         }
 
         if (!res.ok) {
           setError(data.error || "Could not look up founder.");
+          onResolved?.(null);
           return;
         }
 
         if (data.ok && data.founder) {
           setFounder(data.founder);
           setCached(data.cached);
+          onResolved?.(data.founder);
         } else {
+          onResolved?.(null);
           setNotFoundUrls({
             careersUrl: data.careersUrl || `https://${companyDomain}/careers`,
             contactUrl: data.contactUrl || `https://${companyDomain}`,
@@ -83,6 +90,7 @@ export function FounderLookupPanel({
       .catch(() => {
         if (!cancelled) {
           setError("Network error while looking up founder.");
+          onResolved?.(null);
         }
       })
       .finally(() => {
@@ -94,6 +102,7 @@ export function FounderLookupPanel({
     return () => {
       cancelled = true;
     };
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- run the lookup once per match
   }, [initialFounder, matchId, companyDomain]);
 
   return (

@@ -248,6 +248,12 @@ export function MatchesFeed({
           </button>
         </div>
       ) : (
+        <>
+        {visibleMatches.length > 1 && (
+          <p className="-mb-2 text-[0.88rem] text-[var(--muted)] md:hidden">
+            {visibleMatches.length} matches. Swipe to see the next one.
+          </p>
+        )}
         <div className="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 md:grid md:grid-cols-2 md:gap-5 md:overflow-visible md:pb-0">
           {visibleMatches.map((match) => {
             const c = match.company;
@@ -375,7 +381,11 @@ export function MatchesFeed({
                         className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-full bg-[var(--sprout)] px-4 text-sm font-medium text-[var(--primary-foreground)] font-semibold transition-transform active:scale-[0.97]"
                       >
                         <FileEdit className="h-4 w-4" aria-hidden="true" />
-                        Draft email
+                        {match.status === "sent"
+                          ? "View sent email"
+                          : match.status === "drafted"
+                            ? "Open draft"
+                            : "Draft email"}
                       </Link>
                       <button
                         type="button"
@@ -392,6 +402,7 @@ export function MatchesFeed({
             );
           })}
         </div>
+        </>
       )}
     </div>
   );

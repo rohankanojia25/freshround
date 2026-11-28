@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import { EmptyLineIllustration } from "@/components/app/empty-illustration";
 import { createClient } from "@/lib/supabase/server";
 import {
@@ -8,11 +8,8 @@ import {
   getLookupUsageStatus,
 } from "@/lib/services/founderLookup";
 import { getPlanConfig } from "@/lib/config/plans";
-import { FounderLookupPanel } from "@/components/drafts/founder-lookup-panel";
-import {
-  DraftEditor,
-  type DraftVersion,
-} from "@/components/drafts/draft-editor";
+import type { DraftVersion } from "@/components/drafts/draft-editor";
+import { DraftWorkspace } from "@/components/drafts/draft-workspace";
 
 async function DraftsContent({
   searchParams,
@@ -34,7 +31,7 @@ async function DraftsContent({
     const { data: recentDrafts } = await supabase
       .from("drafts")
       .select(
-        "id, match_id, subject, version, status, created_at, matches(companies(name, domain))"
+        "id, match_id, subject, version, status, created_at, matches(status, companies(name, domain)), founders(name, title)"
       )
       .eq("user_id", user.id)
       .neq("status", "skipped")
@@ -70,37 +67,50 @@ async function DraftsContent({
       );
     }
 
+    type CompanyLite = { name?: string; domain?: string };
+    type MatchLite = { status?: string; companies?: CompanyLite | CompanyLite[] };
+    const one = <T,>(v: T | T[] | null | undefined): T | undefined =>
+      Array.isArray(v) ? v[0] : (v ?? undefined);
+
     return (
-      <div className="space-y-3">
+      <ul className="space-y-3">
         {uniqueDrafts.map((d) => {
-          const matchRel = d.matches as
-            | { companies?: { name?: string; domain?: string } | Array<{ name?: string; domain?: string }> }
-            | Array<{ companies?: { name?: string; domain?: string } | Array<{ name?: string; domain?: string }> }>
-            | null;
-          const matchObj = Array.isArray(matchRel) ? matchRel[0] : matchRel;
-          const compObj = Array.isArray(matchObj?.companies)
-            ? matchObj?.companies[0]
-            : matchObj?.companies;
+          const matchObj = one(d.matches as MatchLite | MatchLite[] | null);
+          const compObj = one(matchObj?.companies);
+          const founder = one(d.founders as { name?: string; title?: string } | Array<{ name?: string; title?: string }> | null);
+          const sent = matchObj?.status === "sent" || d.status === "sent";
 
           return (
-            <Link
-              key={d.id}
-              href={`/app/drafts?matchId=${d.match_id}`}
-              className="flex min-h-[64px] items-center justify-between gap-4 rounded-[20px] border border-[var(--border)] bg-[var(--surface)] p-4 shadow-[var(--shadow-card)] transition-colors hover:border-[var(--primary)]"
-            >
-              <div className="min-w-0">
-                <p className="truncate font-medium text-[var(--text)]">
-                  {compObj?.name || "Startup"} · v{d.version}
-                </p>
-                <p className="truncate text-sm text-[var(--muted)]">
-                  {d.subject}
-                </p>
-              </div>
-              <ArrowRight className="h-4 w-4 shrink-0 text-[var(--muted)]" aria-hidden="true" />
-            </Link>
+            <li key={d.id}>
+              <Link
+                href={`/app/drafts?matchId=${d.match_id}`}
+                className="flex min-h-[72px] items-center justify-between gap-4 rounded-[18px] border border-[var(--border)] bg-[var(--surface)] p-4 shadow-[var(--shadow-card)] transition-colors hover:border-[var(--sprout)]"
+              >
+                <div className="min-w-0">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <p className="truncate font-semibold text-[var(--ink)]">
+                      {compObj?.name || "Startup"}
+                    </p>
+                    <span
+                      className={`rounded-full px-2 py-0.5 text-[0.75rem] font-medium ${
+                        sent
+                          ? "bg-[var(--leaf)] text-[var(--sprout)]"
+                          : "bg-[var(--surface-2)] text-[var(--muted)]"
+                      }`}
+                    >
+                      {sent ? "Sent" : "Ready to review"}
+                    </span>
+                  </div>
+                  <p className="truncate text-[0.9rem] text-[var(--muted)]">
+                    {founder?.name ? `To ${founder.name}` : "Founder not found yet"}: {d.subject}
+                  </p>
+                </div>
+                <ArrowRight className="h-4 w-4 shrink-0 text-[var(--muted)]" aria-hidden="true" />
+              </Link>
+            </li>
           );
         })}
-      </div>
+      </ul>
     );
   }
 
@@ -154,19 +164,21 @@ async function DraftsContent({
   const plan = getPlanConfig(profileRow?.plan).id;
 
   return (
-    <div className="space-y-6">
-      <FounderLookupPanel
+    <div className="space-y-4">
+      <Link
+        href="/app/drafts"
+        className="inline-flex min-h-[40px] items-center gap-1.5 text-[0.9rem] text-[var(--muted)] hover:text-[var(--ink)]"
+      >
+        <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+        All drafts
+      </Link>
+      <DraftWorkspace
+        key={matchRow.id}
         matchId={matchRow.id}
         companyName={company.name}
         companyDomain={company.domain}
         initialFounder={cachedFounder}
         initialUsage={usage}
-      />
-
-      <DraftEditor
-        matchId={matchRow.id}
-        founderId={cachedFounder?.id ?? null}
-        founderEmail={cachedFounder?.email ?? null}
         gmailConnectedEmail={gmailConnRes.data?.email ?? null}
         plan={plan}
         initialVersions={(draftRows ?? []) as DraftVersion[]}
