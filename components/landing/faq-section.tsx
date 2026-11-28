@@ -40,30 +40,37 @@ export function FaqSection() {
     <section
       id="faq"
       aria-labelledby="faq-heading"
-      className="mx-auto w-full max-w-3xl px-4 py-16 sm:px-6 sm:py-24"
+      className="mx-auto w-full max-w-[1200px] px-4 py-24 sm:px-6 md:py-36"
     >
-      <h2 id="faq-heading" className="font-heading text-3xl sm:text-5xl">
-        Questions, answered plainly.
-      </h2>
-      <p className="mt-3 text-base text-[var(--muted)]">
-        No hype, no hidden terms.
-      </p>
+      <div className="max-w-3xl">
+        <p className="eyebrow">FAQ</p>
+        <h2
+          id="faq-heading"
+          className="mt-3 font-heading text-[clamp(2.1rem,4.6vw,3.6rem)] leading-[1.08] text-[var(--ink)]"
+        >
+          Questions, <em className="italic text-[var(--sprout)]">answered</em>{" "}
+          plainly.
+        </h2>
+        <p className="mt-4 max-w-[62ch] text-[var(--muted)]">
+          No hype, no hidden terms.
+        </p>
 
-      <div className="faq-accordion mt-8 border-t border-[var(--border)]">
-        {FAQS.map((item) => (
-          <details key={item.q}>
-            <summary>
-              <span>{item.q}</span>
-              <ChevronDown
-                className="faq-chevron h-5 w-5 text-[var(--muted)]"
-                aria-hidden="true"
-              />
-            </summary>
-            <div className="pb-5 text-base leading-relaxed text-[var(--muted)]">
-              {item.a}
-            </div>
-          </details>
-        ))}
+        <div className="faq-accordion mt-10 border-t border-[var(--border)]">
+          {FAQS.map((item) => (
+            <details key={item.q}>
+              <summary>
+                <span>{item.q}</span>
+                <ChevronDown
+                  className="faq-chevron h-5 w-5 text-[var(--muted)]"
+                  aria-hidden="true"
+                />
+              </summary>
+              <div className="max-w-[62ch] pb-5 text-base leading-relaxed text-[var(--muted)]">
+                {item.a}
+              </div>
+            </details>
+          ))}
+        </div>
       </div>
     </section>
   );

@@ -44,7 +44,7 @@ export default function OnboardingPage() {
   return (
     <Suspense
       fallback={
-        <div className="mx-auto h-96 w-full max-w-xl rounded-[12px] bg-[var(--surface)]" />
+        <div className="mx-auto h-96 w-full max-w-xl rounded-[20px] bg-[var(--surface)]" />
       }
     >
       <OnboardingContent />

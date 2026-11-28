@@ -160,7 +160,7 @@ export function MatchesFeed({
             type="button"
             onClick={handleGenerateNow}
             disabled={generating}
-            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[12px] border border-[var(--border)] bg-[var(--surface)] px-4 py-2 text-sm font-medium text-[var(--text)] transition-colors hover:border-[var(--primary)] disabled:opacity-60"
+            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[20px] border border-[var(--border)] bg-[var(--surface)] px-4 py-2 text-sm font-medium text-[var(--text)] transition-colors hover:border-[var(--primary)] disabled:opacity-60"
           >
             {generating ? (
               <>
@@ -180,12 +180,12 @@ export function MatchesFeed({
       {upgradePrompt && (
         <div
           role="status"
-          className="flex flex-col gap-3 rounded-[12px] border border-[var(--accent)]/50 bg-[var(--accent)]/10 p-4 sm:flex-row sm:items-center sm:justify-between"
+          className="flex flex-col gap-3 rounded-[20px] border border-[var(--accent)]/50 bg-[var(--accent)]/10 p-4 sm:flex-row sm:items-center sm:justify-between"
         >
           <p className="text-sm text-[var(--text)]">{upgradePrompt}</p>
           <Link
             href="/app/billing"
-            className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-1.5 rounded-[12px] bg-[var(--primary)] px-4 text-sm font-medium text-[var(--primary-foreground)]"
+            className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-1.5 rounded-[20px] bg-[var(--primary)] px-4 text-sm font-medium text-[var(--primary-foreground)]"
           >
             Upgrade plan
             <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -196,14 +196,14 @@ export function MatchesFeed({
       {error && (
         <div
           role="alert"
-          className="rounded-[12px] border border-red-500/40 bg-red-500/10 p-3.5 text-sm text-[var(--text)]"
+          className="rounded-[20px] border border-[var(--sunrise)] bg-[var(--sunrise)]/15 p-3.5 text-sm text-[var(--text)]"
         >
           {error}
         </div>
       )}
 
       {!hasCandidateProfile ? (
-        <div className="rounded-[12px] border border-[var(--border)] bg-[var(--surface)] p-6 text-center shadow-[var(--shadow-card)] sm:p-10">
+        <div className="rounded-[20px] border border-[var(--border)] bg-[var(--surface)] p-6 text-center shadow-[var(--shadow-card)] sm:p-10">
           <h2 className="font-heading text-2xl text-[var(--text)]">
             Share your background first
           </h2>
@@ -213,15 +213,15 @@ export function MatchesFeed({
           </p>
           <Link
             href="/app/onboarding"
-            className="mt-6 inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[12px] bg-[var(--primary)] px-5 py-2.5 text-sm font-medium text-[var(--primary-foreground)]"
+            className="mt-6 inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[20px] bg-[var(--primary)] px-5 py-2.5 text-sm font-medium text-[var(--primary-foreground)]"
           >
             <Sparkles className="h-4 w-4" aria-hidden="true" />
             Start onboarding
           </Link>
         </div>
       ) : visibleMatches.length === 0 ? (
-        <div className="rounded-[12px] border border-[var(--border)] bg-[var(--surface)] p-6 text-center shadow-[var(--shadow-card)] sm:p-10">
-          <div className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-[12px] bg-[var(--primary)]/12 text-[var(--primary)]">
+        <div className="rounded-[20px] border border-[var(--border)] bg-[var(--surface)] p-6 text-center shadow-[var(--shadow-card)] sm:p-10">
+          <div className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-[20px] bg-[var(--primary)]/12 text-[var(--primary)]">
             <Clock className="h-6 w-6" aria-hidden="true" />
           </div>
           <h2 className="mt-4 font-heading text-2xl text-[var(--text)]">
@@ -235,7 +235,7 @@ export function MatchesFeed({
             type="button"
             onClick={handleGenerateNow}
             disabled={generating}
-            className="mt-6 inline-flex min-h-[48px] items-center justify-center gap-2 rounded-[12px] bg-[var(--primary)] px-6 py-3 text-base font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-95 disabled:opacity-60"
+            className="mt-6 inline-flex min-h-[48px] items-center justify-center gap-2 rounded-[20px] bg-[var(--primary)] px-6 py-3 text-base font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-95 disabled:opacity-60"
           >
             {generating ? (
               <>
@@ -266,7 +266,7 @@ export function MatchesFeed({
             return (
               <article
                 key={match.id}
-                className="flex w-[calc(100vw-2.5rem)] max-w-[360px] shrink-0 snap-center flex-col justify-between rounded-[12px] border border-[var(--border)] bg-[var(--surface)] p-5 shadow-[var(--shadow-card)] md:w-auto md:max-w-none"
+                className="flex w-[calc(100vw-2.5rem)] max-w-[360px] shrink-0 snap-center flex-col justify-between rounded-[20px] border border-[var(--border)] bg-[var(--surface)] p-5 shadow-[var(--shadow-card)] md:w-auto md:max-w-none"
               >
                 <div>
                   <div className="flex items-start justify-between gap-2">
@@ -292,7 +292,7 @@ export function MatchesFeed({
                     </p>
                   )}
 
-                  <div className="mt-3 rounded-[12px] border border-[var(--primary)]/25 bg-[var(--bg)] p-3">
+                  <div className="mt-3 rounded-[20px] border border-[var(--primary)]/25 bg-[var(--bg)] p-3">
                     <p className="text-xs font-medium text-[var(--primary)]">
                       Why you fit
                     </p>
@@ -325,7 +325,7 @@ export function MatchesFeed({
                             type="button"
                             disabled={busySkipId === match.id}
                             onClick={() => handleSkip(match.id, reason)}
-                            className="min-h-[36px] rounded-[12px] border border-[var(--border)] bg-[var(--bg)] px-3 text-xs font-medium capitalize text-[var(--text)] hover:border-[var(--primary)]"
+                            className="min-h-[36px] rounded-[20px] border border-[var(--border)] bg-[var(--bg)] px-3 text-xs font-medium capitalize text-[var(--text)] hover:border-[var(--primary)]"
                           >
                             {reason}
                           </button>
@@ -334,7 +334,7 @@ export function MatchesFeed({
                           type="button"
                           disabled={busySkipId === match.id}
                           onClick={() => handleSkip(match.id)}
-                          className="min-h-[36px] rounded-[12px] px-2 text-xs text-[var(--muted)] hover:text-[var(--text)]"
+                          className="min-h-[36px] rounded-[20px] px-2 text-xs text-[var(--muted)] hover:text-[var(--text)]"
                         >
                           Just skip
                         </button>
@@ -352,7 +352,7 @@ export function MatchesFeed({
                     <div className="flex items-center gap-2">
                       <Link
                         href={`/app/drafts?matchId=${match.id}`}
-                        className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-[12px] bg-[var(--primary)] px-4 text-sm font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-95"
+                        className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-[20px] bg-[var(--primary)] px-4 text-sm font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-95"
                       >
                         <FileEdit className="h-4 w-4" aria-hidden="true" />
                         Draft email
@@ -360,7 +360,7 @@ export function MatchesFeed({
                       <button
                         type="button"
                         onClick={() => setSkippingId(match.id)}
-                        className="inline-flex min-h-[44px] items-center justify-center gap-1 rounded-[12px] border border-[var(--border)] bg-[var(--bg)] px-3.5 text-sm font-medium text-[var(--muted)] hover:text-[var(--text)]"
+                        className="inline-flex min-h-[44px] items-center justify-center gap-1 rounded-[20px] border border-[var(--border)] bg-[var(--bg)] px-3.5 text-sm font-medium text-[var(--muted)] hover:text-[var(--text)]"
                       >
                         <X className="h-4 w-4" aria-hidden="true" />
                         Skip

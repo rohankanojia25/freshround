@@ -279,12 +279,12 @@ export function DraftEditor({
         {upgradePrompt && (
           <div
             role="status"
-            className="flex flex-col gap-3 rounded-[12px] border border-[var(--accent)]/50 bg-[var(--accent)]/10 p-4 sm:flex-row sm:items-center sm:justify-between"
+            className="flex flex-col gap-3 rounded-[20px] border border-[var(--accent)]/50 bg-[var(--accent)]/10 p-4 sm:flex-row sm:items-center sm:justify-between"
           >
             <p className="text-sm text-[var(--text)]">{upgradePrompt}</p>
             <Link
               href="/app/billing"
-              className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-1.5 rounded-[12px] bg-[var(--primary)] px-4 text-sm font-medium text-[var(--primary-foreground)]"
+              className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-1.5 rounded-[20px] bg-[var(--primary)] px-4 text-sm font-medium text-[var(--primary-foreground)]"
             >
               Upgrade plan
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -295,13 +295,13 @@ export function DraftEditor({
         {error && (
           <div
             role="alert"
-            className="rounded-[12px] border border-red-500/40 bg-red-500/10 p-3.5 text-sm text-[var(--text)]"
+            className="rounded-[20px] border border-[var(--sunrise)] bg-[var(--sunrise)]/15 p-3.5 text-sm text-[var(--text)]"
           >
             {error}
           </div>
         )}
 
-        <section className="rounded-[12px] border border-[var(--border)] bg-[var(--surface)] p-5 shadow-[var(--shadow-card)]">
+        <section className="rounded-[20px] border border-[var(--border)] bg-[var(--surface)] p-5 shadow-[var(--shadow-card)]">
           <h3 className="font-heading text-2xl text-[var(--text)]">
             Draft your cold email
           </h3>
@@ -313,7 +313,7 @@ export function DraftEditor({
             type="button"
             onClick={handleGenerate}
             disabled={busy === "generate"}
-            className="mt-4 inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-[12px] bg-[var(--primary)] px-5 text-base font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-95 disabled:opacity-60 sm:w-auto"
+            className="mt-4 inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-[20px] bg-[var(--primary)] px-5 text-base font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-95 disabled:opacity-60 sm:w-auto"
           >
             {busy === "generate" ? (
               <>
@@ -337,14 +337,14 @@ export function DraftEditor({
       {error && (
         <div
           role="alert"
-          className="rounded-[12px] border border-red-500/40 bg-red-500/10 p-3.5 text-sm text-[var(--text)]"
+          className="rounded-[20px] border border-[var(--sunrise)] bg-[var(--sunrise)]/15 p-3.5 text-sm text-[var(--text)]"
         >
           {error}
         </div>
       )}
 
       {/* Chat-style Draft Card */}
-      <section className="rounded-[12px] border border-[var(--border)] bg-[var(--surface)] p-5 shadow-[var(--shadow-card)]">
+      <section className="rounded-[20px] border border-[var(--border)] bg-[var(--surface)] p-5 shadow-[var(--shadow-card)]">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] pb-3">
           <span className="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">
             AI Draft
@@ -358,7 +358,7 @@ export function DraftEditor({
               id="draft-version"
               value={activeDraft.id}
               onChange={(e) => selectVersion(e.target.value)}
-              className="min-h-[36px] rounded-[12px] border border-[var(--border)] bg-[var(--bg)] px-2.5 text-xs font-medium text-[var(--text)]"
+              className="min-h-[36px] rounded-[20px] border border-[var(--border)] bg-[var(--bg)] px-2.5 text-xs font-medium text-[var(--text)]"
             >
               {versions.map((v) => (
                 <option key={v.id} value={v.id}>
@@ -374,7 +374,7 @@ export function DraftEditor({
                 setEditBody(activeDraft.body);
                 setIsEditing((prev) => !prev);
               }}
-              className="inline-flex min-h-[36px] items-center gap-1 rounded-[12px] border border-[var(--border)] bg-[var(--bg)] px-3 text-xs font-medium text-[var(--text)] hover:border-[var(--primary)]"
+              className="inline-flex min-h-[36px] items-center gap-1 rounded-[20px] border border-[var(--border)] bg-[var(--bg)] px-3 text-xs font-medium text-[var(--text)] hover:border-[var(--primary)]"
             >
               <Edit3 className="h-3.5 w-3.5" aria-hidden="true" />
               {isEditing ? "Cancel" : "Edit"}
@@ -393,7 +393,7 @@ export function DraftEditor({
                 type="text"
                 value={editSubject}
                 onChange={(e) => setEditSubject(e.target.value)}
-                className="mt-1 min-h-[44px] w-full rounded-[12px] border border-[var(--border)] bg-[var(--bg)] px-3 text-base text-[var(--text)]"
+                className="mt-1 min-h-[44px] w-full rounded-[20px] border border-[var(--border)] bg-[var(--bg)] px-3 text-base text-[var(--text)]"
               />
             </div>
 
@@ -406,14 +406,14 @@ export function DraftEditor({
                 rows={8}
                 value={editBody}
                 onChange={(e) => setEditBody(e.target.value)}
-                className="mt-1 w-full rounded-[12px] border border-[var(--border)] bg-[var(--bg)] p-3 text-base leading-relaxed text-[var(--text)]"
+                className="mt-1 w-full rounded-[20px] border border-[var(--border)] bg-[var(--bg)] p-3 text-base leading-relaxed text-[var(--text)]"
               />
             </div>
 
             <button
               type="submit"
               disabled={busy === "save"}
-              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[12px] bg-[var(--primary)] px-4 text-sm font-medium text-[var(--primary-foreground)]"
+              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[20px] bg-[var(--primary)] px-4 text-sm font-medium text-[var(--primary-foreground)]"
             >
               {busy === "save" ? "Saving..." : "Save edit"}
             </button>
@@ -426,7 +426,7 @@ export function DraftEditor({
                 {activeDraft.subject}
               </p>
             </div>
-            <div className="rounded-[12px] border border-[var(--border)] bg-[var(--bg)] p-4">
+            <div className="rounded-[20px] border border-[var(--border)] bg-[var(--bg)] p-4">
               <p className="whitespace-pre-line text-sm leading-relaxed text-[var(--text)]">
                 {activeDraft.body}
               </p>
@@ -464,12 +464,12 @@ export function DraftEditor({
               value={instruction}
               onChange={(e) => setInstruction(e.target.value)}
               placeholder='e.g. "shorter" or "mention my fintech work"'
-              className="min-h-[44px] flex-1 rounded-[12px] border border-[var(--border)] bg-[var(--bg)] px-3.5 text-base text-[var(--text)] placeholder:text-[var(--muted)]"
+              className="min-h-[44px] flex-1 rounded-[20px] border border-[var(--border)] bg-[var(--bg)] px-3.5 text-base text-[var(--text)] placeholder:text-[var(--muted)]"
             />
             <button
               type="submit"
               disabled={busy === "refine" || !instruction.trim()}
-              className="inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-[12px] border border-[var(--border)] bg-[var(--bg)] px-4 text-sm font-medium text-[var(--text)] hover:border-[var(--primary)] disabled:opacity-50"
+              className="inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-[20px] border border-[var(--border)] bg-[var(--bg)] px-4 text-sm font-medium text-[var(--text)] hover:border-[var(--primary)] disabled:opacity-50"
             >
               {busy === "refine" ? (
                 <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
@@ -487,7 +487,7 @@ export function DraftEditor({
               <button
                 type="button"
                 onClick={handleCopy}
-                className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-[12px] bg-[var(--primary)] px-4 text-sm font-medium text-[var(--primary-foreground)]"
+                className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-[20px] bg-[var(--primary)] px-4 text-sm font-medium text-[var(--primary-foreground)]"
               >
                 {copied ? (
                   <>
@@ -504,7 +504,7 @@ export function DraftEditor({
 
               <a
                 href={mailtoHref}
-                className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-[12px] border border-[var(--border)] bg-[var(--bg)] px-4 text-sm font-medium text-[var(--text)] hover:border-[var(--primary)]"
+                className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-[20px] border border-[var(--border)] bg-[var(--bg)] px-4 text-sm font-medium text-[var(--text)] hover:border-[var(--primary)]"
               >
                 <Mail className="h-4 w-4" aria-hidden="true" />
                 Open in mail app
@@ -522,7 +522,7 @@ export function DraftEditor({
                   setConfirmOpen(true);
                 }
               }}
-              className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-[12px] bg-[var(--primary)] px-4 text-sm font-medium text-[var(--primary-foreground)]"
+              className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-[20px] bg-[var(--primary)] px-4 text-sm font-medium text-[var(--primary-foreground)]"
             >
               <Send className="h-4 w-4" aria-hidden="true" />
               Send
@@ -533,7 +533,7 @@ export function DraftEditor({
             type="button"
             onClick={handleSkip}
             disabled={busy === "skip"}
-            className="inline-flex min-h-[44px] items-center justify-center gap-1 rounded-[12px] border border-[var(--border)] bg-[var(--bg)] px-4 text-sm font-medium text-[var(--muted)] hover:text-[var(--text)]"
+            className="inline-flex min-h-[44px] items-center justify-center gap-1 rounded-[20px] border border-[var(--border)] bg-[var(--bg)] px-4 text-sm font-medium text-[var(--muted)] hover:text-[var(--text)]"
           >
             <X className="h-4 w-4" aria-hidden="true" />
             Skip
@@ -543,12 +543,12 @@ export function DraftEditor({
         {gmailNotice && (
           <div
             role="status"
-            className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-[12px] border border-[var(--primary)]/30 bg-[var(--primary)]/10 p-3 text-sm text-[var(--text)]"
+            className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-[20px] border border-[var(--primary)]/30 bg-[var(--primary)]/10 p-3 text-sm text-[var(--text)]"
           >
             <span>Connect Gmail in Profile to send directly from your inbox.</span>
             <Link
               href="/app/profile"
-              className="inline-flex min-h-[36px] items-center rounded-[12px] bg-[var(--primary)] px-3 text-xs font-medium text-[var(--primary-foreground)]"
+              className="inline-flex min-h-[36px] items-center rounded-[20px] bg-[var(--primary)] px-3 text-xs font-medium text-[var(--primary-foreground)]"
             >
               Connect Gmail
             </Link>
@@ -560,7 +560,7 @@ export function DraftEditor({
             role="dialog"
             aria-modal="true"
             aria-labelledby="confirm-send-title"
-            className="mt-4 space-y-4 rounded-[12px] border border-[var(--primary)] bg-[var(--bg)] p-4 shadow-[var(--shadow-card)]"
+            className="mt-4 space-y-4 rounded-[20px] border border-[var(--primary)] bg-[var(--bg)] p-4 shadow-[var(--shadow-card)]"
           >
             <div>
               <h4 id="confirm-send-title" className="font-heading text-xl text-[var(--text)]">
@@ -581,11 +581,11 @@ export function DraftEditor({
                 value={sendRecipient}
                 onChange={(e) => setSendRecipient(e.target.value)}
                 placeholder="founder@startup.com"
-                className="mt-1 min-h-[44px] w-full rounded-[12px] border border-[var(--border)] bg-[var(--surface)] px-3 text-base text-[var(--text)]"
+                className="mt-1 min-h-[44px] w-full rounded-[20px] border border-[var(--border)] bg-[var(--surface)] px-3 text-base text-[var(--text)]"
               />
             </div>
 
-            <div className="rounded-[12px] border border-[var(--border)] bg-[var(--surface)] p-3 text-xs">
+            <div className="rounded-[20px] border border-[var(--border)] bg-[var(--surface)] p-3 text-xs">
               <p className="font-medium text-[var(--text)]">
                 Subject: {activeDraft.subject}
               </p>
@@ -611,7 +611,7 @@ export function DraftEditor({
                 type="button"
                 onClick={handleConfirmSend}
                 disabled={busy === "send"}
-                className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-[12px] bg-[var(--primary)] px-4 text-sm font-medium text-[var(--primary-foreground)] disabled:opacity-60"
+                className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-[20px] bg-[var(--primary)] px-4 text-sm font-medium text-[var(--primary-foreground)] disabled:opacity-60"
               >
                 {busy === "send" ? (
                   <>
@@ -628,7 +628,7 @@ export function DraftEditor({
               <button
                 type="button"
                 onClick={() => setConfirmOpen(false)}
-                className="inline-flex min-h-[44px] items-center justify-center rounded-[12px] border border-[var(--border)] px-4 text-sm font-medium text-[var(--muted)]"
+                className="inline-flex min-h-[44px] items-center justify-center rounded-[20px] border border-[var(--border)] px-4 text-sm font-medium text-[var(--muted)]"
               >
                 Cancel
               </button>

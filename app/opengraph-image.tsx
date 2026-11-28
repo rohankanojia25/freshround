@@ -17,8 +17,8 @@ export default function OpenGraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          backgroundColor: "#0B0F14",
-          color: "#F8FAFC",
+          backgroundColor: "#0E1311",
+          color: "#FAF7F2",
           padding: "72px",
         }}
       >
@@ -28,7 +28,7 @@ export default function OpenGraphImage() {
             alignItems: "center",
             gap: "12px",
             fontSize: 32,
-            color: "#F59E0B",
+            color: "#F2A65A",
           }}
         >
           <span>freshround</span>
@@ -38,7 +38,7 @@ export default function OpenGraphImage() {
           <div
             style={{
               fontSize: 68,
-              lineHeight: 1.08,
+              lineHeight: 1.0,
               fontWeight: 600,
               maxWidth: "960px",
             }}
@@ -49,7 +49,8 @@ export default function OpenGraphImage() {
             style={{
               fontSize: 28,
               lineHeight: 1.4,
-              color: "#94A3B8",
+              color: "#FAF7F2",
+              opacity: 0.78,
               maxWidth: "880px",
             }}
           >
@@ -64,7 +65,7 @@ export default function OpenGraphImage() {
             alignItems: "center",
             gap: "16px",
             fontSize: 22,
-            color: "#0F766E",
+            color: "#1F7A55",
           }}
         >
           <span>Start free, no card</span>

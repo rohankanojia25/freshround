@@ -81,7 +81,7 @@ export function LoginForm({
   }
 
   return (
-    <div className="w-full max-w-md rounded-[12px] border border-[var(--border)] bg-[var(--surface)] p-6 shadow-[var(--shadow-card)] sm:p-8">
+    <div className="w-full max-w-md rounded-[20px] border border-[var(--border)] bg-[var(--surface)] p-6 shadow-[var(--shadow-card)] sm:p-8">
       <Link
         href="/"
         className="mb-6 inline-flex min-h-[44px] items-center gap-2 text-lg font-medium text-[var(--text)]"
@@ -100,7 +100,7 @@ export function LoginForm({
       {(setupMissing || !configured) && (
         <div
           role="status"
-          className="mt-4 rounded-[12px] border border-[var(--accent)]/40 bg-[var(--accent)]/10 p-3 text-sm text-[var(--text)]"
+          className="mt-4 rounded-[20px] border border-[var(--accent)]/40 bg-[var(--accent)]/10 p-3 text-sm text-[var(--text)]"
         >
           Supabase env vars are not set yet. Copy <code>.env.example</code> to{" "}
           <code>.env.local</code> to enable sign-in.
@@ -110,14 +110,14 @@ export function LoginForm({
       {errorMessage && (
         <div
           role="alert"
-          className="mt-4 rounded-[12px] border border-red-500/40 bg-red-500/10 p-3 text-sm text-[var(--text)]"
+          className="mt-4 rounded-[20px] border border-[var(--sunrise)] bg-[var(--sunrise)]/15 p-3 text-sm text-[var(--text)]"
         >
           {errorMessage}
         </div>
       )}
 
       {status === "sent" ? (
-        <div className="mt-6 rounded-[12px] border border-[var(--primary)]/30 bg-[var(--primary)]/10 p-4">
+        <div className="mt-6 rounded-[20px] border border-[var(--primary)]/30 bg-[var(--primary)]/10 p-4">
           <div className="flex items-start gap-3">
             <CheckCircle2
               className="mt-0.5 h-5 w-5 shrink-0 text-[var(--primary)]"
@@ -137,7 +137,7 @@ export function LoginForm({
             type="button"
             onClick={handleGoogleSignIn}
             disabled={status === "loading"}
-            className="flex min-h-[48px] w-full items-center justify-center gap-3 rounded-[12px] border border-[var(--border)] bg-[var(--bg)] px-4 py-3 text-base font-medium text-[var(--text)] transition-colors hover:border-[var(--primary)] disabled:opacity-60"
+            className="flex min-h-[48px] w-full items-center justify-center gap-3 rounded-[20px] border border-[var(--border)] bg-[var(--bg)] px-4 py-3 text-base font-medium text-[var(--text)] transition-colors hover:border-[var(--primary)] disabled:opacity-60"
           >
             <svg className="h-5 w-5" viewBox="0 0 24 24" aria-hidden="true">
               <path
@@ -174,14 +174,14 @@ export function LoginForm({
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@domain.com"
-                className="min-h-[48px] w-full rounded-[12px] border border-[var(--border)] bg-[var(--bg)] pl-10 pr-4 text-base text-[var(--text)] placeholder:text-[var(--muted)] focus:border-[var(--primary)] focus:outline-none"
+                className="min-h-[48px] w-full rounded-[20px] border border-[var(--border)] bg-[var(--bg)] pl-10 pr-4 text-base text-[var(--text)] placeholder:text-[var(--muted)] focus:border-[var(--primary)] focus:outline-none"
               />
             </div>
 
             <button
               type="submit"
               disabled={status === "loading"}
-              className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-[12px] bg-[var(--primary)] px-4 py-3 text-base font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-95 disabled:opacity-60"
+              className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-[20px] bg-[var(--primary)] px-4 py-3 text-base font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-95 disabled:opacity-60"
             >
               {status === "loading" ? "Sending link..." : "Send magic link"}
               <ArrowRight className="h-4 w-4" aria-hidden="true" />

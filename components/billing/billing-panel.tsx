@@ -124,7 +124,7 @@ export function BillingPanel({
   return (
     <div className="space-y-6">
       {/* Current Plan & Meters */}
-      <section className="rounded-[12px] border border-[var(--border)] bg-[var(--surface)] p-6 shadow-[var(--shadow-card)]">
+      <section className="rounded-[20px] border border-[var(--border)] bg-[var(--surface)] p-6 shadow-[var(--shadow-card)]">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <p className="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">
@@ -150,7 +150,7 @@ export function BillingPanel({
                   type="button"
                   disabled={busy !== null}
                   onClick={() => void handleManage("portal")}
-                  className="inline-flex min-h-[44px] items-center gap-2 rounded-[12px] border border-[var(--border)] bg-[var(--bg)] px-4 text-sm font-medium text-[var(--text)]"
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-[20px] border border-[var(--border)] bg-[var(--bg)] px-4 text-sm font-medium text-[var(--text)]"
                 >
                   <CreditCard className="h-4 w-4" aria-hidden="true" />
                   Manage billing
@@ -161,7 +161,7 @@ export function BillingPanel({
                   type="button"
                   disabled={busy !== null}
                   onClick={() => void handleManage("cancel")}
-                  className="inline-flex min-h-[44px] items-center rounded-[12px] border border-[var(--border)] bg-[var(--bg)] px-4 text-sm font-medium text-[var(--muted)] hover:text-[var(--text)]"
+                  className="inline-flex min-h-[44px] items-center rounded-[20px] border border-[var(--border)] bg-[var(--bg)] px-4 text-sm font-medium text-[var(--muted)] hover:text-[var(--text)]"
                 >
                   {busy === "cancel" ? "Canceling..." : "Cancel at period end"}
                 </button>
@@ -171,7 +171,7 @@ export function BillingPanel({
         </div>
 
         {subscription?.cancel_at_period_end && (
-          <p className="mt-3 rounded-[12px] border border-[var(--accent)]/40 bg-[var(--accent)]/10 p-3 text-xs text-[var(--text)]">
+          <p className="mt-3 rounded-[20px] border border-[var(--accent)]/40 bg-[var(--accent)]/10 p-3 text-xs text-[var(--text)]">
             Scheduled to downgrade to Free at the end of your billing period.
             Active follow-ups will continue until finished.
           </p>
@@ -195,7 +195,7 @@ export function BillingPanel({
       {message && (
         <div
           role="status"
-          className="rounded-[12px] border border-[var(--primary)]/40 bg-[var(--primary)]/10 p-3.5 text-sm text-[var(--text)]"
+          className="rounded-[20px] border border-[var(--primary)]/40 bg-[var(--primary)]/10 p-3.5 text-sm text-[var(--text)]"
         >
           {message}
         </div>
@@ -203,7 +203,7 @@ export function BillingPanel({
       {error && (
         <div
           role="alert"
-          className="rounded-[12px] border border-red-500/40 bg-red-500/10 p-3.5 text-sm text-[var(--text)]"
+          className="rounded-[20px] border border-[var(--sunrise)] bg-[var(--sunrise)]/15 p-3.5 text-sm text-[var(--text)]"
         >
           {error}
         </div>
@@ -214,7 +214,7 @@ export function BillingPanel({
         <div
           role="group"
           aria-label="Billing interval"
-          className="inline-flex rounded-[12px] border border-[var(--border)] bg-[var(--surface)] p-1"
+          className="inline-flex rounded-[20px] border border-[var(--border)] bg-[var(--surface)] p-1"
         >
           {(["monthly", "yearly"] as const).map((iv) => (
             <button
@@ -236,7 +236,7 @@ export function BillingPanel({
         <div
           role="group"
           aria-label="Currency"
-          className="inline-flex rounded-[12px] border border-[var(--border)] bg-[var(--surface)] p-1"
+          className="inline-flex rounded-[20px] border border-[var(--border)] bg-[var(--surface)] p-1"
         >
           {(["USD", "INR"] as const).map((c) => (
             <button
@@ -272,7 +272,7 @@ export function BillingPanel({
           return (
             <div
               key={plan.id}
-              className="flex flex-col justify-between rounded-[12px] border border-[var(--border)] bg-[var(--surface)] p-6 shadow-[var(--shadow-card)]"
+              className="flex flex-col justify-between rounded-[20px] border border-[var(--border)] bg-[var(--surface)] p-6 shadow-[var(--shadow-card)]"
             >
               <div>
                 <h3 className="font-heading text-2xl text-[var(--text)]">
@@ -307,7 +307,7 @@ export function BillingPanel({
                 type="button"
                 disabled={isCurrent || busy !== null}
                 onClick={() => void handleCheckout(plan.id as "starter" | "pro")}
-                className="mt-6 inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-[12px] bg-[var(--primary)] px-4 text-sm font-medium text-[var(--primary-foreground)] disabled:opacity-50"
+                className="mt-6 inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-[20px] bg-[var(--primary)] px-4 text-sm font-medium text-[var(--primary-foreground)] disabled:opacity-50"
               >
                 {busy === plan.id ? (
                   <>
@@ -339,7 +339,7 @@ function UsageMeter({
 }) {
   const pct = limit > 0 ? Math.min(100, Math.round((used / limit) * 100)) : 0;
   return (
-    <div className="rounded-[12px] border border-[var(--border)] bg-[var(--bg)] p-3.5">
+    <div className="rounded-[20px] border border-[var(--border)] bg-[var(--bg)] p-3.5">
       <div className="flex items-center justify-between text-xs">
         <span className="text-[var(--muted)]">{label}</span>
         <span className="font-medium text-[var(--text)]">

@@ -80,7 +80,7 @@ export function ThemeSettingsControl() {
             role="radio"
             aria-checked={active}
             onClick={() => applyScheme(value)}
-            className={`flex min-h-[44px] items-center justify-center gap-2 rounded-[12px] border px-3 py-2 text-sm font-medium transition-colors ${
+            className={`flex min-h-[44px] items-center justify-center gap-2 rounded-[20px] border px-3 py-2 text-sm font-medium transition-colors ${
               active
                 ? "border-[var(--primary)] bg-[var(--primary)]/12 text-[var(--text)]"
                 : "border-[var(--border)] bg-[var(--bg)] text-[var(--muted)] hover:text-[var(--text)]"

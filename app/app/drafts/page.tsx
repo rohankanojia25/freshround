@@ -50,8 +50,8 @@ async function DraftsContent({
 
     if (uniqueDrafts.length === 0) {
       return (
-        <div className="rounded-[12px] border border-[var(--border)] bg-[var(--surface)] p-6 text-center shadow-[var(--shadow-card)] sm:p-10">
-          <div className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-[12px] bg-[var(--primary)]/12 text-[var(--primary)]">
+        <div className="rounded-[20px] border border-[var(--border)] bg-[var(--surface)] p-6 text-center shadow-[var(--shadow-card)] sm:p-10">
+          <div className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-[20px] bg-[var(--primary)]/12 text-[var(--primary)]">
             <FileEdit className="h-6 w-6" aria-hidden="true" />
           </div>
           <h2 className="mt-4 font-heading text-2xl text-[var(--text)]">
@@ -63,7 +63,7 @@ async function DraftsContent({
           </p>
           <Link
             href="/app/matches"
-            className="mt-6 inline-flex min-h-[44px] items-center justify-center rounded-[12px] border border-[var(--border)] bg-[var(--bg)] px-5 py-2.5 text-sm font-medium text-[var(--text)] transition-colors hover:border-[var(--primary)]"
+            className="mt-6 inline-flex min-h-[44px] items-center justify-center rounded-[20px] border border-[var(--border)] bg-[var(--bg)] px-5 py-2.5 text-sm font-medium text-[var(--text)] transition-colors hover:border-[var(--primary)]"
           >
             Go to Matches
           </Link>
@@ -87,7 +87,7 @@ async function DraftsContent({
             <Link
               key={d.id}
               href={`/app/drafts?matchId=${d.match_id}`}
-              className="flex min-h-[64px] items-center justify-between gap-4 rounded-[12px] border border-[var(--border)] bg-[var(--surface)] p-4 shadow-[var(--shadow-card)] transition-colors hover:border-[var(--primary)]"
+              className="flex min-h-[64px] items-center justify-between gap-4 rounded-[20px] border border-[var(--border)] bg-[var(--surface)] p-4 shadow-[var(--shadow-card)] transition-colors hover:border-[var(--primary)]"
             >
               <div className="min-w-0">
                 <p className="truncate font-medium text-[var(--text)]">
@@ -130,11 +130,11 @@ async function DraftsContent({
 
   if (!matchRow || !company) {
     return (
-      <div className="rounded-[12px] border border-[var(--border)] bg-[var(--surface)] p-6 text-center">
+      <div className="rounded-[20px] border border-[var(--border)] bg-[var(--surface)] p-6 text-center">
         <p className="text-sm text-[var(--muted)]">Match not found.</p>
         <Link
           href="/app/matches"
-          className="mt-4 inline-flex min-h-[44px] items-center rounded-[12px] border border-[var(--border)] bg-[var(--bg)] px-4 text-sm font-medium"
+          className="mt-4 inline-flex min-h-[44px] items-center rounded-[20px] border border-[var(--border)] bg-[var(--bg)] px-4 text-sm font-medium"
         >
           Back to Matches
         </Link>
@@ -192,7 +192,7 @@ export default function DraftsPage({
 
       <Suspense
         fallback={
-          <div className="h-48 rounded-[12px] border border-[var(--border)] bg-[var(--surface)]" />
+          <div className="h-48 rounded-[20px] border border-[var(--border)] bg-[var(--surface)]" />
         }
       >
         <DraftsContent searchParams={searchParams} />

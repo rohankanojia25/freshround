@@ -30,7 +30,7 @@ export function DataControlsCard() {
   }
 
   return (
-    <section className="space-y-4 rounded-[12px] border border-[var(--border)] bg-[var(--surface)] p-6 shadow-[var(--shadow-card)]">
+    <section className="space-y-4 rounded-[20px] border border-[var(--border)] bg-[var(--surface)] p-6 shadow-[var(--shadow-card)]">
       <div>
         <h2 className="font-heading text-2xl text-[var(--text)]">Your Data</h2>
         <p className="mt-1 text-sm text-[var(--muted)]">
@@ -42,7 +42,7 @@ export function DataControlsCard() {
         <a
           href="/api/account/export"
           download="freshround-data.json"
-          className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[12px] border border-[var(--border)] bg-[var(--bg)] px-4 text-sm font-medium text-[var(--text)] hover:border-[var(--primary)]"
+          className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[20px] border border-[var(--border)] bg-[var(--bg)] px-4 text-sm font-medium text-[var(--text)] hover:border-[var(--primary)]"
         >
           <Download className="h-4 w-4" aria-hidden="true" />
           Download my data (JSON)
@@ -51,7 +51,7 @@ export function DataControlsCard() {
         <button
           type="button"
           onClick={() => setConfirmOpen(true)}
-          className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[12px] border border-red-500/40 bg-red-500/10 px-4 text-sm font-medium text-red-600 dark:text-red-400"
+          className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[20px] border border-[var(--sunrise)] bg-[var(--sunrise)]/15 px-4 text-sm font-medium text-[var(--ink)]"
         >
           <Trash2 className="h-4 w-4" aria-hidden="true" />
           Delete all my data
@@ -59,7 +59,7 @@ export function DataControlsCard() {
       </div>
 
       {error && (
-        <p role="alert" className="text-sm text-red-500">
+        <p role="alert" className="text-sm text-[var(--ink)]">
           {error}
         </p>
       )}
@@ -69,11 +69,11 @@ export function DataControlsCard() {
           role="dialog"
           aria-modal="true"
           aria-labelledby="delete-data-title"
-          className="space-y-4 rounded-[12px] border border-red-500/40 bg-[var(--bg)] p-4"
+          className="space-y-4 rounded-[20px] border border-[var(--sunrise)] bg-[var(--bg)] p-4"
         >
           <div className="flex items-start gap-3">
             <ShieldAlert
-              className="mt-0.5 h-5 w-5 shrink-0 text-red-500"
+              className="mt-0.5 h-5 w-5 shrink-0 text-[var(--ink)]"
               aria-hidden="true"
             />
             <div>
@@ -96,7 +96,7 @@ export function DataControlsCard() {
               type="button"
               disabled={deleting}
               onClick={handleDeleteAll}
-              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[12px] bg-red-600 px-4 text-sm font-medium text-white disabled:opacity-60"
+              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[20px] bg-[var(--ink)] px-4 text-sm font-medium text-[var(--paper)] disabled:opacity-60"
             >
               {deleting ? (
                 <>
@@ -112,7 +112,7 @@ export function DataControlsCard() {
               type="button"
               disabled={deleting}
               onClick={() => setConfirmOpen(false)}
-              className="inline-flex min-h-[44px] items-center justify-center rounded-[12px] border border-[var(--border)] px-4 text-sm font-medium text-[var(--text)]"
+              className="inline-flex min-h-[44px] items-center justify-center rounded-[20px] border border-[var(--border)] px-4 text-sm font-medium text-[var(--text)]"
             >
               Cancel
             </button>

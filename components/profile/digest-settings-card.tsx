@@ -60,10 +60,10 @@ export function DigestSettingsCard({
   return (
     <form
       onSubmit={handleSave}
-      className="space-y-4 rounded-[12px] border border-[var(--border)] bg-[var(--surface)] p-6 shadow-[var(--shadow-card)]"
+      className="space-y-4 rounded-[20px] border border-[var(--border)] bg-[var(--surface)] p-6 shadow-[var(--shadow-card)]"
     >
       <div className="flex items-start gap-3">
-        <div className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[12px] bg-[var(--primary)]/12 text-[var(--primary)]">
+        <div className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[20px] bg-[var(--primary)]/12 text-[var(--primary)]">
           <Bell className="h-5 w-5" aria-hidden="true" />
         </div>
         <div>
@@ -77,7 +77,7 @@ export function DigestSettingsCard({
       </div>
 
       <div className="space-y-3 pt-1">
-        <label className="flex min-h-[44px] cursor-pointer items-center justify-between gap-3 rounded-[12px] border border-[var(--border)] bg-[var(--bg)] px-4">
+        <label className="flex min-h-[44px] cursor-pointer items-center justify-between gap-3 rounded-[20px] border border-[var(--border)] bg-[var(--bg)] px-4">
           <span className="text-sm font-medium text-[var(--text)]">
             Daily digest emails
           </span>
@@ -89,7 +89,7 @@ export function DigestSettingsCard({
           />
         </label>
 
-        <div className="flex min-h-[48px] items-center justify-between gap-3 rounded-[12px] border border-[var(--border)] bg-[var(--bg)] px-4">
+        <div className="flex min-h-[48px] items-center justify-between gap-3 rounded-[20px] border border-[var(--border)] bg-[var(--bg)] px-4">
           <label
             htmlFor="digest-hour"
             className="text-sm font-medium text-[var(--text)]"
@@ -111,7 +111,7 @@ export function DigestSettingsCard({
           </select>
         </div>
 
-        <label className="flex min-h-[44px] cursor-pointer items-center justify-between gap-3 rounded-[12px] border border-[var(--border)] bg-[var(--bg)] px-4">
+        <label className="flex min-h-[44px] cursor-pointer items-center justify-between gap-3 rounded-[20px] border border-[var(--border)] bg-[var(--bg)] px-4">
           <span className="text-sm font-medium text-[var(--text)]">
             Include weekends
           </span>
@@ -126,7 +126,7 @@ export function DigestSettingsCard({
       </div>
 
       {error && (
-        <p role="alert" className="text-sm text-red-500">
+        <p role="alert" className="text-sm text-[var(--ink)]">
           {error}
         </p>
       )}
@@ -134,7 +134,7 @@ export function DigestSettingsCard({
       <button
         type="submit"
         disabled={saving}
-        className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[12px] bg-[var(--primary)] px-4 text-sm font-medium text-[var(--primary-foreground)] disabled:opacity-60"
+        className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[20px] bg-[var(--primary)] px-4 text-sm font-medium text-[var(--primary-foreground)] disabled:opacity-60"
       >
         {saving ? (
           <>

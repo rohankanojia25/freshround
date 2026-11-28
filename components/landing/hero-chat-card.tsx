@@ -7,19 +7,19 @@ import { Pause, Play, RotateCcw, Send, Sparkles } from "lucide-react";
 const STEPS = [
   {
     id: "signal",
-    label: "Daily match",
+    label: "DAILY MATCH",
     content: "🌱 Fresh round: [Startup] raised $4M seed",
     detail: "San Francisco · Remote-friendly · Hiring founding engineers",
   },
   {
     id: "reason",
-    label: "Why you fit",
+    label: "WHY YOU FIT",
     content:
       "You shipped TypeScript + Postgres billing workflows at a fintech team — matches their seed roadmap.",
   },
   {
     id: "draft",
-    label: "AI draft · Ready for your review",
+    label: "AI DRAFT · READY FOR REVIEW",
     content:
       "Hi [Founder], congrats on the $4M seed. I built TypeScript/Postgres billing pipelines at [PrevCo] and would love to help ship your v2. Open to a 10-min chat this week?\n\nNot relevant? Just reply 'no' and I won't follow up.",
   },
@@ -48,16 +48,16 @@ export function HeroChatCard() {
 
   return (
     <div
-      className="w-full rounded-[12px] border border-[var(--border)] bg-[var(--surface)] p-4 shadow-[var(--shadow-card)] sm:p-6"
+      className="w-full rounded-[20px] border border-[var(--border)] bg-[var(--surface)] p-5 shadow-[var(--shadow-card)] sm:p-6"
       aria-label="Interactive preview of Freshround match and email draft"
     >
       <div className="mb-4 flex items-center justify-between gap-2 border-b border-[var(--border)] pb-3">
         <div className="flex items-center gap-2">
           <span
-            className="inline-flex h-2.5 w-2.5 rounded-full bg-[var(--primary)]"
+            className="inline-flex h-2.5 w-2.5 rounded-full bg-[var(--sprout)]"
             aria-hidden="true"
           />
-          <span className="text-sm font-medium text-[var(--text)]">
+          <span className="font-mono text-xs uppercase tracking-wider text-[var(--ink)]">
             Morning Digest · 8:30 AM
           </span>
         </div>
@@ -68,7 +68,7 @@ export function HeroChatCard() {
               type="button"
               onClick={() => setPaused((p) => !p)}
               aria-label={paused ? "Play preview" : "Pause preview"}
-              className="inline-flex min-h-[44px] items-center gap-1 rounded-[12px] px-2.5 text-xs font-medium text-[var(--muted)] hover:bg-[var(--bg)] hover:text-[var(--text)]"
+              className="inline-flex min-h-[44px] items-center gap-1 rounded-full px-3 text-xs font-medium text-[var(--muted)] hover:bg-[var(--paper)] hover:text-[var(--ink)]"
             >
               {paused ? (
                 <>
@@ -88,7 +88,7 @@ export function HeroChatCard() {
               type="button"
               onClick={handleReplay}
               aria-label="Replay preview"
-              className="inline-flex min-h-[44px] items-center gap-1 rounded-[12px] px-2.5 text-xs font-medium text-[var(--muted)] hover:bg-[var(--bg)] hover:text-[var(--text)]"
+              className="inline-flex min-h-[44px] items-center gap-1 rounded-full px-3 text-xs font-medium text-[var(--muted)] hover:bg-[var(--paper)] hover:text-[var(--ink)]"
             >
               <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
               Replay
@@ -104,25 +104,27 @@ export function HeroChatCard() {
             initial={prefersReduced ? false : { opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.28, ease: "easeOut" }}
-            className={`rounded-[12px] border p-3.5 ${
+            className={`rounded-[20px] border p-4 ${
               index === 0
-                ? "border-[var(--primary)]/30 bg-[var(--bg)]"
+                ? "border-[var(--sprout)]/30 bg-[var(--paper)]"
                 : index === 1
-                  ? "border-[var(--border)] bg-[var(--bg)]"
-                  : "border-[var(--accent)]/40 bg-[var(--bg)]"
+                  ? "border-[var(--border)] bg-[var(--paper)]"
+                  : "border-[var(--sunrise)]/45 bg-[var(--paper)]"
             }`}
           >
-            <div className="mb-1 flex items-center gap-1.5 text-xs font-medium text-[var(--muted)]">
+            <div className="mb-1 flex items-center gap-1.5 font-mono text-[11px] font-medium tracking-wider text-[var(--muted)]">
               {index === 1 && (
-                <Sparkles className="h-3.5 w-3.5 text-[var(--accent)]" aria-hidden="true" />
+                <Sparkles className="h-3.5 w-3.5 text-[var(--sunrise)]" aria-hidden="true" />
               )}
               <span>{step.label}</span>
             </div>
-            <p className="whitespace-pre-line text-sm leading-relaxed text-[var(--text)]">
+            <p className="whitespace-pre-line text-sm leading-relaxed text-[var(--ink)]">
               {step.content}
             </p>
             {step.detail && (
-              <p className="mt-1 text-xs text-[var(--muted)]">{step.detail}</p>
+              <p className="mt-1.5 font-mono text-xs text-[var(--muted)]">
+                {step.detail}
+              </p>
             )}
           </motion.div>
         ))}
@@ -134,14 +136,14 @@ export function HeroChatCard() {
             transition={{ duration: 0.25, delay: 0.1 }}
             className="flex flex-wrap items-center justify-between gap-2 pt-1"
           >
-            <span className="text-xs text-[var(--muted)]">
+            <span className="font-mono text-xs text-[var(--muted)]">
               To: founder@[startup].com
             </span>
             <div className="flex items-center gap-2">
-              <span className="inline-flex min-h-[36px] items-center rounded-[12px] border border-[var(--border)] px-3 text-xs font-medium text-[var(--muted)]">
+              <span className="inline-flex min-h-[38px] items-center rounded-full border border-[var(--border)] px-3.5 text-xs font-medium text-[var(--muted)]">
                 Make shorter
               </span>
-              <span className="inline-flex min-h-[36px] items-center gap-1.5 rounded-[12px] bg-[var(--primary)] px-3.5 text-xs font-medium text-[var(--primary-foreground)]">
+              <span className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full bg-[var(--ink)] px-4 text-xs font-medium text-[var(--paper)]">
                 <Send className="h-3.5 w-3.5" aria-hidden="true" />
                 Send
               </span>

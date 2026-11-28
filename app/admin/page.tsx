@@ -28,7 +28,7 @@ async function AdminContent() {
 
   if (!isAdminEmail(user.email)) {
     return (
-      <div className="mx-auto max-w-lg rounded-[12px] border border-[var(--border)] bg-[var(--surface)] p-6 text-center shadow-[var(--shadow-card)]">
+      <div className="mx-auto max-w-lg rounded-[20px] border border-[var(--border)] bg-[var(--surface)] p-6 text-center shadow-[var(--shadow-card)]">
         <ShieldAlert className="mx-auto h-8 w-8 text-[var(--accent)]" aria-hidden="true" />
         <h1 className="mt-3 font-heading text-3xl text-[var(--text)]">
           Admin access required
@@ -38,7 +38,7 @@ async function AdminContent() {
         </p>
         <Link
           href="/app"
-          className="mt-5 inline-flex min-h-[44px] items-center gap-2 rounded-[12px] border border-[var(--border)] bg-[var(--bg)] px-4 text-sm font-medium text-[var(--text)]"
+          className="mt-5 inline-flex min-h-[44px] items-center gap-2 rounded-[20px] border border-[var(--border)] bg-[var(--bg)] px-4 text-sm font-medium text-[var(--text)]"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           Back to app
@@ -49,7 +49,7 @@ async function AdminContent() {
 
   if (!isAdminSupabaseConfigured()) {
     return (
-      <div className="rounded-[12px] border border-[var(--border)] bg-[var(--surface)] p-6 text-sm text-[var(--text)]">
+      <div className="rounded-[20px] border border-[var(--border)] bg-[var(--surface)] p-6 text-sm text-[var(--text)]">
         Set <code>SUPABASE_SERVICE_ROLE_KEY</code> in <code>.env.local</code> to view
         pipeline tables, metrics, and run ingest.
       </div>
@@ -83,7 +83,7 @@ async function AdminContent() {
           {metrics.map((m) => (
             <div
               key={m.label}
-              className="rounded-[12px] border border-[var(--border)] bg-[var(--surface)] p-4 shadow-[var(--shadow-card)]"
+              className="rounded-[20px] border border-[var(--border)] bg-[var(--surface)] p-4 shadow-[var(--shadow-card)]"
             >
               <p className="text-xs font-medium text-[var(--muted)]">{m.label}</p>
               <p className="mt-1.5 text-lg font-semibold text-[var(--text)]">
@@ -97,7 +97,7 @@ async function AdminContent() {
       {/* Job runs */}
       <section className="space-y-3">
         <h2 className="font-heading text-2xl text-[var(--text)]">Recent Job Runs</h2>
-        <div className="overflow-x-auto rounded-[12px] border border-[var(--border)] bg-[var(--surface)] shadow-[var(--shadow-card)]">
+        <div className="overflow-x-auto rounded-[20px] border border-[var(--border)] bg-[var(--surface)] shadow-[var(--shadow-card)]">
           <table className="w-full min-w-[600px] text-left text-sm">
             <thead className="border-b border-[var(--border)] text-xs uppercase text-[var(--muted)]">
               <tr>
@@ -142,7 +142,7 @@ async function AdminContent() {
         <h2 className="font-heading text-2xl text-[var(--text)]">
           Companies ({companies?.length ?? 0})
         </h2>
-        <div className="overflow-x-auto rounded-[12px] border border-[var(--border)] bg-[var(--surface)] shadow-[var(--shadow-card)]">
+        <div className="overflow-x-auto rounded-[20px] border border-[var(--border)] bg-[var(--surface)] shadow-[var(--shadow-card)]">
           <table className="w-full min-w-[720px] text-left text-sm">
             <thead className="border-b border-[var(--border)] text-xs uppercase text-[var(--muted)]">
               <tr>
@@ -196,7 +196,7 @@ export default function AdminPage() {
     <main className="mx-auto min-h-[100dvh] w-full max-w-6xl px-4 py-8 sm:px-6">
       <Suspense
         fallback={
-          <div className="h-64 rounded-[12px] border border-[var(--border)] bg-[var(--surface)]" />
+          <div className="h-64 rounded-[20px] border border-[var(--border)] bg-[var(--surface)]" />
         }
       >
         <AdminContent />

@@ -78,7 +78,7 @@ export default function BillingPage() {
 
       <Suspense
         fallback={
-          <div className="h-64 rounded-[12px] border border-[var(--border)] bg-[var(--surface)]" />
+          <div className="h-64 rounded-[20px] border border-[var(--border)] bg-[var(--surface)]" />
         }
       >
         <BillingContent />

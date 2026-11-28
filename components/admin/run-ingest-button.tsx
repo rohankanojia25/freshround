@@ -41,7 +41,7 @@ export function RunIngestButton() {
         type="button"
         onClick={handleRun}
         disabled={loading}
-        className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-[12px] bg-[var(--primary)] px-5 py-2.5 text-sm font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-95 disabled:opacity-60"
+        className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-[20px] bg-[var(--primary)] px-5 py-2.5 text-sm font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-95 disabled:opacity-60"
       >
         {loading ? (
           <>
@@ -62,7 +62,7 @@ export function RunIngestButton() {
         </p>
       )}
       {error && (
-        <p role="alert" className="text-sm text-red-500">
+        <p role="alert" className="text-sm text-[var(--ink)]">
           {error}
         </p>
       )}

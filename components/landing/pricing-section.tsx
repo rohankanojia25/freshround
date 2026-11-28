@@ -81,27 +81,34 @@ export function PricingSection() {
     <section
       id="pricing"
       aria-labelledby="pricing-heading"
-      className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 sm:py-24"
+      className="mx-auto w-full max-w-[1200px] px-4 py-24 sm:px-6 md:py-36"
     >
       <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-        <div className="max-w-xl">
-          <h2 id="pricing-heading" className="font-heading text-3xl sm:text-5xl">
-            Simple pricing, cheaper than the alternatives.
+        <div className="max-w-[62ch]">
+          <p className="eyebrow">Pricing</p>
+          <h2
+            id="pricing-heading"
+            className="mt-3 font-heading text-[clamp(2.1rem,4.6vw,3.6rem)] leading-[1.08] text-[var(--ink)]"
+          >
+            Simple pricing,{" "}
+            <em className="italic text-[var(--sprout)]">cheaper</em> than the
+            alternatives.
           </h2>
-          <p className="mt-3 text-base text-[var(--muted)]">
-            Start free with 3 matches. Upgrade only when you want daily founder outreach.
+          <p className="mt-4 text-[var(--muted)]">
+            Start free with 3 matches. Upgrade only when you want daily founder
+            outreach.
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
-          <span className="inline-flex min-h-[44px] items-center rounded-[12px] border border-[var(--border)] bg-[var(--surface)] px-3.5 text-sm font-medium text-[var(--text)]">
+          <span className="inline-flex min-h-[44px] items-center rounded-full border border-[var(--border)] bg-[var(--surface)] px-4 font-mono text-xs font-medium text-[var(--ink)]">
             Monthly billing · Cancel anytime
           </span>
 
           <div
             role="group"
             aria-label="Currency selector"
-            className="inline-flex rounded-[12px] border border-[var(--border)] bg-[var(--surface)] p-1"
+            className="inline-flex rounded-full border border-[var(--border)] bg-[var(--surface)] p-1"
           >
             {(["USD", "INR"] as const).map((c) => (
               <button
@@ -109,10 +116,10 @@ export function PricingSection() {
                 type="button"
                 onClick={() => setOverrideCurrency(c)}
                 aria-pressed={currency === c}
-                className={`min-h-[44px] rounded-[8px] px-3.5 text-sm font-medium transition-colors ${
+                className={`min-h-[44px] rounded-full px-4 font-mono text-xs font-medium transition-colors ${
                   currency === c
-                    ? "bg-[var(--primary)] text-[var(--primary-foreground)]"
-                    : "text-[var(--muted)] hover:text-[var(--text)]"
+                    ? "bg-[var(--ink)] text-[var(--paper)]"
+                    : "text-[var(--muted)] hover:text-[var(--ink)]"
                 }`}
               >
                 {c === "USD" ? "USD ($)" : "INR (₹)"}
@@ -122,40 +129,47 @@ export function PricingSection() {
         </div>
       </div>
 
-      <div className="mt-10 grid gap-6 md:grid-cols-3">
+      <div className="mt-12 grid gap-6 md:grid-cols-3">
         {PLANS.map((plan) => (
           <div
             key={plan.name}
-            className={`flex flex-col justify-between rounded-[12px] border p-6 shadow-[var(--shadow-card)] ${
+            className={`flex flex-col justify-between rounded-[20px] border bg-[var(--surface)] p-7 shadow-[var(--shadow-card)] ${
               plan.highlight
-                ? "border-[var(--primary)] bg-[var(--surface)]"
-                : "border-[var(--border)] bg-[var(--surface)]"
+                ? "border-[var(--sprout)]"
+                : "border-[var(--border)]"
             }`}
           >
             <div>
               <div className="flex items-center justify-between gap-2">
-                <h3 className="font-heading text-2xl text-[var(--text)]">{plan.name}</h3>
+                <h3 className="font-heading text-3xl text-[var(--ink)]">
+                  {plan.name}
+                </h3>
                 {plan.highlight && (
-                  <span className="rounded-full bg-[var(--accent)]/20 px-2.5 py-0.5 text-xs font-medium text-[var(--text)]">
+                  <span className="rounded-full bg-[var(--sunrise)]/25 px-3 py-1 font-mono text-[11px] font-medium uppercase tracking-wider text-[var(--ink)]">
                     Most popular
                   </span>
                 )}
               </div>
 
-              <div className="mt-4 flex items-baseline gap-1">
-                <span className="font-heading text-4xl text-[var(--text)]">
+              <div className="mt-5 flex items-baseline gap-1.5">
+                <span className="font-heading text-5xl text-[var(--ink)]">
                   {currency === "INR" ? plan.inr : plan.usd}
                 </span>
-                <span className="text-sm text-[var(--muted)]">{plan.period}</span>
+                <span className="font-mono text-xs text-[var(--muted)]">
+                  {plan.period}
+                </span>
               </div>
 
               <p className="mt-2 text-sm text-[var(--muted)]">{plan.tagline}</p>
 
               <ul className="mt-6 space-y-3">
                 {plan.features.map((feature) => (
-                  <li key={feature} className="flex items-start gap-2.5 text-sm text-[var(--text)]">
+                  <li
+                    key={feature}
+                    className="flex items-start gap-2.5 text-sm text-[var(--ink)]"
+                  >
                     <Check
-                      className="mt-0.5 h-4 w-4 shrink-0 text-[var(--primary)]"
+                      className="mt-0.5 h-4 w-4 shrink-0 text-[var(--sprout)]"
                       aria-hidden="true"
                     />
                     <span>{feature}</span>
@@ -166,10 +180,8 @@ export function PricingSection() {
 
             <Link
               href="/login"
-              className={`mt-8 inline-flex min-h-[48px] w-full items-center justify-center rounded-[12px] px-4 py-3 text-base font-medium transition-opacity hover:opacity-95 ${
-                plan.highlight
-                  ? "bg-[var(--primary)] text-[var(--primary-foreground)]"
-                  : "border border-[var(--border)] bg-[var(--bg)] text-[var(--text)] hover:border-[var(--primary)]"
+              className={`mt-8 ${
+                plan.highlight ? "btn-primary w-full" : "btn-secondary w-full"
               }`}
             >
               {plan.cta}

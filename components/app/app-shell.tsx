@@ -48,7 +48,7 @@ export function AppShell({
                   key={href}
                   href={href}
                   aria-current={active ? "page" : undefined}
-                  className={`flex min-h-[44px] items-center gap-3 rounded-[12px] px-3 py-2 text-sm font-medium transition-colors ${
+                  className={`flex min-h-[44px] items-center gap-3 rounded-[20px] px-3 py-2 text-sm font-medium transition-colors ${
                     active
                       ? "bg-[var(--primary)]/12 text-[var(--primary)]"
                       : "text-[var(--muted)] hover:bg-[var(--bg)] hover:text-[var(--text)]"

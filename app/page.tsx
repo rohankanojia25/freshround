@@ -64,34 +64,34 @@ const WHY_FOUNDERS = [
 
 export default function LandingPage() {
   return (
-    <div className="flex min-h-[100dvh] flex-col">
+    <div className="flex min-h-[100dvh] flex-col bg-[var(--paper)] text-[var(--ink)]">
       {/* Header */}
-      <header className="sticky top-0 z-30 border-b border-[var(--border)] bg-[var(--bg)]/90 backdrop-blur-md">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
+      <header className="sticky top-0 z-30 border-b border-[var(--border)] bg-[var(--paper)]/90 backdrop-blur-md">
+        <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between gap-4 px-4 sm:px-6">
           <Link
             href="/"
-            className="inline-flex min-h-[44px] items-center gap-2 text-[var(--text)]"
+            className="inline-flex min-h-[44px] items-center gap-2 text-[var(--ink)]"
           >
-            <Sprout className="h-5 w-5 text-[var(--primary)]" aria-hidden="true" />
+            <Sprout className="h-5 w-5 text-[var(--sprout)]" aria-hidden="true" />
             <span className="font-heading text-2xl tracking-tight">freshround</span>
           </Link>
 
           <nav aria-label="Main navigation" className="hidden items-center gap-6 md:flex">
             <a
               href="#how-it-works"
-              className="inline-flex min-h-[44px] items-center text-sm font-medium text-[var(--muted)] transition-colors hover:text-[var(--text)]"
+              className="inline-flex min-h-[44px] items-center text-sm font-medium text-[var(--muted)] transition-colors hover:text-[var(--ink)]"
             >
               How it works
             </a>
             <a
               href="#pricing"
-              className="inline-flex min-h-[44px] items-center text-sm font-medium text-[var(--muted)] transition-colors hover:text-[var(--text)]"
+              className="inline-flex min-h-[44px] items-center text-sm font-medium text-[var(--muted)] transition-colors hover:text-[var(--ink)]"
             >
               Pricing
             </a>
             <a
               href="#faq"
-              className="inline-flex min-h-[44px] items-center text-sm font-medium text-[var(--muted)] transition-colors hover:text-[var(--text)]"
+              className="inline-flex min-h-[44px] items-center text-sm font-medium text-[var(--muted)] transition-colors hover:text-[var(--ink)]"
             >
               FAQ
             </a>
@@ -100,7 +100,7 @@ export default function LandingPage() {
           <div className="flex items-center gap-2">
             <Link
               href="/login"
-              className="inline-flex min-h-[44px] items-center justify-center rounded-[12px] bg-[var(--primary)] px-4 py-2 text-sm font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-95"
+              className="inline-flex min-h-[44px] items-center justify-center rounded-full bg-[var(--ink)] px-5 py-2 text-sm font-medium text-[var(--paper)] transition-transform active:scale-[0.97]"
             >
               Start free
             </Link>
@@ -110,35 +110,32 @@ export default function LandingPage() {
 
       <main className="flex-1">
         {/* Hero */}
-        <section className="mx-auto grid w-full max-w-6xl items-center gap-10 px-4 py-12 sm:px-6 sm:py-20 lg:grid-cols-12 lg:gap-12">
-          <div className="lg:col-span-6">
-            <HeroHeadline />
+        <section className="hero-sky paper-grain">
+          <div className="relative z-10 mx-auto grid w-full max-w-[1200px] items-center gap-12 px-4 py-24 sm:px-6 md:py-36 lg:grid-cols-12">
+            <div className="lg:col-span-6">
+              <p className="eyebrow mb-4">Morning Edition</p>
+              <HeroHeadline />
 
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-[var(--muted)] sm:text-lg">
-              Every morning Freshround finds startups that just closed a round and fit
-              your background, finds the founder&apos;s email, and writes the note. You
-              hit send.
-            </p>
+              <p className="mt-6 max-w-[62ch] text-[var(--muted)]">
+                Every morning Freshround finds startups that just closed a round and fit
+                your background, finds the founder&apos;s email, and writes the note. You
+                hit send.
+              </p>
 
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-              <Link
-                href="/login"
-                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-[12px] bg-[var(--primary)] px-6 py-3 text-base font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-95"
-              >
-                Start free, no card
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-              <a
-                href="#how-it-works"
-                className="inline-flex min-h-[48px] items-center justify-center rounded-[12px] border border-[var(--border)] bg-[var(--surface)] px-6 py-3 text-base font-medium text-[var(--text)] transition-colors hover:border-[var(--primary)]"
-              >
-                See how it works
-              </a>
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+                <Link href="/login" className="btn-primary">
+                  Start free, no card
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+                <a href="#how-it-works" className="btn-secondary">
+                  See how it works
+                </a>
+              </div>
             </div>
-          </div>
 
-          <div className="lg:col-span-6">
-            <HeroChatCard />
+            <div className="lg:col-span-6">
+              <HeroChatCard />
+            </div>
           </div>
         </section>
 
@@ -148,32 +145,36 @@ export default function LandingPage() {
           aria-labelledby="how-heading"
           className="border-y border-[var(--border)] bg-[var(--surface)]"
         >
-          <div className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
-            <div className="max-w-xl">
-              <h2 id="how-heading" className="font-heading text-3xl sm:text-5xl">
-                How Freshround works
+          <div className="mx-auto w-full max-w-[1200px] px-4 py-24 sm:px-6 md:py-36">
+            <div className="max-w-[62ch]">
+              <p className="eyebrow">How it works</p>
+              <h2
+                id="how-heading"
+                className="mt-3 font-heading text-[clamp(2.1rem,4.6vw,3.6rem)] leading-[1.08] text-[var(--ink)]"
+              >
+                How Freshround <em className="italic text-[var(--sprout)]">works</em>
               </h2>
-              <p className="mt-3 text-base text-[var(--muted)]">
+              <p className="mt-4 text-[var(--muted)]">
                 Four quiet steps every morning—built to feel like an inbox, not a
                 spreadsheet.
               </p>
             </div>
 
-            <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
               {HOW_IT_WORKS.map((item) => {
                 const Icon = item.icon;
                 return (
                   <div
                     key={item.step}
-                    className="rounded-[12px] border border-[var(--border)] bg-[var(--bg)] p-6 shadow-[var(--shadow-card)]"
+                    className="rounded-[20px] border border-[var(--border)] bg-[var(--paper)] p-6 shadow-[var(--shadow-card)]"
                   >
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-semibold tracking-wider text-[var(--primary)]">
+                      <span className="font-mono text-xs font-semibold tracking-wider text-[var(--sprout)]">
                         STEP {item.step}
                       </span>
                       <Icon className="h-5 w-5 text-[var(--muted)]" aria-hidden="true" />
                     </div>
-                    <h3 className="mt-4 font-heading text-2xl text-[var(--text)]">
+                    <h3 className="mt-4 font-heading text-2xl text-[var(--ink)]">
                       {item.title}
                     </h3>
                     <p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">
@@ -186,46 +187,53 @@ export default function LandingPage() {
           </div>
         </section>
 
-        {/* Why founders, not job boards */}
+        {/* Why founders, not job boards (Middle Dark Section) */}
         <section
           aria-labelledby="why-heading"
-          className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 sm:py-24"
+          className="paper-grain bg-[var(--ink)] text-[var(--paper)]"
         >
-          <div className="max-w-xl">
-            <h2 id="why-heading" className="font-heading text-3xl sm:text-5xl">
-              Why founders, not job boards.
-            </h2>
-            <p className="mt-3 text-base text-[var(--muted)]">
-              Fresh funding means urgent problems to solve—and small teams that actually
-              read short, thoughtful emails.
-            </p>
-          </div>
+          <div className="relative z-10 mx-auto w-full max-w-[1200px] px-4 py-24 sm:px-6 md:py-36">
+            <div className="max-w-[62ch]">
+              <p className="eyebrow">Direct outreach</p>
+              <h2
+                id="why-heading"
+                className="mt-3 font-heading text-[clamp(2.1rem,4.6vw,3.6rem)] leading-[1.08] text-[var(--paper)]"
+              >
+                Why <em className="italic text-[var(--sprout)]">founders</em>, not job
+                boards.
+              </h2>
+              <p className="mt-4 text-[var(--paper)]/75">
+                Fresh funding means urgent problems to solve—and small teams that
+                actually read short, thoughtful emails.
+              </p>
+            </div>
 
-          <div className="mt-10 grid gap-6 md:grid-cols-3">
-            {WHY_FOUNDERS.map((card) => {
-              const Icon = card.icon;
-              return (
-                <div
-                  key={card.title}
-                  className="rounded-[12px] border border-[var(--border)] bg-[var(--surface)] p-6 shadow-[var(--shadow-card)]"
-                >
-                  <div className="inline-flex h-10 w-10 items-center justify-center rounded-[12px] bg-[var(--primary)]/12 text-[var(--primary)]">
-                    <Icon className="h-5 w-5" aria-hidden="true" />
+            <div className="mt-12 grid gap-6 md:grid-cols-3">
+              {WHY_FOUNDERS.map((card) => {
+                const Icon = card.icon;
+                return (
+                  <div
+                    key={card.title}
+                    className="rounded-[20px] border border-[var(--paper)]/15 bg-[var(--paper)]/5 p-6 shadow-[var(--shadow-card)]"
+                  >
+                    <div className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[var(--sprout)]/20 text-[var(--sunrise)]">
+                      <Icon className="h-5 w-5" aria-hidden="true" />
+                    </div>
+                    <h3 className="mt-4 font-heading text-2xl text-[var(--paper)]">
+                      {card.title}
+                    </h3>
+                    <p className="mt-2 text-sm leading-relaxed text-[var(--paper)]/75">
+                      {card.body}
+                    </p>
                   </div>
-                  <h3 className="mt-4 font-heading text-2xl text-[var(--text)]">
-                    {card.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">
-                    {card.body}
-                  </p>
-                </div>
-              );
-            })}
+                );
+              })}
+            </div>
           </div>
         </section>
 
         {/* Pricing */}
-        <div className="border-t border-[var(--border)]">
+        <div className="border-t border-[var(--border)] bg-[var(--paper)]">
           <PricingSection />
         </div>
 
@@ -234,23 +242,28 @@ export default function LandingPage() {
           aria-labelledby="trust-heading"
           className="border-y border-[var(--border)] bg-[var(--surface)]"
         >
-          <div className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
-            <div className="max-w-xl">
-              <h2 id="trust-heading" className="font-heading text-3xl sm:text-5xl">
-                Your inbox, your rules.
+          <div className="mx-auto w-full max-w-[1200px] px-4 py-24 sm:px-6 md:py-36">
+            <div className="max-w-[62ch]">
+              <p className="eyebrow">Trust &amp; Privacy</p>
+              <h2
+                id="trust-heading"
+                className="mt-3 font-heading text-[clamp(2.1rem,4.6vw,3.6rem)] leading-[1.08] text-[var(--ink)]"
+              >
+                Your inbox, your{" "}
+                <em className="italic text-[var(--sprout)]">rules</em>.
               </h2>
-              <p className="mt-3 text-base text-[var(--muted)]">
+              <p className="mt-4 text-[var(--muted)]">
                 Built with strict outreach guardrails from day one.
               </p>
             </div>
 
-            <div className="mt-10 grid gap-6 md:grid-cols-3">
-              <div className="rounded-[12px] border border-[var(--border)] bg-[var(--bg)] p-6">
+            <div className="mt-12 grid gap-6 md:grid-cols-3">
+              <div className="rounded-[20px] border border-[var(--border)] bg-[var(--paper)] p-6 shadow-[var(--shadow-card)]">
                 <ShieldCheck
-                  className="h-6 w-6 text-[var(--primary)]"
+                  className="h-6 w-6 text-[var(--sprout)]"
                   aria-hidden="true"
                 />
-                <h3 className="mt-3 font-heading text-2xl">
+                <h3 className="mt-4 font-heading text-2xl text-[var(--ink)]">
                   Nothing sends without approval
                 </h3>
                 <p className="mt-2 text-sm text-[var(--muted)]">
@@ -259,9 +272,9 @@ export default function LandingPage() {
                 </p>
               </div>
 
-              <div className="rounded-[12px] border border-[var(--border)] bg-[var(--bg)] p-6">
-                <Lock className="h-6 w-6 text-[var(--primary)]" aria-hidden="true" />
-                <h3 className="mt-3 font-heading text-2xl">
+              <div className="rounded-[20px] border border-[var(--border)] bg-[var(--paper)] p-6 shadow-[var(--shadow-card)]">
+                <Lock className="h-6 w-6 text-[var(--sprout)]" aria-hidden="true" />
+                <h3 className="mt-4 font-heading text-2xl text-[var(--ink)]">
                   Sends from your own Gmail
                 </h3>
                 <p className="mt-2 text-sm text-[var(--muted)]">
@@ -270,9 +283,9 @@ export default function LandingPage() {
                 </p>
               </div>
 
-              <div className="rounded-[12px] border border-[var(--border)] bg-[var(--bg)] p-6">
-                <Trash2 className="h-6 w-6 text-[var(--primary)]" aria-hidden="true" />
-                <h3 className="mt-3 font-heading text-2xl">
+              <div className="rounded-[20px] border border-[var(--border)] bg-[var(--paper)] p-6 shadow-[var(--shadow-card)]">
+                <Trash2 className="h-6 w-6 text-[var(--sprout)]" aria-hidden="true" />
+                <h3 className="mt-4 font-heading text-2xl text-[var(--ink)]">
                   Delete all data in one tap
                 </h3>
                 <p className="mt-2 text-sm text-[var(--muted)]">
@@ -288,22 +301,28 @@ export default function LandingPage() {
         <FaqSection />
       </main>
 
-      {/* Footer */}
-      <footer className="border-t border-[var(--border)] bg-[var(--surface)]">
-        <div className="mx-auto flex w-full max-w-6xl flex-col gap-4 px-4 py-8 text-sm text-[var(--muted)] sm:flex-row sm:items-center sm:justify-between sm:px-6">
-          <div className="flex items-center gap-2 text-[var(--text)]">
-            <Sprout className="h-4 w-4 text-[var(--primary)]" aria-hidden="true" />
+      {/* Footer (End Dark Section) */}
+      <footer className="paper-grain bg-[var(--ink)] text-[var(--paper)]">
+        <div className="relative z-10 mx-auto flex w-full max-w-[1200px] flex-col gap-4 px-4 py-12 text-sm text-[var(--paper)]/75 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+          <div className="flex items-center gap-2 text-[var(--paper)]">
+            <Sprout className="h-4 w-4 text-[var(--sprout)]" aria-hidden="true" />
             <span className="font-heading text-lg">freshround</span>
           </div>
 
           <div className="flex flex-wrap items-center gap-6">
-            <Link href="/privacy" className="inline-flex min-h-[44px] items-center hover:text-[var(--text)]">
+            <Link
+              href="/privacy"
+              className="inline-flex min-h-[44px] items-center hover:text-[var(--paper)]"
+            >
               Privacy
             </Link>
-            <Link href="/terms" className="inline-flex min-h-[44px] items-center hover:text-[var(--text)]">
+            <Link
+              href="/terms"
+              className="inline-flex min-h-[44px] items-center hover:text-[var(--paper)]"
+            >
               Terms
             </Link>
-            <span>Contact: [EMAIL PLACEHOLDER]</span>
+            <span className="font-mono text-xs">Contact: [EMAIL PLACEHOLDER]</span>
           </div>
         </div>
       </footer>

@@ -27,7 +27,7 @@ export function ResumeAdviceCard({ hasProfile }: { hasProfile: boolean }) {
   }
 
   return (
-    <section className="rounded-[12px] border border-[var(--border)] bg-[var(--surface)] p-6 shadow-[var(--shadow-card)]">
+    <section className="rounded-[20px] border border-[var(--border)] bg-[var(--surface)] p-6 shadow-[var(--shadow-card)]">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h2 className="font-heading text-2xl text-[var(--text)]">
@@ -43,7 +43,7 @@ export function ResumeAdviceCard({ hasProfile }: { hasProfile: boolean }) {
           type="button"
           onClick={handleGetAdvice}
           disabled={loading || !hasProfile}
-          className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 rounded-[12px] bg-[var(--primary)] px-4 py-2.5 text-sm font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-95 disabled:opacity-50"
+          className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 rounded-[20px] bg-[var(--primary)] px-4 py-2.5 text-sm font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-95 disabled:opacity-50"
         >
           {loading ? (
             <>
@@ -68,7 +68,7 @@ export function ResumeAdviceCard({ hasProfile }: { hasProfile: boolean }) {
       {error && (
         <div
           role="alert"
-          className="mt-4 rounded-[12px] border border-red-500/40 bg-red-500/10 p-3 text-sm text-[var(--text)]"
+          className="mt-4 rounded-[20px] border border-[var(--sunrise)] bg-[var(--sunrise)]/15 p-3 text-sm text-[var(--text)]"
         >
           {error}
         </div>

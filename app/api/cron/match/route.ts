@@ -22,6 +22,35 @@ export async function GET(request: Request) {
 
   const admin = createAdminClient();
   const now = new Date();
+  const hourStart = new Date(
+    Date.UTC(
+      now.getUTCFullYear(),
+      now.getUTCMonth(),
+      now.getUTCDate(),
+      now.getUTCHours(),
+      0,
+      0,
+      0
+    )
+  ).toISOString();
+
+  const { data: existingHourRun } = await admin
+    .from("job_runs")
+    .select("id")
+    .eq("job", "match")
+    .gte("started_at", hourStart)
+    .not("finished_at", "is", null)
+    .limit(1)
+    .maybeSingle();
+
+  if (existingHourRun) {
+    return NextResponse.json({
+      ok: true,
+      skippedDuplicateHour: true,
+      existingRunId: existingHourRun.id,
+    });
+  }
+
   const { data: runRow } = await admin
     .from("job_runs")
     .insert({ job: "match", started_at: now.toISOString() })

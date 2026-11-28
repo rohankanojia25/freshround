@@ -61,9 +61,9 @@ async function ProfileDetails() {
 
   return (
     <>
-      <section className="rounded-[12px] border border-[var(--border)] bg-[var(--surface)] p-6 shadow-[var(--shadow-card)]">
+      <section className="rounded-[20px] border border-[var(--border)] bg-[var(--surface)] p-6 shadow-[var(--shadow-card)]">
         <div className="flex items-center gap-3">
-          <div className="inline-flex h-11 w-11 items-center justify-center rounded-[12px] bg-[var(--primary)]/12 text-[var(--primary)]">
+          <div className="inline-flex h-11 w-11 items-center justify-center rounded-[20px] bg-[var(--primary)]/12 text-[var(--primary)]">
             <User className="h-5 w-5" aria-hidden="true" />
           </div>
           <div>
@@ -75,7 +75,7 @@ async function ProfileDetails() {
         </div>
 
         {headline && (
-          <p className="mt-4 rounded-[12px] border border-[var(--border)] bg-[var(--bg)] p-3 text-sm text-[var(--text)]">
+          <p className="mt-4 rounded-[20px] border border-[var(--border)] bg-[var(--bg)] p-3 text-sm text-[var(--text)]">
             {headline}
           </p>
         )}
@@ -83,14 +83,14 @@ async function ProfileDetails() {
         <div className="mt-4 flex flex-wrap gap-3">
           <Link
             href="/app/onboarding"
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-[12px] border border-[var(--border)] bg-[var(--bg)] px-4 py-2 text-sm font-medium text-[var(--text)] transition-colors hover:border-[var(--primary)]"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-[20px] border border-[var(--border)] bg-[var(--bg)] px-4 py-2 text-sm font-medium text-[var(--text)] transition-colors hover:border-[var(--primary)]"
           >
             {hasProfile ? "Update resume & preferences" : "Complete onboarding"}
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
           <Link
             href="/app/billing"
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-[12px] border border-[var(--border)] bg-[var(--bg)] px-4 py-2 text-sm font-medium text-[var(--text)] transition-colors hover:border-[var(--primary)]"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-[20px] border border-[var(--border)] bg-[var(--bg)] px-4 py-2 text-sm font-medium text-[var(--text)] transition-colors hover:border-[var(--primary)]"
           >
             Billing &amp; Usage
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -135,13 +135,13 @@ export default function ProfilePage() {
 
       <Suspense
         fallback={
-          <div className="h-44 rounded-[12px] border border-[var(--border)] bg-[var(--surface)]" />
+          <div className="h-44 rounded-[20px] border border-[var(--border)] bg-[var(--surface)]" />
         }
       >
         <ProfileDetails />
       </Suspense>
 
-      <section className="rounded-[12px] border border-[var(--border)] bg-[var(--surface)] p-6 shadow-[var(--shadow-card)]">
+      <section className="rounded-[20px] border border-[var(--border)] bg-[var(--surface)] p-6 shadow-[var(--shadow-card)]">
         <h2 className="font-heading text-2xl text-[var(--text)]">Appearance</h2>
         <p className="mt-1 mb-4 text-sm text-[var(--muted)]">
           Follows your system theme by default.
@@ -154,7 +154,7 @@ export default function ProfilePage() {
       <form action={signOut}>
         <button
           type="submit"
-          className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-[12px] border border-[var(--border)] bg-[var(--surface)] px-5 py-2.5 text-sm font-medium text-[var(--text)] transition-colors hover:border-[var(--primary)]"
+          className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-[20px] border border-[var(--border)] bg-[var(--surface)] px-5 py-2.5 text-sm font-medium text-[var(--text)] transition-colors hover:border-[var(--primary)]"
         >
           <LogOut className="h-4 w-4" aria-hidden="true" />
           Sign out

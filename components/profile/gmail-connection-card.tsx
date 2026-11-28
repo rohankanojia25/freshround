@@ -34,10 +34,10 @@ export function GmailConnectionCard({
   }
 
   return (
-    <section className="rounded-[12px] border border-[var(--border)] bg-[var(--surface)] p-6 shadow-[var(--shadow-card)]">
+    <section className="rounded-[20px] border border-[var(--border)] bg-[var(--surface)] p-6 shadow-[var(--shadow-card)]">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-start gap-3">
-          <div className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[12px] bg-[var(--primary)]/12 text-[var(--primary)]">
+          <div className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[20px] bg-[var(--primary)]/12 text-[var(--primary)]">
             <Mail className="h-5 w-5" aria-hidden="true" />
           </div>
           <div>
@@ -64,7 +64,7 @@ export function GmailConnectionCard({
             type="button"
             onClick={handleDisconnect}
             disabled={disconnecting}
-            className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 rounded-[12px] border border-[var(--border)] bg-[var(--bg)] px-4 text-sm font-medium text-[var(--text)] hover:border-red-500/50 disabled:opacity-60"
+            className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 rounded-[20px] border border-[var(--border)] bg-[var(--bg)] px-4 text-sm font-medium text-[var(--text)] hover:border-[var(--ink)] disabled:opacity-60"
           >
             {disconnecting ? (
               <>
@@ -81,7 +81,7 @@ export function GmailConnectionCard({
         ) : (
           <a
             href="/api/auth/gmail/connect"
-            className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 rounded-[12px] bg-[var(--primary)] px-4 text-sm font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-95"
+            className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 rounded-[20px] bg-[var(--primary)] px-4 text-sm font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-95"
           >
             Connect Gmail
           </a>
@@ -89,7 +89,7 @@ export function GmailConnectionCard({
       </div>
 
       {error && (
-        <p role="alert" className="mt-3 text-sm text-red-500">
+        <p role="alert" className="mt-3 text-sm text-[var(--ink)]">
           {error}
         </p>
       )}

@@ -52,7 +52,7 @@ export default function SentPage() {
 
       <Suspense
         fallback={
-          <div className="h-48 rounded-[12px] border border-[var(--border)] bg-[var(--surface)]" />
+          <div className="h-48 rounded-[20px] border border-[var(--border)] bg-[var(--surface)]" />
         }
       >
         <SentContent />

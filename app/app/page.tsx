@@ -11,8 +11,8 @@ export default function MatchesPage() {
         </p>
       </div>
 
-      <div className="rounded-[12px] border border-[var(--border)] bg-[var(--surface)] p-6 text-center shadow-[var(--shadow-card)] sm:p-10">
-        <div className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-[12px] bg-[var(--primary)]/12 text-[var(--primary)]">
+      <div className="rounded-[20px] border border-[var(--border)] bg-[var(--surface)] p-6 text-center shadow-[var(--shadow-card)] sm:p-10">
+        <div className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-[20px] bg-[var(--primary)]/12 text-[var(--primary)]">
           <Inbox className="h-6 w-6" aria-hidden="true" />
         </div>
         <h2 className="mt-4 font-heading text-2xl text-[var(--text)]">
@@ -24,7 +24,7 @@ export default function MatchesPage() {
         </p>
         <Link
           href="/app/onboarding"
-          className="mt-6 inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[12px] bg-[var(--primary)] px-5 py-2.5 text-sm font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-95"
+          className="mt-6 inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[20px] bg-[var(--primary)] px-5 py-2.5 text-sm font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-95"
         >
           <Sparkles className="h-4 w-4" aria-hidden="true" />
           Set up your profile

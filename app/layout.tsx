@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Instrument_Serif, Inter } from "next/font/google";
+import { Instrument_Serif, Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 
 const instrumentSerif = Instrument_Serif({
@@ -13,6 +13,12 @@ const instrumentSerif = Instrument_Serif({
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-body",
+  display: "swap",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-mono",
   display: "swap",
 });
 
@@ -56,18 +62,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${instrumentSerif.variable} ${inter.variable} antialiased`}
-      suppressHydrationWarning
+      className={`${instrumentSerif.variable} ${inter.variable} ${jetbrainsMono.variable} antialiased`}
     >
-      <head>
-        <meta name="color-scheme" content="light dark" />
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `try{var c=localStorage.getItem("color-scheme");if(c==="light"||c==="dark"){document.querySelector('meta[name="color-scheme"]').content=c;}}catch(e){}`,
-          }}
-        />
-      </head>
-      <body className="min-h-[100dvh] flex flex-col bg-[var(--bg)] text-[var(--text)]">
+      <body className="min-h-[100dvh] flex flex-col bg-[var(--paper)] text-[var(--ink)]">
         {children}
       </body>
     </html>

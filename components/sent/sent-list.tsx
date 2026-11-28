@@ -76,8 +76,8 @@ export function SentList({
 
   if (items.length === 0) {
     return (
-      <div className="rounded-[12px] border border-[var(--border)] bg-[var(--surface)] p-6 text-center shadow-[var(--shadow-card)] sm:p-10">
-        <div className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-[12px] bg-[var(--primary)]/12 text-[var(--primary)]">
+      <div className="rounded-[20px] border border-[var(--border)] bg-[var(--surface)] p-6 text-center shadow-[var(--shadow-card)] sm:p-10">
+        <div className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-[20px] bg-[var(--primary)]/12 text-[var(--primary)]">
           <Send className="h-6 w-6" aria-hidden="true" />
         </div>
         <h2 className="mt-4 font-heading text-2xl text-[var(--text)]">
@@ -96,7 +96,7 @@ export function SentList({
       {error && (
         <div
           role="alert"
-          className="rounded-[12px] border border-red-500/40 bg-red-500/10 p-3.5 text-sm text-[var(--text)]"
+          className="rounded-[20px] border border-[var(--sunrise)] bg-[var(--sunrise)]/15 p-3.5 text-sm text-[var(--text)]"
         >
           {error}
         </div>
@@ -107,7 +107,7 @@ export function SentList({
         return (
           <article
             key={item.id}
-            className="rounded-[12px] border border-[var(--border)] bg-[var(--surface)] p-5 shadow-[var(--shadow-card)]"
+            className="rounded-[20px] border border-[var(--border)] bg-[var(--surface)] p-5 shadow-[var(--shadow-card)]"
           >
             <div className="flex flex-wrap items-start justify-between gap-2">
               <div className="min-w-0">
@@ -150,7 +150,7 @@ export function SentList({
                   type="button"
                   disabled={busyId === item.id}
                   onClick={() => void updateStatus(item.id, "replied")}
-                  className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[12px] bg-[var(--primary)] px-4 text-sm font-medium text-[var(--primary-foreground)] disabled:opacity-60"
+                  className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[20px] bg-[var(--primary)] px-4 text-sm font-medium text-[var(--primary-foreground)] disabled:opacity-60"
                 >
                   <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
                   Got a reply 🎉
@@ -161,7 +161,7 @@ export function SentList({
                     type="button"
                     disabled={busyId === item.id}
                     onClick={() => void updateStatus(item.id, "stopped")}
-                    className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[12px] border border-[var(--border)] bg-[var(--bg)] px-4 text-sm font-medium text-[var(--muted)] hover:text-[var(--text)] disabled:opacity-60"
+                    className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[20px] border border-[var(--border)] bg-[var(--bg)] px-4 text-sm font-medium text-[var(--muted)] hover:text-[var(--text)] disabled:opacity-60"
                   >
                     <PauseCircle className="h-4 w-4" aria-hidden="true" />
                     Stop follow-ups

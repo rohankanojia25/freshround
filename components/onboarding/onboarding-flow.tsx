@@ -294,7 +294,7 @@ export function OnboardingFlow({
       {error && (
         <div
           role="alert"
-          className="rounded-[12px] border border-red-500/40 bg-red-500/10 p-3.5 text-sm text-[var(--text)]"
+          className="rounded-[20px] border border-[var(--sunrise)] bg-[var(--sunrise)]/15 p-3.5 text-sm text-[var(--text)]"
         >
           {error}
         </div>
@@ -304,7 +304,7 @@ export function OnboardingFlow({
       {step === 0 && (
         <form
           onSubmit={handleExtractSubmit}
-          className="space-y-5 rounded-[12px] border border-[var(--border)] bg-[var(--surface)] p-5 shadow-[var(--shadow-card)] sm:p-6"
+          className="space-y-5 rounded-[20px] border border-[var(--border)] bg-[var(--surface)] p-5 shadow-[var(--shadow-card)] sm:p-6"
         >
           <div>
             <p className="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">
@@ -341,7 +341,7 @@ export function OnboardingFlow({
                     setError(null);
                     setInputMode(id);
                   }}
-                  className={`flex min-h-[48px] flex-col items-center justify-center gap-1 rounded-[12px] border px-2 py-2 text-xs font-medium transition-colors sm:flex-row sm:gap-1.5 sm:text-sm ${
+                  className={`flex min-h-[48px] flex-col items-center justify-center gap-1 rounded-[20px] border px-2 py-2 text-xs font-medium transition-colors sm:flex-row sm:gap-1.5 sm:text-sm ${
                     active
                       ? "border-[var(--primary)] bg-[var(--primary)]/12 text-[var(--text)]"
                       : "border-[var(--border)] bg-[var(--bg)] text-[var(--muted)] hover:text-[var(--text)]"
@@ -364,7 +364,7 @@ export function OnboardingFlow({
               </label>
               <label
                 htmlFor="resume-file"
-                className="flex min-h-[120px] cursor-pointer flex-col items-center justify-center gap-2 rounded-[12px] border border-dashed border-[var(--border)] bg-[var(--bg)] p-4 text-center hover:border-[var(--primary)]"
+                className="flex min-h-[120px] cursor-pointer flex-col items-center justify-center gap-2 rounded-[20px] border border-dashed border-[var(--border)] bg-[var(--bg)] p-4 text-center hover:border-[var(--primary)]"
               >
                 <Upload className="h-6 w-6 text-[var(--primary)]" aria-hidden="true" />
                 <span className="text-sm font-medium text-[var(--text)]">
@@ -404,7 +404,7 @@ export function OnboardingFlow({
                     ? "Paste your About summary, past roles, projects, and metrics..."
                     : "Example: I'm a final-year CS grad who built two React + Postgres apps and interned at a seed fintech startup..."
                 }
-                className="w-full rounded-[12px] border border-[var(--border)] bg-[var(--bg)] p-3.5 text-base text-[var(--text)] placeholder:text-[var(--muted)] focus:border-[var(--primary)] focus:outline-none"
+                className="w-full rounded-[20px] border border-[var(--border)] bg-[var(--bg)] p-3.5 text-base text-[var(--text)] placeholder:text-[var(--muted)] focus:border-[var(--primary)] focus:outline-none"
               />
             </div>
           )}
@@ -412,7 +412,7 @@ export function OnboardingFlow({
           <button
             type="submit"
             disabled={loading}
-            className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-[12px] bg-[var(--primary)] px-5 py-3 text-base font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-95 disabled:opacity-60"
+            className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-[20px] bg-[var(--primary)] px-5 py-3 text-base font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-95 disabled:opacity-60"
           >
             {loading ? (
               <>
@@ -433,7 +433,7 @@ export function OnboardingFlow({
       {step === 1 && (
         <form
           onSubmit={handleConfirmProfile}
-          className="space-y-4 rounded-[12px] border border-[var(--border)] bg-[var(--surface)] p-5 shadow-[var(--shadow-card)] sm:p-6"
+          className="space-y-4 rounded-[20px] border border-[var(--border)] bg-[var(--surface)] p-5 shadow-[var(--shadow-card)] sm:p-6"
         >
           <div>
             <h1
@@ -448,7 +448,7 @@ export function OnboardingFlow({
             </p>
           </div>
 
-          <div className="space-y-3 rounded-[12px] border border-[var(--border)] bg-[var(--bg)] p-4">
+          <div className="space-y-3 rounded-[20px] border border-[var(--border)] bg-[var(--bg)] p-4">
             <div>
               <label htmlFor="prof-headline" className="block text-sm font-medium">
                 Headline
@@ -459,7 +459,7 @@ export function OnboardingFlow({
                 required
                 value={profile.headline}
                 onChange={(e) => setProfile({ ...profile, headline: e.target.value })}
-                className="mt-1 min-h-[48px] w-full rounded-[12px] border border-[var(--border)] bg-[var(--surface)] px-3.5 text-base text-[var(--text)]"
+                className="mt-1 min-h-[48px] w-full rounded-[20px] border border-[var(--border)] bg-[var(--surface)] px-3.5 text-base text-[var(--text)]"
               />
             </div>
 
@@ -480,7 +480,7 @@ export function OnboardingFlow({
                       years_experience: Number(e.target.value) || 0,
                     })
                   }
-                  className="mt-1 min-h-[48px] w-full rounded-[12px] border border-[var(--border)] bg-[var(--surface)] px-3.5 text-base text-[var(--text)]"
+                  className="mt-1 min-h-[48px] w-full rounded-[20px] border border-[var(--border)] bg-[var(--surface)] px-3.5 text-base text-[var(--text)]"
                 />
               </div>
 
@@ -493,13 +493,13 @@ export function OnboardingFlow({
                   type="text"
                   value={profile.location}
                   onChange={(e) => setProfile({ ...profile, location: e.target.value })}
-                  className="mt-1 min-h-[48px] w-full rounded-[12px] border border-[var(--border)] bg-[var(--surface)] px-3.5 text-base text-[var(--text)]"
+                  className="mt-1 min-h-[48px] w-full rounded-[20px] border border-[var(--border)] bg-[var(--surface)] px-3.5 text-base text-[var(--text)]"
                 />
               </div>
             </div>
           </div>
 
-          <div className="space-y-3 rounded-[12px] border border-[var(--border)] bg-[var(--bg)] p-4">
+          <div className="space-y-3 rounded-[20px] border border-[var(--border)] bg-[var(--bg)] p-4">
             <div>
               <label htmlFor="prof-roles" className="block text-sm font-medium">
                 Roles (comma-separated)
@@ -509,7 +509,7 @@ export function OnboardingFlow({
                 type="text"
                 value={rolesText}
                 onChange={(e) => setRolesText(e.target.value)}
-                className="mt-1 min-h-[48px] w-full rounded-[12px] border border-[var(--border)] bg-[var(--surface)] px-3.5 text-base text-[var(--text)]"
+                className="mt-1 min-h-[48px] w-full rounded-[20px] border border-[var(--border)] bg-[var(--surface)] px-3.5 text-base text-[var(--text)]"
               />
             </div>
 
@@ -522,7 +522,7 @@ export function OnboardingFlow({
                 rows={2}
                 value={skillsText}
                 onChange={(e) => setSkillsText(e.target.value)}
-                className="mt-1 w-full rounded-[12px] border border-[var(--border)] bg-[var(--surface)] p-3 text-base text-[var(--text)]"
+                className="mt-1 w-full rounded-[20px] border border-[var(--border)] bg-[var(--surface)] p-3 text-base text-[var(--text)]"
               />
             </div>
 
@@ -535,12 +535,12 @@ export function OnboardingFlow({
                 type="text"
                 value={industriesText}
                 onChange={(e) => setIndustriesText(e.target.value)}
-                className="mt-1 min-h-[48px] w-full rounded-[12px] border border-[var(--border)] bg-[var(--surface)] px-3.5 text-base text-[var(--text)]"
+                className="mt-1 min-h-[48px] w-full rounded-[20px] border border-[var(--border)] bg-[var(--surface)] px-3.5 text-base text-[var(--text)]"
               />
             </div>
           </div>
 
-          <div className="space-y-3 rounded-[12px] border border-[var(--border)] bg-[var(--bg)] p-4">
+          <div className="space-y-3 rounded-[20px] border border-[var(--border)] bg-[var(--bg)] p-4">
             <div>
               <label htmlFor="prof-wins" className="block text-sm font-medium">
                 Notable wins (one per line)
@@ -550,7 +550,7 @@ export function OnboardingFlow({
                 rows={3}
                 value={winsText}
                 onChange={(e) => setWinsText(e.target.value)}
-                className="mt-1 w-full rounded-[12px] border border-[var(--border)] bg-[var(--surface)] p-3 text-base text-[var(--text)]"
+                className="mt-1 w-full rounded-[20px] border border-[var(--border)] bg-[var(--surface)] p-3 text-base text-[var(--text)]"
               />
             </div>
 
@@ -563,7 +563,7 @@ export function OnboardingFlow({
                 type="text"
                 value={profile.education}
                 onChange={(e) => setProfile({ ...profile, education: e.target.value })}
-                className="mt-1 min-h-[48px] w-full rounded-[12px] border border-[var(--border)] bg-[var(--surface)] px-3.5 text-base text-[var(--text)]"
+                className="mt-1 min-h-[48px] w-full rounded-[20px] border border-[var(--border)] bg-[var(--surface)] px-3.5 text-base text-[var(--text)]"
               />
             </div>
           </div>
@@ -572,14 +572,14 @@ export function OnboardingFlow({
             <button
               type="button"
               onClick={() => goToStep(0)}
-              className="inline-flex min-h-[48px] items-center justify-center gap-1.5 rounded-[12px] border border-[var(--border)] bg-[var(--bg)] px-4 text-base font-medium text-[var(--text)]"
+              className="inline-flex min-h-[48px] items-center justify-center gap-1.5 rounded-[20px] border border-[var(--border)] bg-[var(--bg)] px-4 text-base font-medium text-[var(--text)]"
             >
               <ArrowLeft className="h-4 w-4" aria-hidden="true" />
               Back
             </button>
             <button
               type="submit"
-              className="inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-[12px] bg-[var(--primary)] px-5 text-base font-medium text-[var(--primary-foreground)]"
+              className="inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-[20px] bg-[var(--primary)] px-5 text-base font-medium text-[var(--primary-foreground)]"
             >
               Looks good
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -612,7 +612,7 @@ export function OnboardingFlow({
             value={targetRolesText}
             onChange={(e) => setTargetRolesText(e.target.value)}
             placeholder="Founding Engineer, Full-Stack Engineer"
-            className="min-h-[48px] w-full rounded-[12px] border border-[var(--border)] bg-[var(--bg)] px-3.5 text-base text-[var(--text)]"
+            className="min-h-[48px] w-full rounded-[20px] border border-[var(--border)] bg-[var(--bg)] px-3.5 text-base text-[var(--text)]"
           />
         </StepCard>
       )}
@@ -641,7 +641,7 @@ export function OnboardingFlow({
                   type="button"
                   aria-pressed={selected}
                   onClick={() => toggleStage(stage)}
-                  className={`flex min-h-[48px] items-center justify-between rounded-[12px] border px-4 text-sm font-medium ${
+                  className={`flex min-h-[48px] items-center justify-between rounded-[20px] border px-4 text-sm font-medium ${
                     selected
                       ? "border-[var(--primary)] bg-[var(--primary)]/12 text-[var(--text)]"
                       : "border-[var(--border)] bg-[var(--bg)] text-[var(--muted)]"
@@ -683,7 +683,7 @@ export function OnboardingFlow({
                     type="button"
                     aria-pressed={selected}
                     onClick={() => toggleWorkMode(mode)}
-                    className={`flex min-h-[48px] items-center justify-center rounded-[12px] border px-3 text-sm font-medium ${
+                    className={`flex min-h-[48px] items-center justify-center rounded-[20px] border px-3 text-sm font-medium ${
                       selected
                         ? "border-[var(--primary)] bg-[var(--primary)]/12 text-[var(--text)]"
                         : "border-[var(--border)] bg-[var(--bg)] text-[var(--muted)]"
@@ -705,7 +705,7 @@ export function OnboardingFlow({
                 value={citiesText}
                 onChange={(e) => setCitiesText(e.target.value)}
                 placeholder="Bengaluru, San Francisco, New York, London"
-                className="mt-1 min-h-[48px] w-full rounded-[12px] border border-[var(--border)] bg-[var(--bg)] px-3.5 text-base text-[var(--text)]"
+                className="mt-1 min-h-[48px] w-full rounded-[20px] border border-[var(--border)] bg-[var(--bg)] px-3.5 text-base text-[var(--text)]"
               />
             </div>
           </div>
@@ -732,7 +732,7 @@ export function OnboardingFlow({
                 value={industriesIncludeText}
                 onChange={(e) => setIndustriesIncludeText(e.target.value)}
                 placeholder="AI dev tools, Fintech, Climate, Healthcare"
-                className="mt-1 min-h-[48px] w-full rounded-[12px] border border-[var(--border)] bg-[var(--bg)] px-3.5 text-base text-[var(--text)]"
+                className="mt-1 min-h-[48px] w-full rounded-[20px] border border-[var(--border)] bg-[var(--bg)] px-3.5 text-base text-[var(--text)]"
               />
             </div>
 
@@ -746,7 +746,7 @@ export function OnboardingFlow({
                 value={industriesAvoidText}
                 onChange={(e) => setIndustriesAvoidText(e.target.value)}
                 placeholder="Crypto, Gambling, Defense"
-                className="mt-1 min-h-[48px] w-full rounded-[12px] border border-[var(--border)] bg-[var(--bg)] px-3.5 text-base text-[var(--text)]"
+                className="mt-1 min-h-[48px] w-full rounded-[20px] border border-[var(--border)] bg-[var(--bg)] px-3.5 text-base text-[var(--text)]"
               />
             </div>
           </div>
@@ -771,7 +771,7 @@ export function OnboardingFlow({
             value={workAuth}
             onChange={(e) => setWorkAuth(e.target.value)}
             placeholder="e.g. F-1 OPT, US Citizen, Indian citizen open to remote"
-            className="min-h-[48px] w-full rounded-[12px] border border-[var(--border)] bg-[var(--bg)] px-3.5 text-base text-[var(--text)]"
+            className="min-h-[48px] w-full rounded-[20px] border border-[var(--border)] bg-[var(--bg)] px-3.5 text-base text-[var(--text)]"
           />
         </StepCard>
       )}
@@ -794,7 +794,7 @@ export function OnboardingFlow({
             value={salaryFloor}
             onChange={(e) => setSalaryFloor(e.target.value)}
             placeholder="e.g. ₹24 LPA or $120k"
-            className="min-h-[48px] w-full rounded-[12px] border border-[var(--border)] bg-[var(--bg)] px-3.5 text-base text-[var(--text)]"
+            className="min-h-[48px] w-full rounded-[20px] border border-[var(--border)] bg-[var(--bg)] px-3.5 text-base text-[var(--text)]"
           />
         </StepCard>
       )}
@@ -803,7 +803,7 @@ export function OnboardingFlow({
       {step === 8 && (
         <form
           onSubmit={handleSaveAll}
-          className="space-y-5 rounded-[12px] border border-[var(--border)] bg-[var(--surface)] p-5 shadow-[var(--shadow-card)] sm:p-6"
+          className="space-y-5 rounded-[20px] border border-[var(--border)] bg-[var(--surface)] p-5 shadow-[var(--shadow-card)] sm:p-6"
         >
           <div>
             <h1
@@ -828,7 +828,7 @@ export function OnboardingFlow({
                   type="button"
                   aria-pressed={selected}
                   onClick={() => setEmailTone(tone)}
-                  className={`flex min-h-[56px] flex-col items-start justify-center rounded-[12px] border p-3.5 text-left ${
+                  className={`flex min-h-[56px] flex-col items-start justify-center rounded-[20px] border p-3.5 text-left ${
                     selected
                       ? "border-[var(--primary)] bg-[var(--primary)]/12 text-[var(--text)]"
                       : "border-[var(--border)] bg-[var(--bg)] text-[var(--muted)]"
@@ -851,7 +851,7 @@ export function OnboardingFlow({
             <button
               type="button"
               onClick={() => goToStep(7)}
-              className="inline-flex min-h-[48px] items-center justify-center gap-1.5 rounded-[12px] border border-[var(--border)] bg-[var(--bg)] px-4 text-base font-medium text-[var(--text)]"
+              className="inline-flex min-h-[48px] items-center justify-center gap-1.5 rounded-[20px] border border-[var(--border)] bg-[var(--bg)] px-4 text-base font-medium text-[var(--text)]"
             >
               <ArrowLeft className="h-4 w-4" aria-hidden="true" />
               Back
@@ -859,7 +859,7 @@ export function OnboardingFlow({
             <button
               type="submit"
               disabled={loading}
-              className="inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-[12px] bg-[var(--primary)] px-5 text-base font-medium text-[var(--primary-foreground)] disabled:opacity-60"
+              className="inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-[20px] bg-[var(--primary)] px-5 text-base font-medium text-[var(--primary-foreground)] disabled:opacity-60"
             >
               {loading ? (
                 <>
@@ -901,7 +901,7 @@ function StepCard({
         e.preventDefault();
         onNext();
       }}
-      className="space-y-5 rounded-[12px] border border-[var(--border)] bg-[var(--surface)] p-5 shadow-[var(--shadow-card)] sm:p-6"
+      className="space-y-5 rounded-[20px] border border-[var(--border)] bg-[var(--surface)] p-5 shadow-[var(--shadow-card)] sm:p-6"
     >
       <div>
         <h1
@@ -920,14 +920,14 @@ function StepCard({
         <button
           type="button"
           onClick={onBack}
-          className="inline-flex min-h-[48px] items-center justify-center gap-1.5 rounded-[12px] border border-[var(--border)] bg-[var(--bg)] px-4 text-base font-medium text-[var(--text)]"
+          className="inline-flex min-h-[48px] items-center justify-center gap-1.5 rounded-[20px] border border-[var(--border)] bg-[var(--bg)] px-4 text-base font-medium text-[var(--text)]"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           Back
         </button>
         <button
           type="submit"
-          className="inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-[12px] bg-[var(--primary)] px-5 text-base font-medium text-[var(--primary-foreground)]"
+          className="inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-[20px] bg-[var(--primary)] px-5 text-base font-medium text-[var(--primary-foreground)]"
         >
           Continue
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
