@@ -1,4 +1,4 @@
-import { ChevronDown } from "lucide-react";
+import { Plus } from "lucide-react";
 
 const FAQS = [
   {
@@ -42,26 +42,28 @@ export function FaqSection() {
       aria-labelledby="faq-heading"
       className="mx-auto w-full max-w-[1200px] px-4 py-24 sm:px-6 md:py-36"
     >
-      <div className="max-w-3xl">
-        <p className="eyebrow">FAQ</p>
-        <h2
-          id="faq-heading"
-          className="mt-3 font-heading text-[clamp(2.1rem,4.6vw,3.6rem)] leading-[1.08] text-[var(--ink)]"
-        >
-          Questions, <em className="italic text-[var(--sprout)]">answered</em>{" "}
-          plainly.
-        </h2>
-        <p className="mt-4 max-w-[62ch] text-[var(--muted)]">
-          No hype, no hidden terms.
-        </p>
+      <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
+        <div className="lg:col-span-5">
+          <p className="eyebrow">FAQ</p>
+          <h2
+            id="faq-heading"
+            className="mt-3 font-heading text-[clamp(2.1rem,4.6vw,3.6rem)] leading-[1.08] text-[var(--ink)]"
+          >
+            Questions, <em className="italic text-[var(--sprout)]">answered</em>
+          </h2>
+          <p className="mt-4 max-w-[42ch] text-[var(--muted)]">
+            No hype, no hidden terms. Everything you need to know before your
+            first morning digest.
+          </p>
+        </div>
 
-        <div className="faq-accordion mt-10 border-t border-[var(--border)]">
+        <div className="faq-accordion border-t border-[var(--border)] lg:col-span-7">
           {FAQS.map((item) => (
             <details key={item.q}>
               <summary>
                 <span>{item.q}</span>
-                <ChevronDown
-                  className="faq-chevron h-5 w-5 text-[var(--muted)]"
+                <Plus
+                  className="faq-plus h-5 w-5 text-[var(--muted)]"
                   aria-hidden="true"
                 />
               </summary>

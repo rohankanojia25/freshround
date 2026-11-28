@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Instrument_Serif, Inter, JetBrains_Mono } from "next/font/google";
+import { LenisProvider } from "@/components/motion/lenis-provider";
 import "./globals.css";
 
 const instrumentSerif = Instrument_Serif({
@@ -32,6 +33,10 @@ export const metadata: Metadata = {
   },
   description:
     "Daily matches with freshly funded startups, the founder's email, and a cold email written for you. From $12/month.",
+  icons: {
+    icon: "/icon.svg",
+    apple: "/apple-touch-icon.png",
+  },
   openGraph: {
     title: "Freshround: Get hired by startups that just raised",
     description:
@@ -39,12 +44,21 @@ export const metadata: Metadata = {
     type: "website",
     url: siteUrl,
     siteName: "Freshround",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Freshround: Get hired by startups that just raised",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Freshround: Get hired by startups that just raised",
     description:
       "Daily matches with freshly funded startups, the founder's email, and a cold email written for you. From $12/month.",
+    images: ["/og-image.png"],
   },
 };
 
@@ -65,7 +79,7 @@ export default function RootLayout({
       className={`${instrumentSerif.variable} ${inter.variable} ${jetbrainsMono.variable} antialiased`}
     >
       <body className="min-h-[100dvh] flex flex-col bg-[var(--paper)] text-[var(--ink)]">
-        {children}
+        <LenisProvider>{children}</LenisProvider>
       </body>
     </html>
   );

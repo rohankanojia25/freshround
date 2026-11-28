@@ -9,7 +9,7 @@ const WORDS = [
   { text: "Now", accent: false },
   { text: "they're", accent: false },
   { text: "hiring", accent: true },
-  { text: "you.", accent: false },
+  { text: "you.", accent: true },
 ];
 
 export function HeroHeadline() {
@@ -19,7 +19,7 @@ export function HeroHeadline() {
     return (
       <h1 className="font-heading text-[clamp(2.8rem,7vw,5.6rem)] leading-[1.0] tracking-[-0.02em] text-[var(--ink)]">
         They just raised. Now they&apos;re{" "}
-        <em className="italic text-[var(--sprout)]">hiring</em> you.
+        <em className="italic text-[var(--sprout)]">hiring you</em>.
       </h1>
     );
   }
@@ -29,12 +29,12 @@ export function HeroHeadline() {
       {WORDS.map((word, index) => (
         <motion.span
           key={`${word.text}-${index}`}
-          initial={{ opacity: 0, y: 12 }}
+          initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{
-            duration: 0.3,
-            delay: index * 0.05,
-            ease: "easeOut",
+            duration: 0.45,
+            delay: index * 0.06,
+            ease: [0.22, 1, 0.36, 1],
           }}
           className="mr-[0.22em] inline-block"
         >

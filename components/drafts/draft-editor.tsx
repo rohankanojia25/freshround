@@ -333,7 +333,7 @@ export function DraftEditor({
   }
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-4 pb-16 md:pb-0">
       {error && (
         <div
           role="alert"
@@ -480,14 +480,14 @@ export function DraftEditor({
           </form>
         </div>
 
-        {/* Action bar */}
-        <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-[var(--border)] pt-4">
+        {/* Action bar — fixed above bottom tab bar on mobile, static on desktop */}
+        <div className="fixed inset-x-0 bottom-[calc(64px+env(safe-area-inset-bottom))] z-20 flex flex-wrap items-center gap-2 border-t border-[var(--border)] bg-[var(--paper)]/95 px-4 py-2.5 backdrop-blur-md md:static md:mt-5 md:border-0 md:border-t md:border-[var(--border)] md:bg-transparent md:px-0 md:py-0 md:pt-4 md:backdrop-blur-none">
           {plan === "free" ? (
             <>
               <button
                 type="button"
                 onClick={handleCopy}
-                className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-[20px] bg-[var(--primary)] px-4 text-sm font-medium text-[var(--primary-foreground)]"
+                className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-full bg-[var(--ink)] px-4 text-sm font-medium text-[var(--paper)]"
               >
                 {copied ? (
                   <>
@@ -504,10 +504,10 @@ export function DraftEditor({
 
               <a
                 href={mailtoHref}
-                className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-[20px] border border-[var(--border)] bg-[var(--bg)] px-4 text-sm font-medium text-[var(--text)] hover:border-[var(--primary)]"
+                className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface)] px-4 text-sm font-medium text-[var(--ink)] hover:border-[var(--sprout)]"
               >
                 <Mail className="h-4 w-4" aria-hidden="true" />
-                Open in mail app
+                Mail app
                 <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
               </a>
             </>
@@ -522,21 +522,33 @@ export function DraftEditor({
                   setConfirmOpen(true);
                 }
               }}
-              className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-[20px] bg-[var(--primary)] px-4 text-sm font-medium text-[var(--primary-foreground)]"
+              className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-full bg-[var(--ink)] px-4 font-mono text-xs font-medium uppercase tracking-wider text-[var(--paper)]"
             >
               <Send className="h-4 w-4" aria-hidden="true" />
-              Send
+              SEND
             </button>
           )}
 
           <button
             type="button"
+            onClick={() => {
+              setEditSubject(activeDraft.subject);
+              setEditBody(activeDraft.body);
+              setIsEditing((prev) => !prev);
+            }}
+            className="inline-flex min-h-[44px] items-center justify-center gap-1 rounded-full border border-[var(--border)] bg-[var(--surface)] px-3.5 font-mono text-xs font-medium text-[var(--ink)] hover:border-[var(--sprout)] md:hidden"
+          >
+            EDIT
+          </button>
+
+          <button
+            type="button"
             onClick={handleSkip}
             disabled={busy === "skip"}
-            className="inline-flex min-h-[44px] items-center justify-center gap-1 rounded-[20px] border border-[var(--border)] bg-[var(--bg)] px-4 text-sm font-medium text-[var(--muted)] hover:text-[var(--text)]"
+            className="inline-flex min-h-[44px] items-center justify-center gap-1 rounded-full border border-[var(--border)] bg-[var(--surface)] px-4 font-mono text-xs font-medium text-[var(--muted)] hover:text-[var(--ink)]"
           >
             <X className="h-4 w-4" aria-hidden="true" />
-            Skip
+            SKIP
           </button>
         </div>
 

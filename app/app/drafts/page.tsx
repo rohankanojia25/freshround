@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import Link from "next/link";
-import { ArrowRight, FileEdit } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import { EmptyLineIllustration } from "@/components/app/empty-illustration";
 import { createClient } from "@/lib/supabase/server";
 import {
   getCachedFounder,
@@ -51,19 +52,17 @@ async function DraftsContent({
     if (uniqueDrafts.length === 0) {
       return (
         <div className="rounded-[20px] border border-[var(--border)] bg-[var(--surface)] p-6 text-center shadow-[var(--shadow-card)] sm:p-10">
-          <div className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-[20px] bg-[var(--primary)]/12 text-[var(--primary)]">
-            <FileEdit className="h-6 w-6" aria-hidden="true" />
-          </div>
-          <h2 className="mt-4 font-heading text-2xl text-[var(--text)]">
-            Your draft queue is empty
+          <EmptyLineIllustration />
+          <h2 className="mt-4 font-heading text-2xl text-[var(--ink)]">
+            No drafts yet. Pick a fresh round to write your note.
           </h2>
           <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-[var(--muted)]">
-            Pick a startup from Matches and tap &ldquo;Draft email&rdquo; to look
-            up the founder&apos;s verified email and draft your note.
+            Tap &ldquo;Draft email&rdquo; on any match to look up the founder and
+            prepare a tailored cold email.
           </p>
           <Link
             href="/app/matches"
-            className="mt-6 inline-flex min-h-[44px] items-center justify-center rounded-[20px] border border-[var(--border)] bg-[var(--bg)] px-5 py-2.5 text-sm font-medium text-[var(--text)] transition-colors hover:border-[var(--primary)]"
+            className="mt-6 inline-flex min-h-[44px] items-center justify-center rounded-full border border-[var(--border)] bg-[var(--paper)] px-5 py-2.5 text-sm font-medium text-[var(--ink)] transition-colors hover:border-[var(--sprout)]"
           >
             Go to Matches
           </Link>

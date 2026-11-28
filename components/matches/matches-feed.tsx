@@ -5,13 +5,13 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
   ArrowUpRight,
-  Clock,
   ExternalLink,
   FileEdit,
   Loader2,
   Sparkles,
   X,
 } from "lucide-react";
+import { EmptyLineIllustration } from "@/components/app/empty-illustration";
 import { SKIP_REASONS } from "@/lib/schemas/matching";
 import type { QuotaStatus } from "@/lib/services/matching";
 
@@ -221,21 +221,18 @@ export function MatchesFeed({
         </div>
       ) : visibleMatches.length === 0 ? (
         <div className="rounded-[20px] border border-[var(--border)] bg-[var(--surface)] p-6 text-center shadow-[var(--shadow-card)] sm:p-10">
-          <div className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-[20px] bg-[var(--primary)]/12 text-[var(--primary)]">
-            <Clock className="h-6 w-6" aria-hidden="true" />
-          </div>
-          <h2 className="mt-4 font-heading text-2xl text-[var(--text)]">
-            Your first matches arrive tomorrow at 8 AM — or generate 3 now
+          <EmptyLineIllustration />
+          <h2 className="mt-4 font-heading text-2xl text-[var(--ink)]">
+            No fresh rounds yet. They land every morning.
           </h2>
           <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-[var(--muted)]">
-            We&apos;ll score startups from the last 30 days against your profile and write
-            a 1-line reason for each fit.
+            Your first matches arrive tomorrow at 8 AM — or generate 3 now.
           </p>
           <button
             type="button"
             onClick={handleGenerateNow}
             disabled={generating}
-            className="mt-6 inline-flex min-h-[48px] items-center justify-center gap-2 rounded-[20px] bg-[var(--primary)] px-6 py-3 text-base font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-95 disabled:opacity-60"
+            className="mt-6 inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-[var(--ink)] px-6 py-3 text-base font-medium text-[var(--paper)] transition-opacity hover:opacity-95 disabled:opacity-60"
           >
             {generating ? (
               <>
@@ -255,13 +252,13 @@ export function MatchesFeed({
           {visibleMatches.map((match) => {
             const c = match.company;
             const sourceUrl = c.source_urls?.[0] || `https://${c.domain}`;
-            const metaLine = [
-              c.stage !== "unknown" ? c.stage : null,
+            const stageAmount = [
+              c.stage !== "unknown" ? c.stage.toUpperCase() : null,
               c.amount_raised,
-              formatDate(c.funding_date || match.created_at),
             ]
               .filter(Boolean)
               .join(" · ");
+            const dateLabel = formatDate(c.funding_date || match.created_at);
 
             return (
               <article
@@ -270,17 +267,26 @@ export function MatchesFeed({
               >
                 <div>
                   <div className="flex items-start justify-between gap-2">
-                    <div>
-                      <h2 className="font-heading text-2xl text-[var(--text)]">
+                    <div className="min-w-0">
+                      <h2 className="font-heading text-2xl text-[var(--ink)]">
                         {c.name}
                       </h2>
-                      <p className="text-xs font-medium text-[var(--muted)]">
-                        {metaLine || c.domain}
-                      </p>
+                      <div className="mt-1.5 flex flex-wrap items-center gap-2">
+                        {stageAmount && (
+                          <span className="rounded-full border border-[var(--border)] bg-[var(--paper)] px-2.5 py-0.5 font-mono text-[11px] font-medium text-[var(--sprout)]">
+                            {stageAmount}
+                          </span>
+                        )}
+                        {dateLabel && (
+                          <span className="font-mono text-[11px] text-[var(--muted)]">
+                            {dateLabel}
+                          </span>
+                        )}
+                      </div>
                     </div>
 
                     {match.top_pick && (
-                      <span className="shrink-0 rounded-full bg-[var(--accent)]/20 px-2.5 py-1 text-xs font-medium text-[var(--text)]">
+                      <span className="shrink-0 rounded-full bg-[var(--sprout)]/12 px-2.5 py-1 font-mono text-[11px] font-medium text-[var(--sprout)]">
                         Top pick
                       </span>
                     )}
@@ -292,11 +298,11 @@ export function MatchesFeed({
                     </p>
                   )}
 
-                  <div className="mt-3 rounded-[20px] border border-[var(--primary)]/25 bg-[var(--bg)] p-3">
-                    <p className="text-xs font-medium text-[var(--primary)]">
+                  <div className="mt-3 rounded-[16px] border border-[var(--border)] bg-[var(--paper)] p-3.5">
+                    <p className="font-mono text-[11px] font-medium uppercase tracking-wider text-[var(--sprout)]">
                       Why you fit
                     </p>
-                    <p className="mt-1 text-sm leading-relaxed text-[var(--text)]">
+                    <p className="mt-1 text-sm leading-relaxed text-[var(--ink)]">
                       {match.reason}
                     </p>
                   </div>
@@ -305,7 +311,7 @@ export function MatchesFeed({
                     href={sourceUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-3 inline-flex min-h-[36px] items-center gap-1 text-xs font-medium text-[var(--muted)] underline hover:text-[var(--text)]"
+                    className="mt-3 inline-flex min-h-[36px] items-center gap-1 font-mono text-xs font-medium text-[var(--muted)] underline hover:text-[var(--ink)]"
                   >
                     Source
                     <ExternalLink className="h-3 w-3" aria-hidden="true" />
@@ -325,7 +331,7 @@ export function MatchesFeed({
                             type="button"
                             disabled={busySkipId === match.id}
                             onClick={() => handleSkip(match.id, reason)}
-                            className="min-h-[36px] rounded-[20px] border border-[var(--border)] bg-[var(--bg)] px-3 text-xs font-medium capitalize text-[var(--text)] hover:border-[var(--primary)]"
+                            className="min-h-[36px] rounded-full border border-[var(--border)] bg-[var(--paper)] px-3 text-xs font-medium capitalize text-[var(--ink)] hover:border-[var(--sprout)]"
                           >
                             {reason}
                           </button>
@@ -334,7 +340,7 @@ export function MatchesFeed({
                           type="button"
                           disabled={busySkipId === match.id}
                           onClick={() => handleSkip(match.id)}
-                          className="min-h-[36px] rounded-[20px] px-2 text-xs text-[var(--muted)] hover:text-[var(--text)]"
+                          className="min-h-[36px] rounded-full px-2 text-xs text-[var(--muted)] hover:text-[var(--ink)]"
                         >
                           Just skip
                         </button>
@@ -352,7 +358,7 @@ export function MatchesFeed({
                     <div className="flex items-center gap-2">
                       <Link
                         href={`/app/drafts?matchId=${match.id}`}
-                        className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-[20px] bg-[var(--primary)] px-4 text-sm font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-95"
+                        className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-full bg-[var(--ink)] px-4 text-sm font-medium text-[var(--paper)] transition-transform active:scale-[0.97]"
                       >
                         <FileEdit className="h-4 w-4" aria-hidden="true" />
                         Draft email
@@ -360,7 +366,7 @@ export function MatchesFeed({
                       <button
                         type="button"
                         onClick={() => setSkippingId(match.id)}
-                        className="inline-flex min-h-[44px] items-center justify-center gap-1 rounded-[20px] border border-[var(--border)] bg-[var(--bg)] px-3.5 text-sm font-medium text-[var(--muted)] hover:text-[var(--text)]"
+                        className="inline-flex min-h-[44px] items-center justify-center gap-1 rounded-full border border-[var(--border)] bg-[var(--paper)] px-3.5 text-sm font-medium text-[var(--muted)] hover:text-[var(--ink)]"
                       >
                         <X className="h-4 w-4" aria-hidden="true" />
                         Skip

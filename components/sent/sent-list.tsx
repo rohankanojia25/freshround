@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { CheckCircle2, PauseCircle, Send } from "lucide-react";
+import { CheckCircle2, PauseCircle } from "lucide-react";
+import { EmptyLineIllustration } from "@/components/app/empty-illustration";
 
 export interface SentEmailItem {
   id: string;
@@ -77,11 +78,9 @@ export function SentList({
   if (items.length === 0) {
     return (
       <div className="rounded-[20px] border border-[var(--border)] bg-[var(--surface)] p-6 text-center shadow-[var(--shadow-card)] sm:p-10">
-        <div className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-[20px] bg-[var(--primary)]/12 text-[var(--primary)]">
-          <Send className="h-6 w-6" aria-hidden="true" />
-        </div>
-        <h2 className="mt-4 font-heading text-2xl text-[var(--text)]">
-          No sent emails yet
+        <EmptyLineIllustration />
+        <h2 className="mt-4 font-heading text-2xl text-[var(--ink)]">
+          Nothing sent yet. Approved notes appear here.
         </h2>
         <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-[var(--muted)]">
           Once you approve and send a draft, it appears here with follow-up
