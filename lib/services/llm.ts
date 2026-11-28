@@ -104,43 +104,67 @@ async function callLlm(systemPrompt: string, userPrompt: string): Promise<string
 
   // Gemini is called through Google's OpenAI-compatible endpoint.
   const isGemini = provider === "gemini";
+  const label = isGemini ? "Gemini" : "OpenAI";
   const endpoint = isGemini
     ? "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
     : "https://api.openai.com/v1/chat/completions";
-  const model = isGemini
-    ? process.env.GEMINI_MODEL || "gemini-3.8-flash"
-    : process.env.OPENAI_MODEL || "gpt-4o-mini";
+  const models = isGemini
+    ? [
+        process.env.GEMINI_MODEL || "gemini-3.8-flash",
+        process.env.GEMINI_FALLBACK_MODEL,
+      ].filter((m): m is string => Boolean(m && m.trim()))
+    : [process.env.OPENAI_MODEL || "gpt-4o-mini"];
 
-  const res = await fetchWithTimeout(endpoint, {
-    method: "POST",
-    headers: {
-      "content-type": "application/json",
-      authorization: `Bearer ${apiKey}`,
-    },
-    body: JSON.stringify({
-      model,
-      temperature: 0.2,
-      max_tokens: 2000,
-      ...(isGemini ? { reasoning_effort: "low" } : {}),
-      response_format: { type: "json_object" },
-      messages: [
-        { role: "system", content: systemPrompt },
-        { role: "user", content: userPrompt },
-      ],
-    }),
-  });
+  let lastStatus = 0;
+  let lastErrText = "";
 
-  if (!res.ok) {
-    const errText = await res.text();
-    throw new LlmHardError(
-      `${isGemini ? "Gemini" : "OpenAI"} API error (${res.status}): ${errText.slice(0, 500)}`
-    );
+  for (const model of models) {
+    const res = await fetchWithTimeout(endpoint, {
+      method: "POST",
+      headers: {
+        "content-type": "application/json",
+        authorization: `Bearer ${apiKey}`,
+      },
+      body: JSON.stringify({
+        model,
+        temperature: 0.2,
+        max_tokens: 2000,
+        ...(isGemini ? { reasoning_effort: "low" } : {}),
+        response_format: { type: "json_object" },
+        messages: [
+          { role: "system", content: systemPrompt },
+          { role: "user", content: userPrompt },
+        ],
+      }),
+    });
+
+    if (res.ok) {
+      const data = (await res.json()) as {
+        choices?: Array<{ message?: { content?: string } }>;
+      };
+      return data.choices?.[0]?.message?.content ?? "";
+    }
+
+    lastStatus = res.status;
+    lastErrText = await res.text();
+    // Busy, rate-limited or model not found: try the next model if there is one.
+    const tryNext = [404, 429, 500, 503].includes(res.status);
+    if (!tryNext) break;
   }
 
-  const data = (await res.json()) as {
-    choices?: Array<{ message?: { content?: string } }>;
-  };
-  return data.choices?.[0]?.message?.content ?? "";
+  if (lastStatus === 503 || lastStatus === 500) {
+    throw new LlmHardError(
+      "Our AI provider is busy right now. Please try again in a minute."
+    );
+  }
+  if (lastStatus === 429) {
+    throw new LlmHardError(
+      "We've hit today's AI usage limit. Please try again later."
+    );
+  }
+  throw new LlmHardError(
+    `${label} API error (${lastStatus}): ${lastErrText.slice(0, 500)}`
+  );
 }
 
 function extractJsonObject(raw: string): unknown {
